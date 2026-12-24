@@ -96,6 +96,21 @@ Visit number 1</code></pre>
     {%- endfor %}
   </div>
   <p class="actions"><a class="button" href="/features/">The same, with pictures</a></p>
+  <h3 class="build-title">What you can build</h3>
+  <ul class="tiles">
+    <li>
+      {% set mini = "sockets" %}{% include "partials/mini.html" %}
+      <div><h4><a href="{{ tree }}/examples/chat-room">A chat room</a></h4><p>Everyone in a room hears it.</p></div>
+    </li>
+    <li>
+      {% set mini = "limit" %}{% include "partials/mini.html" %}
+      <div><h4><a href="{{ tree }}/examples/rate-limiter">A rate limiter</a></h4><p>An exact count for each key.</p></div>
+    </li>
+    <li>
+      {% set mini = "agent" %}{% include "partials/mini.html" %}
+      <div><h4><a href="{{ tree }}/examples/agent">An AI agent</a></h4><p>It remembers, and reminds you.</p></div>
+    </li>
+  </ul>
 </section>
 
 <section class="band" id="wall" aria-labelledby="wall-title">

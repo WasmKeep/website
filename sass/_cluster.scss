@@ -244,6 +244,11 @@
   cursor: default;
 }
 
+// The ring of the keyboard, seen on a server that is lit.
+.cl-server:is([data-state="live"], [data-state="emptying"]) :focus-visible {
+  outline-color: #1b1247;
+}
+
 // The light flickers before it goes.
 @keyframes cl-out {
   0%, 40% { background: var(--lit); }

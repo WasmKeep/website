@@ -75,9 +75,10 @@
     const kill = button("Kill", "cl-kill", foot, () => cluster.kill(s.id));
     const empty = button("Move out", "cl-empty", foot, () => cluster.empty(s.id));
     const back = button("Bring back", "cl-back", foot, () => cluster.start(s.id));
+    // Each name begins with the words on the button, for who speaks them.
     kill.setAttribute("aria-label", `Kill server ${s.id}`);
-    empty.setAttribute("aria-label", `Move the actors out of server ${s.id}`);
-    back.setAttribute("aria-label", `Bring server ${s.id} back`);
+    empty.setAttribute("aria-label", `Move out the actors of server ${s.id}`);
+    back.setAttribute("aria-label", `Bring back server ${s.id}`);
     servers.set(s.id, { el, state, lights, kill, empty, back, lit: "", was: "" });
   };
 

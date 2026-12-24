@@ -245,6 +245,16 @@
   stroke-linejoin: round;
 }
 
+.k-stop {
+  stroke: var(--alarm);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.k-eye {
+  fill: #1b1247;
+}
+
 .k-lock {
   fill: #4ade9b;
 }

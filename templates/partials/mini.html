@@ -41,6 +41,10 @@
   <rect class="k-srv" x="5" y="14" width="24" height="36" rx="5"/><rect class="k-srv" x="67" y="14" width="24" height="36" rx="5"/><path class="k-way" d="M31 32h34"/><rect class="k-lock" x="38" y="30" width="20" height="16" rx="3"/><path class="k-way" d="M42 30v-5a6 6 0 0 1 12 0v5"/>
 {%- elif mini == "access" %}
   <g class="k-shop"><use href="#write" x="6" y="12" width="17" height="17"/><use href="#write" x="6" y="36" width="17" height="17"/></g><rect class="k-rim" x="42" y="6" width="7" height="20" rx="3"/><rect class="k-rim" x="42" y="40" width="7" height="18" rx="3"/><path class="k-way" d="M27 21l22 11h12"/><rect class="k-srv" x="66" y="14" width="24" height="36" rx="5"/>
+{%- elif mini == "limit" %}
+  <rect class="k-srv" x="58" y="10" width="32" height="44" rx="6"/><g class="k-shop"><rect class="k-body" x="63" y="19" width="22" height="26" rx="4"/><text class="k-t" x="74" y="37" text-anchor="middle">3</text><use href="#write" x="36" y="6" width="15" height="15"/><use href="#write" x="36" y="24" width="15" height="15"/></g><rect class="k-wrong" x="13" y="43" width="13" height="13" rx="3"/><path class="k-stop" d="M34 49h16"/>
+{%- elif mini == "agent" %}
+  <g class="k-chat"><rect class="k-body" x="42" y="14" width="44" height="38" rx="8"/></g><path class="k-way" d="M64 13V7"/><path class="k-ink" d="M55 42h18"/><circle class="k-eye" cx="56" cy="30" r="3.500"/><circle class="k-eye" cx="72" cy="30" r="3.500"/><g class="k-who"><use href="#who" x="8" y="26" width="22" height="24"/></g><path class="k-way" d="M33 34h5"/>
 {%- elif mini == "secret" %}
   <circle class="k-way" cx="30" cy="32" r="12"/><path class="k-way" d="M42 32h38v10M68 32v8"/>
 {%- endif %}
