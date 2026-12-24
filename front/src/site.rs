@@ -23,7 +23,10 @@ const IMMUTABLE: &str = "public, max-age=31536000, immutable";
 /// Pages: fresh for five minutes, then checked again (cheaply, with the
 /// ETag). A cache in front may show an old one for a day when no server
 /// answers.
-const PAGE: &str = "public, max-age=300, stale-while-revalidate=600, stale-if-error=86400";
+// `no-transform`: Cloudflare takes `sdks/go@v0.18.3` for an email address and
+// rewrites it, which breaks the command, unless it is told to change nothing.
+const PAGE: &str =
+    "public, no-transform, max-age=300, stale-while-revalidate=600, stale-if-error=86400";
 /// Other files without a fingerprint.
 const FILE: &str = "public, max-age=3600";
 
