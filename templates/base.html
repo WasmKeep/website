@@ -27,6 +27,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+<!--email_off--><!-- Cloudflare takes sdks/go@v0.18.3 for an address and rewrites it. -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
@@ -57,5 +58,6 @@
 </footer>
 <script src="{{ get_url(path='copy.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 {% block scripts %}{% endblock scripts %}
+<!--/email_off-->
 </body>
 </html>
