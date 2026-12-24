@@ -49,7 +49,7 @@ access = "internal"
 component = "components/zig-counter.wasm"
 access = "internal"
 
-# Not in the 0.4.2 release: d, moonbit, csharp.
+# Not among the files of the 0.18.3 release: d, moonbit, csharp, blood.
 
 # One room, wall-room/main, holds the wall's live connections.
 [classes.wall-room]

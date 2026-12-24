@@ -115,7 +115,7 @@ fn counts() -> Vec<(&'static str, &'static str, Count)> {
 /// `{"wall":[{"lang":"rust","name":"Rust","state":"live","count":3},...],"node":null}`.
 ///
 /// `node` is the node that answered, when the host tells a front: it does
-/// not yet (WasmKeep 0.4 keeps `x-wasmkeep-node` from guests), so it is
+/// not yet (WasmKeep 0.18 keeps `x-wasmkeep-node` from guests), so it is
 /// `null` for now.
 pub fn list() -> Response {
     let items: Vec<String> = counts()

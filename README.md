@@ -53,7 +53,7 @@ Closed sockets reconnect with capped exponential backoff and jitter; the
 so stale snapshots or out-of-order notifications cannot lower a tile.
 
 The counters come from the signed assets of the WasmKeep release in
-`WASMKEEP_VERSION`. The 0.4.2 release carries Rust (`counter.wasm`),
+`WASMKEEP_VERSION`. The 0.18.3 release carries Rust (`counter.wasm`),
 TypeScript, Python, Go (TinyGo), C and Zig counters, each signed and listed
 in `SHA256SUMS`. These six classes are enabled in `wasmkeep.toml`. D,
 MoonBit and C# are not release assets yet and show as "soon".
@@ -99,7 +99,7 @@ within one second of a POST, and that client messages cannot broadcast.
    fingerprint, and reads the deployed language classes from
    `wasmkeep.toml`.
 3. `cargo build --release --target wasm32-wasip2` in `room/` builds the
-   broadcaster. Both Rust crates pin `wasmkeep-sdk` to 0.4.2.
+   broadcaster. Both Rust crates pin `wasmkeep-sdk` to 0.18.3.
 4. `wasmkeep dev` (or `wasmkeep deploy`) runs the site's `[front]` build
    command and the room's own class build command.
 
