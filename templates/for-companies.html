@@ -48,7 +48,7 @@
       <div class="box no"><h3>{{<icon name="x" />}}Not yet</h3><ul class="plain"><li>The only copy of data you cannot lose</li><li>Code from people you do not trust</li><li>Anything that needs an outside security audit: none has been done</li></ul></div>
     </div>
     <p><strong>What was tested:</strong> on version 0.18.2, 39 servers were killed under load in two hours. Of 868,801 confirmed writes, none was lost and none doubled. <a href="{{ config.extra.kill_test }}">The result, and what it does not cover</a></p>
-    <p><strong>Who makes it:</strong> one developer, Julien Turbide, with AI models writing most of the code under his direction and review. <a href="{{ config.extra.github }}#history-and-use-of-ai">How that works</a></p>
+    <p><strong>Who makes it:</strong> one developer, Julien Turbide, who directs and reviews; AI models write most of the code. <a href="{{ config.extra.github }}#history-and-use-of-ai">How that works</a></p>
   </div>
 </section>
 
@@ -60,7 +60,7 @@
     <li><h3>Beta</h3><p><strong>For real applications, with backups.</strong> First: the known ways to lose writes when restoring a part of a split-up key-value store are closed, limits on database work hold in every case, the kill test passes on each version and once on AWS S3, and applications have run for weeks.</p></li>
     <li><h3>1.0</h3><p><strong>For production.</strong> First: a promise of compatibility that holds from version to version, updates one server at a time, months of real use, and a security review by someone outside the project.</p></li>
   </ol>
-  <p>Also planned before 1.0: a ready-made browser client, a guide and template for AI agents, Kubernetes, alerts and a web page to watch a cluster, Google and Azure storage, and a promise on how long a version gets fixes.</p>
+  <p>Also planned before 1.0: an easier install, a test kit for apps, a ready-made browser client, a connector to storage buckets of your own, limits for each app, a record of who changed what, and a promise on how long a version gets fixes.</p>
   <p class="links"><a href="{{ config.extra.roadmap }}#the-way-to-10">The roadmap, in full</a></p>
 </section>
 {% endblock content %}
