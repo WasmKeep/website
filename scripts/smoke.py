@@ -28,7 +28,7 @@ from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 
 PUBLIC = "https://wasmkeep.dev"
 AGENT = "wasmkeep-website-smoke/1"
-PAGE_CACHE = "public, max-age=300, stale-while-revalidate=600, stale-if-error=86400"
+PAGE_CACHE = "public, no-transform, max-age=300, stale-while-revalidate=600, stale-if-error=86400"
 failures = 0
 
 
