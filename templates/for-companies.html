@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}For companies - WasmKeep{% endblock title %}
+{% block og_title %}WasmKeep for companies: costs, data and maturity{% endblock og_title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
+{% block content %}
+{%- set docs = config.extra.docs -%}
+<header class="wrap page-head">
+  <h1>For companies</h1>
+  <p class="lead">What it takes off your hands, what it costs, and how far to trust it today.</p>
+  <p class="toc"><a href="#problem">The problem</a> <a href="#cost">Cost</a> <a href="#data">Your data</a> <a href="#trust">Trust today</a> <a href="#road">The road to 1.0</a></p>
+</header>
+
+<section class="wrap section" id="problem" aria-labelledby="problem-title">
+  <h2 id="problem-title">The problem it takes away</h2>
+  <p>Chat, live dashboards, quotas, reminders, agents: features where many people touch the same thing at the same moment. They usually need a cache, a queue, locks, scheduled jobs, and someone who knows what happens when one of them stops.</p>
+  <p>With WasmKeep each of those things is one small program with its own data. The servers agree through a storage bucket, and take over from each other. There is one kind of server to run, and one bucket.</p>
+  <p class="links"><a href="{{ docs }}/use-cases.html">Use cases, next to the usual way</a></p>
+</section>
+
+<section class="band" id="cost" aria-labelledby="cost-title">
+  <div class="wrap section">
+    <h2 id="cost-title">What it costs</h2>
+    <p class="lead">WasmKeep is free: open source under Apache 2.0, no account, no fee. You pay for servers and storage.</p>
+    <dl class="answers">
+      <div><dt>Three servers</dt><dd>US$25.50 a month to begin: three machines with 4 cores and 8 GB, from US$8.50 each at <a href="https://www.ovhcloud.com/en/vps/">OVHcloud</a> (seen on 24 December 2026). One server is enough to try, without the takeover.</dd></div>
+      <div><dt>A storage bucket</dt><dd>Any that speaks the S3 protocol and passes a <a href="{{ docs }}/deploy/buckets.html">check</a>; tested on Cloudflare R2 and OVHcloud. Ask if requests are charged: three servers make about eight a second even when nobody visits (0.18.0). That is about US$20 a month at <a href="https://developers.cloudflare.com/r2/pricing/">R2's prices</a>.</dd></div>
+      <div><dt>Someone's time</dt><dd>The larger part. Updates, backups and watching the servers are yours to do.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section" id="data" aria-labelledby="data-title">
+  <h2 id="data-title">Where your data is</h2>
+  <ul class="plain">
+    <li><strong>On your servers, and in your bucket.</strong> In the country and with the provider you choose. Nothing is sent to us; a small <a href="{{ docs }}/telemetry.html">usage count</a> exists, and is off unless you turn it on.</li>
+    <li><strong>In a format you can leave with.</strong> Every program's data is an SQLite database, which you can <a href="{{ docs }}/actor-data-access.html">export</a> and open with other tools.</li>
+    <li><strong>Backed up when you say so.</strong> <a href="{{ docs }}/deploy/backup-and-restore.html">Backups</a> run while the app does, and you can bring back everything or a single program. Try a restore once.</li>
+    <li><strong>Not encrypted in the bucket by WasmKeep yet.</strong> Whoever can read the bucket can read the data, except the app's secrets. Encryption is being built.</li>
+  </ul>
+</section>
+
+<section class="band" id="trust" aria-labelledby="trust-title">
+  <div class="wrap section">
+    <h2 id="trust-title">How far to trust it today</h2>
+    <div class="two">
+      <div class="box yes"><h3>{{<icon name="check" />}}A good fit</h3><ul class="plain"><li>Side projects and prototypes</li><li>Internal tools</li><li>Staging</li><li>Code you wrote, or trust</li></ul></div>
+      <div class="box no"><h3>{{<icon name="x" />}}Not yet</h3><ul class="plain"><li>The only copy of data you cannot lose</li><li>Code from people you do not trust</li><li>Anything that needs an outside security audit: none has been done</li></ul></div>
+    </div>
+    <p><strong>What was tested:</strong> on version 0.18.2, 39 servers were killed under load in two hours. Of 868,801 confirmed writes, none was lost and none doubled. <a href="{{ config.extra.kill_test }}">The result, and what it does not cover</a></p>
+    <p><strong>Who makes it:</strong> one developer, Julien Turbide, with AI models writing most of the code under his direction and review. <a href="{{ config.extra.github }}#history-and-use-of-ai">How that works</a></p>
+  </div>
+</section>
+
+<section class="wrap section" id="road" aria-labelledby="road-title">
+  <h2 id="road-title">The road to 1.0</h2>
+  <p class="lead">Three steps. Each is earned, not dated.</p>
+  <ol class="road">
+    <li class="here"><h3>Alpha <span class="tag">today</span></h3><p><strong>For side projects and internal tools.</strong> Reached when servers were killed under load, no confirmed write was lost, and the result was published.</p></li>
+    <li><h3>Beta</h3><p><strong>For real applications, with backups.</strong> First: the known ways to lose writes when restoring a part of a split-up key-value store are closed, limits on database work hold in every case, the kill test passes on each version and once on AWS S3, and applications have run for weeks.</p></li>
+    <li><h3>1.0</h3><p><strong>For production.</strong> First: a promise of compatibility that holds from version to version, updates one server at a time, months of real use, and a security review by someone outside the project.</p></li>
+  </ol>
+  <p>Also planned before 1.0: a ready-made browser client, a guide and template for AI agents, Kubernetes, alerts and a web page to watch a cluster, Google and Azure storage, and a promise on how long a version gets fixes.</p>
+  <p class="links"><a href="{{ config.extra.roadmap }}#the-way-to-10">The roadmap, in full</a></p>
+</section>
+{% endblock content %}

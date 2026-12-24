@@ -1,6 +1,6 @@
 //! The embedded Zola site.
 
-use crate::{header, text, wall};
+use crate::{header, text};
 use wasmkeep_sdk::actors::Response;
 use wasmkeep_sdk::http::IncomingRequest;
 
@@ -20,8 +20,10 @@ include!(concat!(env!("OUT_DIR"), "/site.rs"));
 
 /// A year: for an asset asked for with its current fingerprint.
 const IMMUTABLE: &str = "public, max-age=31536000, immutable";
-/// Pages: revalidated (cheaply, with the ETag) after five minutes.
-const PAGE: &str = "public, max-age=300";
+/// Pages: fresh for five minutes, then checked again (cheaply, with the
+/// ETag). A cache in front may show an old one for a day when no server
+/// answers.
+const PAGE: &str = "public, max-age=300, stale-while-revalidate=600, stale-if-error=86400";
 /// Other files without a fingerprint.
 const FILE: &str = "public, max-age=3600";
 
@@ -55,9 +57,6 @@ pub fn get(request: &IncomingRequest, path: &str, query: &str) -> Response {
         }
         return not_found();
     };
-    if asset.path == "/index.html" {
-        return home(asset);
-    }
     let fingerprinted = query
         .split('&')
         .any(|pair| pair.strip_prefix("h=") == Some(asset.fingerprint));
@@ -102,21 +101,6 @@ fn matches(if_none_match: Option<&str>, etag: &str) -> bool {
         .split(',')
         .map(|tag| tag.trim().trim_start_matches("W/"))
         .any(|tag| tag == "*" || tag == etag)
-}
-
-/// The home page, with the wall's counts in it: never cached, as they
-/// change.
-fn home(asset: &Asset) -> Response {
-    let page = String::from_utf8_lossy(asset.body);
-    let body = wall::render(&page);
-    Response {
-        status: 200,
-        headers: vec![
-            ("content-type".to_owned(), asset.content_type.to_owned()),
-            ("cache-control".to_owned(), "no-cache".to_owned()),
-        ],
-        body: body.into_bytes(),
-    }
 }
 
 /// Zola's 404 page, with its status.

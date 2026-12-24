@@ -1,20 +1,32 @@
-//! One internal actor, `wall-room/main`. The host holds its sockets across
-//! hibernation; the room keeps no history and ignores client messages.
+//! One internal actor, `wall-room/main`: tells every open page a new count.
+//! The host holds its sockets across hibernation; the room keeps nothing in
+//! its database, and closes a socket that says anything.
 
 use wasmkeep_sdk::http::{self, IncomingRequest, Method, ResponseOutparam};
 use wasmkeep_sdk::{Actor, Message, websockets};
 
 struct WallRoom;
 
+/// The most pages that follow the counts live. Past it a page still works:
+/// it asks for the counts every 30 s instead.
+const MAX_SOCKETS: usize = 500;
+
 impl Actor for WallRoom {
     fn on_websocket_open(_conn: u64, path: String) -> Result<(), String> {
-        if path == "/live" {
-            Ok(())
-        } else {
-            Err("no such socket path".into())
+        if path != "/live" {
+            return Err("no such socket path".into());
         }
+        // This one is counted already.
+        if websockets::connections().len() > MAX_SOCKETS {
+            return Err("full".into());
+        }
+        Ok(())
     }
-    // The default message and close hooks do nothing. Clients cannot write.
+
+    fn on_websocket_message(conn: u64, _message: Message) {
+        // The pages never write here.
+        websockets::close(conn, 1008, "read only");
+    }
 }
 
 /// Bound the input and validate before interpolating into JSON.
@@ -23,10 +35,8 @@ fn notification(body: &[u8]) -> Option<String> {
         return None;
     }
     let (lang, count) = std::str::from_utf8(body).ok()?.split_once(' ')?;
-    if !matches!(
-        lang,
-        "rust" | "typescript" | "python" | "go" | "c" | "zig" | "d" | "moonbit" | "csharp"
-    ) || count.is_empty()
+    if !matches!(lang, "rust" | "typescript" | "python" | "go" | "c" | "zig")
+        || count.is_empty()
         || !count.bytes().all(|b| b.is_ascii_digit())
     {
         return None;
@@ -50,7 +60,7 @@ impl http::Guest for WallRoom {
         };
         let message = Message::Text(text);
         for conn in websockets::connections() {
-            // A slow reader can miss a message; the page's polling catches up.
+            // A slow reader can miss a message; its page asks again later.
             let _ = websockets::send(conn, &message);
         }
         http::respond(out, 204, "text/plain", b"");

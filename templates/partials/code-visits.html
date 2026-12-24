@@ -1,0 +1,12 @@
+{% raw %}<span class="kw">import</span> { defineActor, storage } <span class="kw">from</span> <span class="st">"@wasmkeep/sdk"</span>;
+
+<span class="kw">export default</span> defineActor({
+  init() {
+    storage.exec(<span class="st">"CREATE TABLE IF NOT EXISTS visits (at TEXT)"</span>);
+  },
+  fetch() {
+    storage.execDurable(<span class="st">"INSERT INTO visits VALUES (datetime())"</span>);
+    <span class="kw">const</span> [row] = storage.query(<span class="st">"SELECT count(*) AS n FROM visits"</span>);
+    <span class="kw">return</span> <span class="st">`Visit number ${row.n}\n`</span>;
+  },
+});{% endraw %}

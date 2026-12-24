@@ -1,10 +1,7 @@
 //! Embeds the Zola build (`../public`, or `WEBSITE_PUBLIC_DIR`) into the
-//! front, and reads which language counters the app deploys from
-//! `../wasmkeep.toml`. Writes `$OUT_DIR/site.rs`:
-//!
-//! - `ASSETS`: every file, sorted by path, with its content type, its
-//!   ETag and the fingerprint Zola's `cachebust` gives it;
-//! - `DEPLOYED`: the `[classes.<name>]` of the project file.
+//! front. Writes `$OUT_DIR/site.rs` with `ASSETS`: every file, sorted by
+//! path, with its content type, its ETag and the fingerprint Zola's
+//! `cachebust` gives it.
 
 use sha2::{Digest, Sha256};
 use std::fmt::Write as _;
@@ -15,10 +12,8 @@ fn main() {
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
     let public =
         env::var_os("WEBSITE_PUBLIC_DIR").map_or_else(|| manifest.join("../public"), PathBuf::from);
-    let project = manifest.join("../wasmkeep.toml");
     println!("cargo:rerun-if-env-changed=WEBSITE_PUBLIC_DIR");
     println!("cargo:rerun-if-changed={}", public.display());
-    println!("cargo:rerun-if-changed={}", project.display());
 
     assert!(
         public.join("index.html").is_file(),
@@ -60,18 +55,6 @@ fn main() {
         .unwrap();
     }
     out.push_str("];\n\n");
-
-    let toml = fs::read_to_string(&project).unwrap_or_default();
-    let deployed: Vec<&str> = toml
-        .lines()
-        .filter_map(|line| {
-            line.trim()
-                .strip_prefix("[classes.")?
-                .strip_suffix(']')
-                .map(str::trim)
-        })
-        .collect();
-    writeln!(out, "pub static DEPLOYED: &[&str] = &{deployed:?};").unwrap();
 
     fs::write(
         PathBuf::from(env::var("OUT_DIR").unwrap()).join("site.rs"),

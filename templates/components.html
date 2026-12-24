@@ -6,26 +6,8 @@
 <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 {%- if name == "database" -%}
 <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
-{%- elif name == "moon" -%}
-<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
-{%- elif name == "languages" -%}
-<path d="M8 6 2 12l6 6"/><path d="m16 6 6 6-6 6"/><path d="m14 4-4 16"/>
-{%- elif name == "layers" -%}
-<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>
-{%- elif name == "clock" -%}
-<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-{%- elif name == "cloud" -%}
-<path d="M7 19h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10.5 4.3 4.3 0 0 0 7 19z"/>
-{%- elif name == "server" -%}
-<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>
-{%- elif name == "shield" -%}
-<path d="M12 3 4 6v6c0 4.4 3.4 8 8 9 4.6-1 8-4.6 8-9V6z"/><path d="m9 12 2 2 4-4"/>
 {%- elif name == "book" -%}
 <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H20"/>
-{%- elif name == "code" -%}
-<path d="m9 8-5 4 5 4"/><path d="m15 8 5 4-5 4"/>
-{%- elif name == "arrow" -%}
-<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
 {%- elif name == "github" -%}
 <path d="M9 19c-4 1.3-4-2-6-2.5"/><path d="M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
 {%- elif name == "chat" -%}
@@ -36,31 +18,15 @@
 <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>
 {%- elif name == "bot" -%}
 <rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><path d="M9 14h.01M15 14h.01"/>
-{%- elif name == "flow" -%}
-<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8"/>
-{%- elif name == "queue" -%}
-<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/>
 {%- elif name == "window" -%}
 <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>
-{%- elif name == "terminal" -%}
-<path d="m5 8 4 4-4 4"/><path d="M12 16h7"/>
+{%- elif name == "power" -%}
+<path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/>
 {%- elif name == "check" -%}
 <path d="m5 12 5 5 9-10"/>
 {%- elif name == "x" -%}
 <path d="m6 6 12 12"/><path d="M18 6 6 18"/>
-{%- elif name == "alert" -%}
-<path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/>
-{%- elif name == "coins" -%}
-<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 18c1 1.2 3.3 2 6 2 3.3 0 6-1.3 6-3v-5c0-1.4-1.8-2.6-4.4-2.9"/>
-{%- elif name == "scale" -%}
-<path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0z"/><path d="m19 7-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/>
-{%- elif name == "bucket" -%}
-<path d="M4 6h16l-2 14H6z"/><ellipse cx="12" cy="6" rx="8" ry="2"/>
 {%- endif -%}
 </svg>
 {%- endcomponent icon %}
 
-{#- A feature's heading, with its icon; the text follows in Markdown. -#}
-{% component feature(icon: string, title: string) %}
-<h2 class="feature">{{<icon name={icon} />}} {{ title }}</h2>
-{%- endcomponent feature %}

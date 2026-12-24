@@ -1,13 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Not found - {{ config.title }}{% endblock title %}
+{% block title %}Page not found - WasmKeep{% endblock title %}
 {% block content %}
 <header class="wrap page-head">
-  <p class="eyebrow">404</p>
-  <h1>Page not found</h1>
-  <p class="lead">There is no page at this address.</p>
+  <h1>There is no page here</h1>
+  <p class="lead">The address may be wrong, or the page has moved.</p>
+  <p class="actions"><a class="button primary" href="/">Home</a><a class="button" href="{{ config.extra.docs }}">Documentation</a></p>
 </header>
-<div class="wrap section"><div class="prose">
-  <p>Start with the actor model, or return home to explore the site.</p>
-  <p class="actions"><a class="button primary" href="/">Back to home</a><a class="button" href="/how-it-works/">How it works</a></p>
-</div></div>
 {% endblock content %}

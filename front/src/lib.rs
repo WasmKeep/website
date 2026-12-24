@@ -1,18 +1,20 @@
 //! The front of the WasmKeep website (a WasmKeep front, ADR 0023): every
 //! request outside `/actor/` comes here.
 //!
+//! - `GET /api/wall/live`: a WebSocket that says every new count.
 //! - `GET /api/wall`: every language's count, gathered with one
 //!   `calls::call_many` batch (ADR 0025).
 //! - `POST /api/wall/<lang>`: adds one to that language's counter.
 //! - Everything else: the Zola site, embedded at build time (`build.rs`),
 //!   with ETags, `If-None-Match`, and long caching for fingerprinted
-//!   (`?h=`) assets only. The home page has the wall's counts filled in,
-//!   so it reads without JavaScript.
+//!   (`?h=`) assets only.
+//! - Any request for `www.wasmkeep.dev`: a redirect to the bare name.
 
 mod site;
 mod wall;
 
 use wasmkeep_sdk::actors;
+use wasmkeep_sdk::front;
 use wasmkeep_sdk::http::{self, IncomingRequest, Method, ResponseOutparam};
 
 struct Front;
@@ -23,6 +25,12 @@ impl http::Guest for Front {
         let (path, query) = target.split_once('?').unwrap_or((&target, ""));
         let method = request.method();
         let response = match (&method, path) {
+            // The path is the visitor's, so it only follows our own name.
+            _ if front::host(&request).as_deref() == Some("www.wasmkeep.dev") => text(
+                308,
+                "moved\n",
+                &[("location", &format!("https://wasmkeep.dev{target}"))],
+            ),
             (Method::Get, "/api/wall/live") => wall::live(&request),
             (Method::Get | Method::Head, "/api/wall") => wall::list(),
             (Method::Post, p) if p.starts_with("/api/wall/") => {

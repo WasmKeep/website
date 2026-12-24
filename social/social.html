@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- The source of static/social.png, the picture shown with a shared link:
+     the drawing of templates/partials/demo.html beside the site's first
+     sentence. To make it again, open this file in a browser window of
+     1200 by 630 and take a screenshot of it. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Social picture</title>
+<style>
+  body { margin: 0; width: 1200px; height: 630px; background: #f5f6f8; color: #141a21; display: grid;
+    grid-template-columns: 640px 1fr; align-items: center; font-family: system-ui, sans-serif; overflow: hidden; }
+  div { padding-left: 64px; }
+  p { margin: 0; font-size: 30px; line-height: 1.35; color: #535d69; }
+  h1 { font-size: 62px; line-height: 1.06; letter-spacing: -0.03em; margin: 30px 0 26px; }
+  .brand { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 34px; color: #141a21; }
+  .sheet { fill: #fff; stroke: #7d8794; stroke-width: 2; }
+  .tile { fill: #a897ea; stroke: #fff; }
+  .mine { fill: #141a21; }
+  .bucket { fill: #eceef2; stroke: #7d8794; stroke-width: 2; }
+  text { font: 600 17px system-ui, sans-serif; fill: #141a21; }
+</style>
+<div>
+  <p class="brand"><svg viewBox="0 0 32 32" width="52" height="52"><rect width="32" height="32" rx="7" fill="#5a3fd0"/><path d="M7 9l3.5 14L16 12l5.5 11L25 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WasmKeep</p>
+  <h1>Small programs that keep their data when a server dies</h1>
+  <p>On servers you own. Open source.</p>
+</div>
+<svg viewBox="40 20 350 424" width="500" height="606">
+  <g class="sheet"><path d="M65 74L215 32L365 74L215 116Z"/><path d="M65 176L215 134L365 176L215 218Z"/><path d="M65 278L215 236L365 278L215 320Z"/></g>
+  <path class="bucket" d="M65 366v46c0 13 67 24 150 24s150-11 150-24v-46"/><ellipse class="bucket" cx="215" cy="366" rx="150" ry="24"/>
+  <text x="215" y="424" text-anchor="middle">a copy of everything</text>
+  <g id="t"></g>
+</svg>
+<script>
+  const shape = (x, y, w, h, mine) => {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", `M${x - w} ${y}L${x} ${y - h}L${x + w} ${y}L${x} ${y + h}Z`);
+    path.setAttribute("class", mine ? "tile mine" : "tile");
+    document.getElementById("t").append(path);
+  };
+  [74, 176, 278].forEach((y, s) => [[-50, -14], [50, -14], [0, 28]].forEach(([dx, dy], i) => shape(215 + dx, y + dy, 44, 12.3, s === 1 && i === 1)));
+  for (let i = 0; i < 9; i++) shape(107 + i * 27, 366, 12, 5, i === 4);
+</script>
+</html>

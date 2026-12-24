@@ -1,77 +1,72 @@
 {% extends "base.html" %}
-{% block title %}{{ page.title }} - {{ config.title }}{% endblock title %}
+{% block title %}Get started - WasmKeep{% endblock title %}
+{% block og_title %}Get started with WasmKeep{% endblock og_title %}
 {% block description %}{{ page.description }}{% endblock description %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
 {% block content %}
 {%- set docs = config.extra.docs -%}
+{%- set tree = config.extra.tree -%}
 {%- set v = config.extra.release -%}
 <header class="wrap page-head">
   <h1>Get started</h1>
-  <p class="lead">Scaffold a TypeScript app with a front and a durable counter, then develop it with hot reload. Start locally: {{ config.extra.release }} is alpha.</p>
-  <nav class="page-toc" aria-label="On this page"><a href="#install">Install</a><a href="#create">Create an app</a><a href="#sdk">Manual SDK setup</a><a href="#tutorials">Tutorials</a></nav>
+  <p class="lead">One file to install, one command to run. You need Linux for these steps; on macOS or Windows use the <a href="{{ tree }}/deploy/compose#the-image-on-its-own">container image</a>.</p>
 </header>
-<div class="wrap rail rail-rev">
+<div class="wrap section">
   <ol class="steps">
     <li>
-      <h2 id="install">Install the binary</h2>
-      <p>On Linux, x86_64 or aarch64 (glibc 2.28 or newer). Name the version: releases are pre-releases for now, so there is no <code>latest</code>.</p>
-      {% include "partials/install.html" %}
-      <p class="small">Every file of a release is signed: <a href="{{ docs }}/deploy/single-node.html">check a download</a> before you trust it. On macOS and Windows, use the image <code>ghcr.io/wasmkeep/wasmkeep:{{ v }}</code> or build from source.</p>
+      <h2>Install</h2>
+      <pre class="term" data-copy tabindex="0" aria-label="Install commands"><code>v={{ v }}
+f=wasmkeep-$v-$(uname -m)-unknown-linux-gnu.tar.gz
+u=https://github.com/WasmKeep/wasmkeep/releases/download/v$v
+curl -fsSLO "$u/$f"
+tar xzf "$f"
+sudo install -m 755 "${f%.tar.gz}/wasmkeep" /usr/local/bin/</code></pre>
+      <p class="small">For x86_64 and aarch64. Each file is signed: <a href="{{ docs }}/deploy/single-node.html#1-install-the-binary">check a download</a>.</p>
     </li>
     <li>
-      <h2 id="create">Create an app and run it</h2>
-      <p>With Node.js and npm installed, scaffold the shipped TypeScript app. The directory must be new or empty:</p>
-      <pre class="term" data-copy tabindex="0"><code>wasmkeep new my-app --lang typescript --front
-cd my-app
+      <h2>Run a program someone else built</h2>
+      <p>A counter comes with each release. No compiler needed.</p>
+      <pre class="term" data-copy tabindex="0" aria-label="Run the counter"><code>curl -fsSLO "$u/counter.wasm"
+wasmkeep serve --actor counter=counter.wasm</code></pre>
+      <p>In another terminal:</p>
+      <pre class="term" tabindex="0" aria-label="Call the counter"><code>curl -X POST localhost:8080/actor/counter/alice   <span class="cm"># 1</span>
+curl -X POST localhost:8080/actor/counter/alice   <span class="cm"># 2</span>
+curl localhost:8080/actor/counter/bob             <span class="cm"># 0: another program</span></code></pre>
+      <p>Stop it, start it again: the counts are still there.</p>
+    </li>
+    <li>
+      <h2>Write your own</h2>
+      <p>This makes a project with a page, an API and a counter. It rebuilds when you save. You need Node.js.</p>
+      <pre class="term" data-copy tabindex="0" aria-label="Create a project"><code>wasmkeep new hello --lang typescript --front
+cd hello
 npm install
 wasmkeep dev</code></pre>
-      <p>Open <code>http://127.0.0.1:8080</code>. The scaffold includes a front with a page and an API, an internal <code>counter</code> class, and <code>wasmkeep.toml</code>. Its SDK is pinned to your CLI's version. <code>wasmkeep dev</code> rebuilds on save, keeping the data.</p>
-      <p class="small">The scaffold is built into the CLI; installing dependencies needs the network. Rust is also supported with <code>--lang rust</code>. See <a href="{{ docs }}/tutorials/first-actor.html#starting-a-project-with-wasmkeep-new">starting a project</a> for the commands and options.</p>
-    </li>
-    <li>
-      <h2 id="sdk">Alternative: set up the SDK yourself</h2>
-      <p>Install the SDK of your language at the version of your server, then follow its guide. Languages need a toolchain that builds WASI 0.2 components for WasmKeep's interfaces; <a href="{{ docs }}/languages.html">SDK features vary by language</a>.</p>
-      <p class="table-hint small">Scroll horizontally to see all columns. With a keyboard, focus the table and use the arrow keys.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="SDK installation commands">
-        <table class="price-table">
-          <thead><tr><th scope="col">Language</th><th scope="col">Install</th><th scope="col">Start from</th></tr></thead>
+      <p>Open <code>http://localhost:8080</code>. For Rust, use <code>--lang rust</code>; it <a href="{{ docs }}/tutorials/first-actor.html">needs Rust</a> instead of Node.js.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Languages">
+        <table class="table">
+          <thead><tr><th scope="col">Language</th><th scope="col">Library</th><th scope="col">Start from</th></tr></thead>
           <tbody>
-            <tr><td>Rust</td><td><code>cargo add wasmkeep-sdk@{{ v }}</code></td><td><a href="{{ docs }}/tutorials/first-actor.html">Your first actor in 10 minutes</a></td></tr>
-            <tr><td>TypeScript</td><td><code>npm install @wasmkeep/sdk@{{ v }}</code></td><td><a href="{{ config.extra.tree }}/sdks/typescript">its README</a></td></tr>
-            <tr><td>Python</td><td><code>pip install wasmkeep=={{ v }}</code></td><td><a href="{{ config.extra.tree }}/sdks/python">its README</a></td></tr>
-            <tr><td>Go (TinyGo)</td><td><code>go get github.com/wasmkeep/wasmkeep/sdks/go@v{{ v }}</code></td><td><a href="{{ config.extra.tree }}/sdks/go">its README</a></td></tr>
-            <tr><td>C, Zig</td><td>the SDK archive from the release</td><td>the README in each archive</td></tr>
+            <tr><td>Rust</td><td><code>cargo add wasmkeep-sdk</code></td><td><a href="{{ docs }}/tutorials/first-actor.html">Your first actor</a></td></tr>
+            <tr><td>TypeScript</td><td><code>npm install @wasmkeep/sdk</code></td><td><a href="{{ tree }}/examples/ts-counter">The counter</a></td></tr>
+            <tr><td>Python</td><td><code>pip install wasmkeep</code></td><td><a href="{{ tree }}/examples/py-counter">The counter</a></td></tr>
+            <tr><td>Go</td><td><code>go get github.com/wasmkeep/wasmkeep/sdks/go@v{{ v }}</code></td><td><a href="{{ tree }}/examples/go-counter">The counter</a></td></tr>
+            <tr><td>C, Zig</td><td>an archive in the <a href="{{ config.extra.github }}/releases/tag/v{{ v }}">release</a></td><td><a href="{{ tree }}/examples/c-counter">C</a>, <a href="{{ tree }}/examples/zig-counter">Zig</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small">Manual setup is an alternative to the scaffold above. Continue with your language’s guide, then run <code>wasmkeep dev</code>.</p>
+      <p class="small">They differ in size, speed and features: <a href="{{ docs }}/languages.html">which one to pick</a>. D, MoonBit and C# are experimental.</p>
     </li>
     <li>
-      <h2 id="tutorials">Follow the tutorials</h2>
-      <ul>
-        <li><a href="{{ docs }}/tutorials/first-actor.html">Your first actor</a>: a counter with its own database.</li>
-        <li><a href="{{ docs }}/tutorials/first-app.html">Your first app</a>: a front and its classes, run with <code>wasmkeep dev</code>.</li>
-        <li><a href="{{ docs }}/tutorials/one-node-to-three.html">From one node to three</a>: a cluster on one bucket, and a kill.</li>
-        <li><a href="{{ docs }}/deploy/buckets.html">Buckets</a>: which ones are soaked (R2, OVHcloud), and <code>wasmkeep cluster diagnose</code> to check yours before a cluster relies on it.</li>
-        <li><a href="{{ docs }}/tutorials/going-to-production.html">Going to production</a>, a checklist.</li>
+      <h2>Put it on your servers</h2>
+      <p>Each server runs the same file and points to the same bucket. One command sends your app to all of them:</p>
+      <pre class="term" tabindex="0" aria-label="Deploy"><code>wasmkeep deploy --bucket s3://my-bucket/prod</code></pre>
+      <ul class="plain">
+        <li><a href="{{ docs }}/tutorials/one-node-to-three.html">From one server to three</a>, all on your machine, with a kill</li>
+        <li><a href="{{ docs }}/deploy/three-nodes.html">Three real servers</a></li>
+        <li><a href="{{ docs }}/deploy/backup-and-restore.html">Backups</a>, before you need them</li>
       </ul>
     </li>
   </ol>
-  <aside>
-    <div class="callout">
-      <h3>See it survive a kill</h3>
-      <p>The repository's Compose example runs three nodes on one machine, sharing a MinIO bucket, with mutual TLS between them. Kill the node that runs an actor and another restores it from the bucket.</p>
-      <p><a href="{{ config.extra.tree }}/deploy/compose">deploy/compose</a></p>
-    </div>
-    <div class="callout">
-      <h3>This site's source is an example</h3>
-      <p>The site is built as a WasmKeep app: a Rust front that serves the pages and calls the language wall's counter actors. The complete app is available in the source repository. It is not deployed yet; run it locally to try the wall.</p>
-      <p><a href="{{ config.extra.source }}">WasmKeep/website</a></p>
-    </div>
-    <div class="callout">
-      <h3>The documentation</h3>
-      <p>Concepts, the API in every SDK, running a cluster, the security model and the benchmarks.</p>
-      <p><a href="{{ docs }}">docs.wasmkeep.dev</a></p>
-    </div>
-  </aside>
+  <p>Stuck, or it worked? <a href="{{ config.extra.github }}/issues/new">Tell us</a>. The rest is in the <a href="{{ docs }}">documentation</a>.</p>
 </div>
 {% endblock content %}

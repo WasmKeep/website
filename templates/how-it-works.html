@@ -1,74 +1,108 @@
 {% extends "base.html" %}
-{% block title %}{{ page.title }} - {{ config.title }}{% endblock title %}
+{% block title %}How it works - WasmKeep{% endblock title %}
+{% block og_title %}How WasmKeep works, in four pictures{% endblock og_title %}
 {% block description %}{{ page.description }}{% endblock description %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
 {% block content %}
 {%- set docs = config.extra.docs -%}
-{%- set blob = config.extra.blob -%}
 <header class="wrap page-head">
-  <h1>How it works</h1>
-  <p class="lead">Every node runs the same front. Each actor lives on one node at a time, with its own SQLite database, and every database is replicated to one bucket you own. The bucket also holds the leases, so there is no consensus cluster to run.</p>
+  <h1>How it works, in four pictures</h1>
+  <p class="toc"><a href="#actor">A program with its own data</a> <a href="#saved">Sent or confirmed</a> <a href="#dies">A server dies</a> <a href="#apps">Several apps</a></p>
 </header>
 
-<section class="wrap section" aria-labelledby="sim-title">
-  <h2 id="sim-title">Kill a node</h2>
-  <p class="small">Three nodes, six actors. Kill a node and watch its lease run out, then another node take its actors from the bucket. The clock runs five times faster than real time; the timings combine defaults with measured takeover targets. This is a model, not a live cluster.</p>
-  {% set sim_id = "sim" %}{% include "partials/sim.html" %}
-</section>
-
-<section class="band" aria-labelledby="steps-title">
-  <div class="wrap rail">
-    <div class="rail-head">
-      <h2 id="steps-title">What the diagram shows</h2>
-      <p>The same parts, in the order a request meets them.</p>
-      <p class="small"><a href="{{ docs }}/concepts.html">Concepts</a> and <a href="{{ docs }}/cluster.html">Running a cluster</a> have the details and the limits.</p>
-    </div>
-    <div class="prose">
-      <h3>A front on every node</h3>
-      <p>An app is a front and a set of actor classes, deployed together as one version. The front is a stateless WebAssembly component that serves pages and APIs; any front calls any actor by its address, like <code>room/42</code>, and can batch several calls into one.</p>
-      <h3>One node per actor, found through the bucket</h3>
-      <p>The node a request lands on finds the node that holds the actor and forwards the call once, over mutual TLS. A node takes an actor only when the bucket says nobody else holds it, so there is one writer per actor. Idle actors are given up after 30 s by default, and their next event starts them wherever it arrives.</p>
-      <h3>One SQLite database per actor</h3>
-      <p>Each actor's database is on its node's disk, written with plain SQL, one event at a time. What each event commits is uploaded to the bucket right after the event; a write made with <code>exec-durable</code> answers only once the bucket holds it. Plain writes may lose the latest events on a crash.</p>
-      <p><a href="/saved/">What saved means</a>: choose a crash moment and compare plain and durable writes.</p>
-      <h3>The bucket holds the leases</h3>
-      <p>Each node renews one lease in the bucket. When a node dies, a peer that has seen its heartbeat unchanged writes a fence once 15 s have passed (the 10 s lease plus 5 s of grace), and its actors are free. The wait is what keeps one writer per actor: a node that is only slow must stop acting on its own before anyone else starts.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap rail" aria-labelledby="death-title">
-  <div class="rail-head">
-    <h2 id="death-title">When a node dies, with the default timings</h2>
-    <p>What a caller sees meanwhile is in <a href="{{ docs }}/cluster.html#when-a-node-dies-what-a-caller-sees">When a node dies</a>.</p>
-  </div>
-  <ol class="timeline">
-    <li><strong>0 s</strong>: the node's last heartbeat. A write that reaches another node for one of its actors can get <code>503</code> with <code>Retry-After: 1</code>; an eligible read without a body may be kept and answered after takeover. A request already forwarded to a silent node can instead time out with <code>504</code>. A failed response does not prove the write never ran.</li>
-    <li><strong>10 s</strong>: its lease runs out. Peers stop trusting it over mutual TLS.</li>
-    <li><strong>15 to about 21 s</strong>: a peer writes the fence; the dead node's actors are free.</li>
-    <li><strong>Then the restore</strong>: the next request for each actor rebuilds its database from the bucket on the node it reaches, and that node answers. Measured end to end: 20.8 s at the median and 24.5 s at worst, over 39 kills in two hours on 0.18.2.</li>
-    <li><strong>Alarms</strong> of the dead node's actors fire elsewhere, late: 22.2 s at the median in the same run. They fire at least once. <a href="{{ config.extra.github }}/blob/main/bench/results/2026-12-24-v0.18.2-kill-test/README.md">The kill test of 0.18.2</a>.</li>
-  </ol>
-</section>
-
-<section class="band band-end" aria-labelledby="not-title">
-  <div class="wrap rail">
-    <div class="rail-head">
-      <h2 id="not-title">What it does not do</h2>
-    </div>
-    <div class="prose">
-      <ul>
-        <li><strong>No edge network.</strong> A cluster runs in one region, next to its bucket; there is no global routing to a nearby location.</li>
-        <li><strong>No instant failover.</strong> A dead node's actors wait for its lease and the grace period, then a restore: seconds, measured above.</li>
-        <li><strong>The bucket is a hard dependency.</strong> A node cut off from it for 8 s stops serving its actors until it reaches the bucket again.</li>
-        <li><strong>Not a database for queries across actors.</strong> Each actor's data is fast to reach through it and slow to query across; keep Postgres for reporting and search.</li>
+<section class="wrap section" id="actor" aria-labelledby="actor-title">
+  <h2 id="actor-title">1. A program with its own data</h2>
+  <div class="split">
+    <div>
+      <p>Most apps keep everything in one big database, and many servers fight over the same rows. WasmKeep turns it around: each room, user or device gets a small program of its own (an <em>actor</em>), with a private database.</p>
+      <ul class="plain">
+        <li><strong>It has a name</strong>, such as <code>room/lobby</code>. The first request to a name creates it.</li>
+        <li><strong>It does one thing at a time.</strong> Two requests can never mix, so you write no locks.</li>
+        <li><strong>It sleeps when nobody calls</strong>, and wakes with its data, its alarm and its open connections.</li>
+        <li><strong>It is closed in.</strong> It is compiled to WebAssembly, and can touch only its own data and what you allow.</li>
       </ul>
-      <h3>This site's source</h3>
-      <p>This site is built as a WasmKeep app (<a href="{{ config.extra.source }}">source</a>): a Rust front that serves the pages, built with Zola and embedded at build time, and the language wall's API. Each wall counter is an actor named <code>wall</code> in its language’s class, reached only by the front. The <code>wall-room/main</code> actor holds the WebSockets that broadcast updates.</p>
+      <p class="links"><a href="{{ docs }}/concepts.html">Concepts, in full</a></p>
+    </div>
+    {% include "partials/fig-actor.html" %}
+  </div>
+</section>
+
+<section class="band" id="saved" aria-labelledby="saved-title">
+  <div class="wrap section">
+    <h2 id="saved-title">2. Sent, or confirmed</h2>
+    <p class="lead">Your code chooses, for each write, when the caller hears “ok”.</p>
+    <div class="flows">
+      <figure>
+        <figcaption><strong>Sent</strong> (<code>exec</code>): quick, for what you can afford to lose</figcaption>
+        <ol class="flow">
+          <li>Written on the server</li>
+          <li class="ok">The caller hears “ok”</li>
+          <li class="crash">{{<icon name="power" />}}A crash here loses it</li>
+          <li class="safe">Copied to the bucket</li>
+        </ol>
+      </figure>
+      <figure>
+        <figcaption><strong>Confirmed</strong> (<code>execDurable</code>): for what must not be lost</figcaption>
+        <ol class="flow">
+          <li>Written on the server</li>
+          <li class="safe">Copied to the bucket</li>
+          <li class="ok">The caller hears “ok”</li>
+          <li class="fine">{{<icon name="check" />}}A crash here loses nothing</li>
+        </ol>
+      </figure>
+    </div>
+    <p>Waiting for the bucket took 60 ms at the median, with the servers next to it and under load (0.18.2). If the caller hears nothing at all, the write may or may not be there: make it safe to send again.</p>
+    <p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means, with code and other modes</a></p>
+  </div>
+</section>
+
+<section class="wrap section" id="dies" aria-labelledby="dies-title">
+  <h2 id="dies-title">3. A server dies: why about 20 seconds</h2>
+  <p class="lead">Most of it is a wait, on purpose. A silent server may only be slow, and two servers must never run the same program.</p>
+  <ol class="ruler">
+    <li><span class="ruler-bar"></span><strong>0 to 10 s</strong><span>Each server holds a right to run its programs (a <em>lease</em>), which it renews in the bucket. The dead one no longer does, so it runs out.</span></li>
+    <li><span class="ruler-bar"></span><strong>10 to 15 s</strong><span>Five more seconds, to be certain it has stopped.</span></li>
+    <li><span class="ruler-bar"></span><strong>15 to about 21 s</strong><span>Its programs are free. Another server reads each one's data from the bucket and goes on.</span></li>
+  </ol>
+  <p>Meanwhile, most reads wait for their answer, and writes are told to try again. Everything on the other servers goes on. On a busy server, count 21 to 25 seconds. <a href="/#demo">Try it on the drawing</a></p>
+  <p class="links"><a href="{{ docs }}/failover-and-scaling.html">What a caller sees, case by case</a></p>
+</section>
+
+<section class="band" id="apps" aria-labelledby="apps-title">
+  <div class="wrap section">
+    <h2 id="apps-title">4. Same servers, several apps</h2>
+    <div class="split">
+      <div>
+        <p>A group of servers that share a bucket (a <em>cluster</em>) can run several apps. Each app has its own web address, its own data and its own updates, and gets a share of every server.</p>
+        <p>They share a process, so this is for your own apps, or for tenants you trust.</p>
+        <p class="links"><a href="{{ docs }}/reference/node-file.html">Serving several apps</a></p>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 400 236" role="img" aria-labelledby="fig-apps-t fig-apps-d">
+          <title id="fig-apps-t">Three apps on three servers</title>
+          <desc id="fig-apps-d">Each of the three servers runs a part of the shop, the chat and the intranet. All three keep their data in one bucket, in separate places.</desc>
+          {%- for x in [8, 140, 272] %}
+          <rect class="g-prog" x="{{ x }}" y="8" width="120" height="142" rx="12"/>
+          <rect class="g-app1" x="{{ x + 10 }}" y="20" width="100" height="34" rx="7"/><text class="g-text" x="{{ x + 60 }}" y="42" text-anchor="middle">shop</text>
+          <rect class="g-app2" x="{{ x + 10 }}" y="62" width="100" height="34" rx="7"/><text class="g-text" x="{{ x + 60 }}" y="84" text-anchor="middle">chat</text>
+          <rect class="g-app3" x="{{ x + 10 }}" y="104" width="100" height="34" rx="7"/><text class="g-text" x="{{ x + 60 }}" y="126" text-anchor="middle">intranet</text>
+          <path class="g-line" d="M{{ x + 60 }} 152v26"/>
+          {%- endfor %}
+          <rect class="g-bucket" x="8" y="180" width="384" height="48" rx="10"/>
+          <text class="g-text" x="200" y="210" text-anchor="middle">one storage bucket</text>
+        </svg>
+      </figure>
     </div>
   </div>
+</section>
+
+<section class="wrap section" aria-labelledby="not-title">
+  <h2 id="not-title">What it is not for</h2>
+  <ul class="plain">
+    <li><strong>Reports and search over everything.</strong> Each program sees only its own data. Keep a database for that.</li>
+    <li><strong>One very busy thing.</strong> A program does one thing at a time, on one server. Split it: one per room, not one per app.</li>
+    <li><strong>Answering from the nearest city.</strong> A cluster lives in one region, next to its bucket. If the bucket is out of reach, the programs stop until it is back.</li>
+  </ul>
+  <p class="links"><a href="{{ docs }}/limitations.html">All current limits</a></p>
 </section>
 {% endblock content %}
-{% block scripts %}
-<script src="{{ get_url(path='failover-model.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
-<script src="{{ get_url(path='failover.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
-{% endblock scripts %}

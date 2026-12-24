@@ -1,243 +1,101 @@
 {% extends "base.html" %}
 {% block content %}
+{%- set docs = config.extra.docs -%}
 {%- set tree = config.extra.tree -%}
-{%- set blob = config.extra.blob -%}
 <section class="hero wrap" aria-labelledby="hero-title">
-  <div class="hero-text">
-    <h1 id="hero-title">Stateful WASI 0.2 actors, on servers you own.</h1>
-    <p class="lead">WasmKeep runs one small program per room, user, tenant or device. Each actor is a WebAssembly component with its own SQLite database. It handles one event at a time and replicates its database to your bucket.</p>
-    <p class="status">{{<icon name="alert" />}}<span><strong>Alpha, {{ config.extra.release }}.</strong> A good fit for side projects, internal tools and staging, with backups. Not yet for the only copy of data you cannot lose. <a href="{{ config.extra.docs }}/overview.html">What works today</a>.</span></p>
+  <div>
+    <h1 id="hero-title">Small programs that keep their data when a server dies</h1>
+    <p class="lead">WasmKeep runs the live parts of your app, such as chat rooms, sessions, counters and AI agents, on servers you own. Each room or user gets its own small program with its own database. When a server dies, another takes over in about 20 seconds.</p>
+    <p class="status"><strong>Alpha.</strong> Good today for side projects, internal tools and staging. <a href="/for-companies/#road">The road to 1.0</a></p>
     <p class="actions">
-      <a class="button primary" href="/how-it-works/">{{<icon name="arrow" />}}<span>How it works</span></a>
-      <a class="button" href="/get-started/">{{<icon name="terminal" />}}<span>Get started</span></a>
-      <a class="button quiet" href="{{ config.extra.docs }}">{{<icon name="book" />}}<span>Docs</span></a>
+      <a class="button primary" href="#developers">I write the code</a>
+      <a class="button" href="#companies">I decide for a company</a>
     </p>
-    <div class="install">
-      <p class="install-label">Install on Linux (x86_64 or aarch64, glibc 2.28 or newer)</p>
-      {% include "partials/install.html" %}
-      <p class="install-note">Every release file is signed: <a href="{{ config.extra.docs }}/deploy/single-node.html">check a download</a> before you trust it. Or run the image <code>ghcr.io/wasmkeep/wasmkeep:{{ config.extra.release }}</code>.</p>
-    </div>
   </div>
-
-  <figure class="ledger" aria-labelledby="ledger-cap">
-    <ol class="ledger-list">
-      <li><code class="addr"><span class="addr-class">room</span>/lobby-42</code><span class="ledger-db">{{<icon name="database" />}}its own SQLite</span><span class="ledger-what">members, recent messages, open sockets</span></li>
-      <li><code class="addr"><span class="addr-class">user</span>/ada</code><span class="ledger-db">{{<icon name="database" />}}its own SQLite</span><span class="ledger-what">session, cart, settings</span></li>
-      <li><code class="addr"><span class="addr-class">tenant</span>/acme</code><span class="ledger-db">{{<icon name="database" />}}its own SQLite</span><span class="ledger-what">quota, plugins, their data only</span></li>
-      <li><code class="addr"><span class="addr-class">device</span>/th-0193</code><span class="ledger-db">{{<icon name="database" />}}its own SQLite</span><span class="ledger-what">last readings, an alarm every minute</span></li>
-    </ol>
-    <div class="ledger-bucket">{{<icon name="bucket" />}}<span>Replicated to your S3-compatible bucket</span></div>
-    <figcaption id="ledger-cap">One actor per room, user, tenant or device. An address is a class and a name; each name is its own actor, with its own database, running one event at a time. Idle actors leave memory and wake on their next event.</figcaption>
-  </figure>
+  {% include "partials/fig-actor.html" %}
 </section>
 
-<section class="band" aria-labelledby="why-title">
-  <div class="wrap rail">
-    <div class="rail-head">
-      <h2 id="why-title">Why WasmKeep</h2>
-      <p>One actor per piece of state, with the runtime on your servers and the data in your bucket.</p>
-      <p><a href="/compare/">How it compares, and when to pick something else</a></p>
-    </div>
-    <ul class="why">
-      <li>
-        <h3>{{<icon name="server" />}}Your servers, an S3-compatible bucket</h3>
-        <p>One binary per node; nodes share a bucket you own. Soaked against Cloudflare R2 and OVHcloud Object Storage with nodes killed under load.</p>
-      </li>
-      <li>
-        <h3>{{<icon name="languages" />}}Languages that build WASI 0.2 components</h3>
-        <p>Actors implement WasmKeep's interfaces as WASI 0.2 components; SDK features vary by language. Rust, Zig and C cost about the same per request: 104, 107 and 110 µs of server CPU on one workstation.<a class="fn" href="#n3" aria-label="Source 3">3</a></p>
-      </li>
-      <li>
-        <h3>{{<icon name="cloud" />}}Durable writes acknowledged once in the bucket</h3>
-        <p>A write made with <code>exec-durable</code> answers after the bucket holds it, so it survives its node: none of 868,801 acknowledged durable writes was lost while 39 nodes were killed (0.18.2).<a class="fn" href="#n1" aria-label="Source 1">1</a> Plain writes may lose the latest events on a crash.</p>
-      </li>
-      <li>
-        <h3>{{<icon name="check" />}}Apache-2.0, developed in the open</h3>
-        <p>Published benchmarks link to raw CSVs, including runs that failed a check. Pull requests are welcome, under a CLA.</p>
-      </li>
-    </ul>
+<section class="band" id="demo" aria-labelledby="demo-title">
+  <div class="wrap section">
+    <h2 id="demo-title">Kill a server and see what is left</h2>
+    {% include "partials/demo.html" %}
+    <p class="proof"><strong>We did it for real.</strong> Version 0.18.2, three servers, two hours under load, one killed every three minutes: 39 kills, 868,801 confirmed writes, <strong>none lost</strong>. A program took writes again after 20.8 seconds at the median, 24.5 at worst. <a href="{{ config.extra.kill_test }}">The test, and what it does not cover</a></p>
   </div>
 </section>
 
-<section class="wrap section demo" aria-labelledby="demo-title">
-  <h2 id="demo-title">Kill a node and watch the takeover</h2>
-  <p class="small">Three nodes, six actors, one bucket: a model of the default timings, five times faster than real time. <a href="/how-it-works/">How it works</a> explains each step.</p>
-  {% set sim_id = "home-sim" %}{% include "partials/sim.html" %}
-  <p class="saved-invite"><a href="/saved/">What saved means</a>: scrub a write's timeline, choose a crash moment, and see which writes survive.</p>
-</section>
-
-<section class="band" aria-labelledby="code-title">
-  <div class="wrap rail">
-    <div class="rail-head">
-      <h2 id="code-title">One counter, six languages</h2>
-      <p>The counter from the repository's examples, written six ways. Each builds a WASI 0.2 component for WasmKeep’s interfaces. SDK features vary by language; the comments explain write durability.</p>
-      <p class="small">Excerpts of <code>examples/</code> at v{{ config.extra.release }}, each built in CI. D, MoonBit and C# counters exist too (experimental). <a href="{{ config.extra.docs }}/languages.html">Languages</a> has the trade-offs, with numbers.</p>
+<section class="wrap section" id="developers" aria-labelledby="dev-title">
+  <h2 id="dev-title">For developers</h2>
+  <p class="lead">You write one small program. WasmKeep runs a separate copy for every name you use: <code>visits/lobby</code>, <code>visits/kitchen</code>. Such a program is called an <em>actor</em>.</p>
+  <div class="split split-code">
+    <div>
+      <pre class="code" tabindex="0" aria-label="A visit counter in TypeScript"><code>{% include "partials/code-visits.html" %}</code></pre>
+      <p class="small">TypeScript, complete. <code>execDurable</code> means: answer only once the write is safe.</p>
     </div>
-    <div class="tabs" data-tabs>
-      {%- set langs = [
-        ["rust", "Rust", "counter", "cargo add wasmkeep-sdk"],
-        ["typescript", "TypeScript", "ts-counter", "npm install @wasmkeep/sdk"],
-        ["python", "Python", "py-counter", "pip install wasmkeep"],
-        ["go", "Go", "go-counter", "go get github.com/wasmkeep/wasmkeep/sdks/go@v" ~ config.extra.release],
-        ["zig", "Zig", "zig-counter", "wasmkeep-zig-sdk-" ~ config.extra.release ~ ".tar.gz, from the release"],
-        ["c", "C", "c-counter", "wasmkeep-c-sdk-" ~ config.extra.release ~ ".tar.gz, from the release"],
-      ] %}
-      {%- for l in langs %}
-      <section class="tab-panel" id="code-{{ l[0] }}" data-tab-label="{{ l[1] }}" aria-labelledby="code-{{ l[0] }}-h">
-        <h3 class="tab-h" id="code-{{ l[0] }}-h">{{ l[1] }}</h3>
-        <pre class="code" tabindex="0"><code>{% if l[0] == "rust" %}{% include "partials/code-rust.html" %}{% elif l[0] == "typescript" %}{% include "partials/code-typescript.html" %}{% elif l[0] == "python" %}{% include "partials/code-python.html" %}{% elif l[0] == "go" %}{% include "partials/code-go.html" %}{% elif l[0] == "zig" %}{% include "partials/code-zig.html" %}{% else %}{% include "partials/code-c.html" %}{% endif %}</code></pre>
-        <p class="tab-meta"><span><code>{{ l[3] }}</code></span><a href="{{ tree }}/examples/{{ l[2] }}">examples/{{ l[2] }}</a></p>
-      </section>
-      {%- endfor %}
+    <div>
+      <pre class="term" tabindex="0" aria-label="Three requests to it"><code><span class="cm">$</span> curl localhost:8080/actor/visits/lobby
+Visit number 1
+<span class="cm">$</span> curl localhost:8080/actor/visits/lobby
+Visit number 2
+<span class="cm">$</span> curl localhost:8080/actor/visits/kitchen
+Visit number 1</code></pre>
+      <ul class="ticks">
+        <li>{{<icon name="check" />}}<span><strong>No locks.</strong> A program handles one request at a time.</span></li>
+        <li>{{<icon name="check" />}}<span><strong>No database to set up.</strong> Each has its own SQLite.</span></li>
+        <li>{{<icon name="check" />}}<span><strong>Asleep when idle.</strong> It leaves memory, and wakes in about a millisecond.</span></li>
+        <li>{{<icon name="check" />}}<span><strong>Your language.</strong> Rust, TypeScript, Python, Go, C or Zig, compiled to WebAssembly.</span></li>
+      </ul>
+      <p class="actions"><a class="button primary" href="/get-started/">Get started</a><a class="button" href="/how-it-works/">How it works</a></p>
     </div>
   </div>
 </section>
 
-<section id="wall" class="wrap rail wall" aria-labelledby="wall-title">
-  <div class="rail-head">
-    <h2 id="wall-title">Try it: a live actor</h2>
-    <p>Each available tile calls a counter actor from the examples, one actor named <code>wall</code> per language class. Add one, and the count is written to that actor's own SQLite database.</p>
-    <p class="small">This app uses the signed Rust, TypeScript, Python, Go (TinyGo), C and Zig counters from {{ config.extra.release }}. D, MoonBit and C# are not enabled. The site is not deployed yet; run it locally to try the wall.</p>
+<section class="band" id="companies" aria-labelledby="co-title">
+  <div class="wrap section">
+    <h2 id="co-title">For companies</h2>
+    <dl class="answers">
+      <div><dt>What problem does it take away?</dt><dd>Building and running your own locking, message passing and recovery for the features that are live.</dd></div>
+      <div><dt>What does it cost?</dt><dd>Your servers and a storage bucket. The software is free and open source; there is no account and no fee.</dd></div>
+      <div><dt>What happens when a server dies?</dt><dd>The others take its programs over in about 20 seconds. Writes that were confirmed are still there.</dd></div>
+      <div><dt>Where is our data?</dt><dd>On your servers and in a bucket you choose, as ordinary SQLite databases.</dd></div>
+      <div><dt>Is it ready?</dt><dd>For side projects, internal tools and staging, yes. Not yet for the only copy of data you cannot lose.</dd></div>
+    </dl>
+    <p class="actions"><a class="button primary" href="/for-companies/">Costs, data and maturity</a><a class="button" href="/compare/">Compare with others</a></p>
   </div>
-  <div class="wall-body">
+</section>
+
+<section class="wrap section" aria-labelledby="build-title">
+  <h2 id="build-title">What you can build</h2>
+  <ul class="cards">
+    <li><h3>{{<icon name="chat" />}}Live rooms</h3><p>Chat, presence, shared documents, games. Connections stay open while the room sleeps.</p><p class="links"><a href="{{ tree }}/examples/chat-room">Chat room example</a></p></li>
+    <li><h3>{{<icon name="gauge" />}}Exact counts</h3><p>Quotas, stock, votes, limits per customer. One request at a time, so the count is always right.</p><p class="links"><a href="{{ tree }}/examples/rate-limiter">Rate limiter example</a></p></li>
+    <li><h3>{{<icon name="bell" />}}Reminders and long jobs</h3><p>A program can set its own alarm. Queues and step-by-step workflows are built on it.</p><p class="links"><a href="{{ docs }}/workflows.html">Workflows</a> <a href="{{ docs }}/kv-and-queues.html">Key-value and queues</a></p></li>
+    <li><h3>{{<icon name="bot" />}}AI agents</h3><p>One program for each conversation: its history, its tools, its reminders.</p><p class="links"><a href="{{ tree }}/examples/agent">Agent example</a></p></li>
+    <li><h3>{{<icon name="window" />}}A whole web app</h3><p>Pages, an API and stored files, deployed together. This site is one.</p><p class="links"><a href="{{ docs }}/build/react.html">A React app</a> <a href="{{ docs }}/files.html">Files</a></p></li>
+    <li><h3>{{<icon name="database" />}}Next to what you have</h3><p>Keep your main database for reports and search. Programs can talk to it.</p><p class="links"><a href="{{ docs }}/connect-postgres.html">PostgreSQL</a> <a href="{{ docs }}/connect-mysql.html">MySQL</a> <a href="{{ docs }}/connect-redis.html">Redis</a> <a href="{{ docs }}/connect-nats.html">NATS</a></p></li>
+  </ul>
+  <p>And to run it: <a href="{{ docs }}/deploy/backup-and-restore.html">backups, and restore of a single program</a>, <a href="{{ docs }}/cluster-upgrades.html">upgrades one server at a time</a>, <a href="/how-it-works/#apps">several apps on the same servers</a>, <a href="{{ docs }}/cluster.html">encrypted traffic between servers</a>, <a href="{{ docs }}/project-file.html#ingress-limits">rate limits</a>, <a href="{{ docs }}/monitoring.html">metrics and traces</a>, and an <a href="{{ docs }}/inspector.html">inspector</a>.</p>
+</section>
+
+<section class="band" id="wall" aria-labelledby="wall-title">
+  <div class="wrap section">
+    <h2 id="wall-title">Press a real one</h2>
+    <p>This page runs on WasmKeep. Each button calls a small program written in that language, which adds one to its own database. Everyone sees the same count.</p>
     <ul class="wall-grid">
       {%- for lang in config.extra.wall %}
       <li class="wall-item" data-lang="{{ lang.class }}">
         <span class="wall-name">{{ lang.name }}</span>
-        <code class="wall-addr">{{ lang.class }}/wall</code>
-        %wall:{{ lang.class }}%
+        <span class="wall-count">-</span>
+        <form method="post" action="/api/wall/{{ lang.class }}"><button type="submit" aria-label="Add one in {{ lang.name }}">+1</button></form>
       </li>
       {%- endfor %}
     </ul>
-    <p class="wall-status" role="status" aria-live="polite"></p>
-    <p class="small">The wall updates live over a WebSocket held by one actor, <code>wall-room/main</code>.</p>
-    <div class="identity">
-      <h3>Behind the tiles</h3>
-      <dl class="identity-list">
-        <div><dt>Actor</dt><dd data-id="addrs"><code>rust/wall</code></dd></div>
-        <div><dt>Stored count</dt><dd data-id="total">-</dd></div>
-        <div><dt>Where it lives</dt><dd>Its own SQLite database, written one event at a time.</dd></div>
-      </dl>
-      <details class="raw">
-        <summary>The front's answer, as JSON</summary>
-        <pre class="code" tabindex="0"><code data-id="json">Updates when JavaScript runs: GET /api/wall</code></pre>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="numbers-title">
-  <div class="wrap rail">
-    <div class="rail-head">
-      <h2 id="numbers-title">Measured, with the raw files</h2>
-      <p>These measurements come from the raw CSVs linked below. Each describes a specific workload and machine, not a performance guarantee.</p>
-      <p class="small"><a href="{{ config.extra.docs }}/benchmarks.html#three-nodes-against-a-real-bucket">Three nodes against a real bucket</a> describes the soaks; the harness is <a href="{{ config.extra.github }}/tree/main/bench/kill">bench/kill</a>.</p>
-    </div>
-    <div>
-      <ul class="stats">
-        <li><span class="stat-n">0</span><span class="stat-l">acknowledged durable writes lost, of 868,801, with 39 nodes killed under load in two hours on three VPS (0.18.2)</span><a class="fn" href="#n1" aria-label="Source 1">1</a></li>
-        <li><span class="stat-n">20.8 s</span><span class="stat-l">median until a dead node's actors are writable again elsewhere; 24.5 s at worst (0.18.2)</span><a class="fn" href="#n2" aria-label="Source 2">2</a></li>
-        <li><span class="stat-n">60 ms</span><span class="stat-l">median durable write as a client sees it, next to the bucket, under load; 290 ms at p99 (0.18.2)</span><a class="fn" href="#n2" aria-label="Source 2">2</a></li>
-        <li><span class="stat-n">61 µs</span><span class="stat-l">median read of a resident Rust actor; 250 KB of memory per resident actor (before 0.1.0)</span><a class="fn" href="#n3" aria-label="Source 3">3</a></li>
-      </ul>
-      <ol class="notes">
-        <li id="n1">The kill test of 0.18.2: three OVHcloud VPS next to OVHcloud Object Storage, two hours, a node killed every three minutes. All 312 alarms fired. Two plain writes were lost, as their contract permits: <a href="{{ config.extra.github }}/blob/main/bench/results/2026-12-24-v0.18.2-kill-test/README.md">what was measured, and what it does not cover</a>.</li>
-        <li id="n2">The same run: <a href="{{ config.extra.docs }}/benchmarks.html#two-hours-on-0182-killing-a-node-every-three-minutes">all its timings</a>.</li>
-        <li id="n3">A 16-core workstation, data on tmpfs, eight clients: <a href="{{ blob }}/bench/results/2026-11-06-351ea57.csv">2026-11-06-351ea57.csv</a>. The machine changes the answer; read it as an order of magnitude.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="wrap rail" aria-labelledby="bucket-title">
-  <div class="rail-head">
-    <h2 id="bucket-title">Your bucket</h2>
-    <p>Everything a cluster shares lives in one bucket, through the S3 API. Every node checks at start that the bucket refuses a stale conditional write, and stays not ready if it does not.</p>
-    <p class="small"><a href="{{ config.extra.docs }}/deploy/buckets.html">Buckets</a> lists what WasmKeep needs from one, and how to check yours.</p>
-  </div>
-  <dl class="buckets">
-    <div>
-      <dt>{{<icon name="check" />}}Soaked with nodes killed</dt>
-      <dd>Cloudflare R2, OVHcloud Object Storage</dd>
-    </div>
-    <div>
-      <dt>{{<icon name="code" />}}Used in tests and benchmarks</dt>
-      <dd>MinIO and moto, run locally</dd>
-    </div>
-    <div>
-      <dt>{{<icon name="book" />}}Documents both conditional writes; not tested by us yet</dt>
-      <dd>AWS S3 (<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html">its conditional writes</a>)</dd>
-    </div>
-    <div>
-      <dt>{{<icon name="terminal" />}}Anything else S3-compatible</dt>
-      <dd>Run <code>wasmkeep cluster diagnose</code> against it first; a node refuses a bucket that ignores conditional writes.</dd>
-    </div>
-    <div class="bucket-no">
-      <dt>{{<icon name="x" />}}Not supported yet</dt>
-      <dd>Google Cloud Storage and Azure Blob Storage: WasmKeep speaks only the S3 API today, and has no native backend for either yet.</dd>
-    </div>
-  </dl>
-</section>
-
-<section class="wrap rail" aria-labelledby="uses-title">
-  <div class="rail-head">
-    <h2 id="uses-title">What people build with actors</h2>
-    <p>Many small, independent pieces of state, each with a modest stream of events, often with WebSockets or timers. Keep Postgres for what spans everything.</p>
-    <p class="small"><a href="{{ config.extra.docs }}/use-cases.html">Use cases</a> compares each one with stateless servers, Postgres and Valkey.</p>
-  </div>
-  <ul class="uses">
-    <li>
-      <h3>{{<icon name="chat" />}}Rooms and presence</h3>
-      <p>One actor per room: its sockets, members and the order of its messages in one place. Sockets stay open while it sleeps.</p>
-      <a href="{{ tree }}/examples/chat-room">examples/chat-room</a>
-    </li>
-    <li>
-      <h3>{{<icon name="gauge" />}}Rate limits and quotas</h3>
-      <p>One actor per API key or tenant handles one event at a time, so the count is exact without a lock.</p>
-      <a href="{{ tree }}/examples/rate-limiter">examples/rate-limiter</a>
-    </li>
-    <li>
-      <h3>{{<icon name="bell" />}}Monitors and reminders</h3>
-      <p>An alarm on the actor, delivered at least once, also when its node dies. No cron, job table or lock.</p>
-      <a href="{{ tree }}/examples/watch">examples/watch</a>
-    </li>
-    <li>
-      <h3>{{<icon name="bot" />}}AI agents</h3>
-      <p>A conversation is state plus a loop: its history in SQLite, a model over HTTP, a reminder tool on an alarm.</p>
-      <a href="{{ tree }}/examples/agent">examples/agent</a>
-    </li>
-    <li>
-      <h3>{{<icon name="flow" />}}Workflows</h3>
-      <p>Durable steps as a library on an ordinary actor, in Rust and TypeScript, with clients in the other SDKs.</p>
-      <a href="{{ tree }}/examples/workflows">examples/workflows</a>
-    </li>
-    <li>
-      <h3>{{<icon name="window" />}}An app with a front</h3>
-      <p>A stateless front serves pages and APIs and calls the actors, as this site's source does.</p>
-      <a href="{{ tree }}/examples/todo-front">examples/todo-front</a>
-    </li>
-  </ul>
-</section>
-
-<section class="band band-end" aria-labelledby="next-title">
-  <div class="wrap rail">
-    <div class="rail-head">
-      <h2 id="next-title">Where to go next</h2>
-      <p>Follow the path from the actor model to durability and the alternatives. Then try a local app.</p>
-    </div>
-    <ul class="next">
-      <li><a href="/how-it-works/"><strong>How it works</strong><span>Kill a node in the diagram and watch another take its actors.</span></a></li>
-      <li><a href="/saved/"><strong>What saved means</strong><span>See what survives a crash, and what an acknowledgement promises.</span></a></li>
-      <li><a href="/compare/"><strong>Compare</strong><span>Durable Objects, celld, Rivet, Golem, Orleans, Dapr, Temporal, Restate.</span></a></li>
-      <li><a href="/get-started/"><strong>Get started</strong><span>Install, scaffold an app and run it locally.</span></a></li>
-      <li><a href="{{ config.extra.docs }}"><strong>Documentation</strong><span>docs.wasmkeep.dev</span></a></li>
-    </ul>
+    <p class="wall-status" role="status"></p>
+    <noscript><p class="small">The counts need JavaScript. The buttons work without it and answer with the new counts.</p></noscript>
+    <p class="small"><a href="{{ tree }}/examples/counter/src/lib.rs">The Rust one</a> and <a href="{{ tree }}/examples/ts-counter/src/index.ts">the TypeScript one</a>, as released.</p>
   </div>
 </section>
 {% endblock content %}
 {% block scripts %}
-<script src="{{ get_url(path='tabs.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
+<script src="{{ get_url(path='demo.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 <script src="{{ get_url(path='wall.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
-<script src="{{ get_url(path='failover-model.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
-<script src="{{ get_url(path='failover.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 {% endblock scripts %}

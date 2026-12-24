@@ -1,5 +1,5 @@
 +++
 title = "Get started"
-description = "Install WasmKeep, scaffold a TypeScript app with a front and a durable counter, then run wasmkeep dev. Manual SDK setup is an alternative."
+description = "Install WasmKeep, run a ready-made program, then write your own in TypeScript, Rust, Python, Go, C or Zig."
 template = "get-started.html"
 +++

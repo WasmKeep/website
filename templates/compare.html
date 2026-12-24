@@ -1,140 +1,62 @@
 {% extends "base.html" %}
-{% block title %}{{ page.title }} - {{ config.title }}{% endblock title %}
+{% block title %}Compare - WasmKeep{% endblock title %}
+{% block og_title %}WasmKeep compared: when to pick it, and when not{% endblock og_title %}
 {% block description %}{{ page.description }}{% endblock description %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
 {% block content %}
 {%- set docs = config.extra.docs -%}
-{%- set blob = config.extra.blob -%}
 <header class="wrap page-head">
-  <p class="eyebrow">Model · State · Runtime · Operations</p>
-  <h1>Compare feature by feature</h1>
-  <p class="lead">WasmKeep and the projects closest to it: when each is the better choice.</p>
-  <nav class="page-toc" aria-label="On this page"><a href="#pick-us-title">Fit</a><a href="#picks-title">Alternatives</a><a href="#durable-objects">Durable Objects</a><a href="#celld">celld</a></nav>
+  <h1>When to pick it, and when not</h1>
+  <p class="lead">Others run small programs with their own data too. The difference is who runs the servers, in which language you write, and how old they are.</p>
 </header>
 
-<section class="wrap section" aria-labelledby="pick-us-title">
-  <h2 id="pick-us-title">Pick WasmKeep when</h2>
-  <ul class="why why-4">
-    <li><h3>{{<icon name="server" />}}You want to own the deployment</h3><p>One binary per node, on your servers, with replicated state in your S3-compatible bucket.</p></li>
-    <li><h3>{{<icon name="languages" />}}Your actors fit WASI 0.2</h3><p>Run compiled components with private SQLite state. Choose a language by its SDK support, not just whether it compiles.</p></li>
-    <li><h3>{{<icon name="cloud" />}}A reply must survive its node</h3><p>In a cluster, <code>exec-durable</code> waits for your bucket before acknowledging. Plain writes have a weaker contract. <a href="/saved/">What saved means</a>.</p></li>
-    <li><h3>{{<icon name="check" />}}You can evaluate a young runtime</h3><p>Apache-2.0, open contributions under a CLA, and published benchmark evidence. {{ config.extra.release }} is alpha: start with side projects, internal tools or staging.</p></li>
-  </ul>
-</section>
-
-<section class="band" aria-labelledby="picks-title">
-  <div class="wrap rail">
-    <div class="rail-head">
-      <h2 id="picks-title">Pick them instead when</h2>
-      <p>WasmKeep is young. These alternatives have different strengths; use each project’s own docs to evaluate your application.</p>
-      <p class="small">More on <a href="#durable-objects">Durable Objects</a> and <a href="#celld">celld</a> below, with measurements.</p>
-    </div>
-    <ul class="picks">
-      <li>
-        <h3><a href="#durable-objects">Cloudflare Durable Objects</a></h3>
-        <p>You want a managed global network, years of production at Cloudflare's scale, a mature JavaScript ecosystem and no servers to run.</p>
-      </li>
-      <li>
-        <h3><a href="#celld">celld</a></h3>
-        <p>You already have Workers code and want it on your own machines as it is, with the Workers platform pieces (KV, Queues, D1, R2) beside it. WasmKeep has its own API and no Workers compatibility.</p>
-      </li>
-      <li>
-        <h3>Rivet</h3>
-        <p>Your backend is TypeScript and you want actors inside it, on Node.js or Bun.</p>
-      </li>
-      <li>
-        <h3>Golem</h3>
-        <p>You want durable execution of a whole agent, replaying its interactions after a failure, with embedded SQLite available for structured per-agent state.</p>
-      </li>
-      <li>
-        <h3>Orleans</h3>
-        <p>Your team writes .NET and your state belongs in a database you already run. Orleans is mature, and Microsoft runs it in its own services.</p>
-      </li>
-      <li>
-        <h3>Dapr actors</h3>
-        <p>You run Kubernetes and want actors beside Dapr's other building blocks, from many languages, on a state store you already have.</p>
-      </li>
-      <li>
-        <h3>Temporal</h3>
-        <p>Your problem is long-running workflows across services (orders, payments, provisioning) more than many small pieces of state.</p>
-      </li>
-      <li>
-        <h3>Restate</h3>
-        <p>You want durable handlers and per-key state in front of services you already have, in your existing language, with one server to run.</p>
-      </li>
-    </ul>
+<section class="wrap section" aria-label="In short">
+  <div class="two">
+    <div class="box yes"><h2>{{<icon name="check" />}}Pick WasmKeep when</h2><ul class="plain">
+      <li>It must run on your own servers, with the data in your own bucket</li>
+      <li>You want Rust, Python, Go, C or Zig to be as welcome as TypeScript</li>
+      <li>You run several apps, and want them on the same servers</li>
+      <li>Alpha is fine for what you have in mind</li>
+    </ul></div>
+    <div class="box no"><h2>{{<icon name="x" />}}Pick something else when</h2><ul class="plain">
+      <li>You do not want to run servers</li>
+      <li>You need years of production behind it</li>
+      <li>You have code for Cloudflare Workers already</li>
+      <li>Your app is mostly heavy JavaScript</li>
+    </ul></div>
   </div>
 </section>
 
-<section class="wrap section" id="durable-objects" aria-labelledby="do-title">
-  <h2 id="do-title">In detail: Cloudflare Durable Objects</h2>
-  <p>The closest programming model: an addressable object with its own storage, alarms and WebSockets. Do not assume identical scheduling: check the input/output gates and behavior across awaits in Cloudflare’s docs against WasmKeep’s whole-event serialization. Since December 2026 workerd can also run <a href="https://workerd.dev/docs/cluster/">several instances on one bucket</a>, as an experiment: one application per cluster, no encryption between instances, no moving of objects to balance load (<a href="https://workerd.dev/docs/limitations/">their limits</a>, read on 2026-12-24). The two clusters have not been measured side by side. Two things carry the name: <strong>workerd</strong>, the open-source runtime, and <strong>Cloudflare Workers</strong>, the hosted platform. The measurements below are historical local runtime comparisons, not measurements of Cloudflare’s managed network or of WasmKeep {{ config.extra.release }}: they were made before 0.1.0.</p>
-  <h3>The same counter in both runtimes</h3>
-  <p class="small">From <a href="{{ docs }}/benchmarks.html#wasmkeep-against-workerd-the-same-counter">WasmKeep against workerd, the same counter</a>: an AMD Ryzen 9 7950X workstation, both runtimes' data on tmpfs, eight clients over loopback, workerd 1.20261016.1 (<a href="{{ blob }}/bench/results/2026-11-06-351ea57.csv">2026-11-06-351ea57.csv</a>).</p>
-  <p class="table-hint small">Scroll horizontally to see all columns. With a keyboard, focus the table and use the arrow keys.</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Counter runtime measurements">
-    <table class="price-table num-table">
-      <thead><tr><th scope="col">Counter</th><th scope="col">WasmKeep, Rust</th><th scope="col">WasmKeep, TypeScript</th><th scope="col">workerd</th></tr></thead>
-      <tbody>
-        <tr><td>Read, resident actor (p50 / p99)</td><td>61 / 87 µs</td><td>139 / 269 µs</td><td>156 / 212 µs</td></tr>
-        <tr><td>Write, resident actor (p50 / p99)</td><td>67 / 92 µs</td><td>146 / 262 µs</td><td>177 / 225 µs</td></tr>
-        <tr><td>First request to a new actor (p50)</td><td>0.49 ms</td><td>0.77 ms</td><td>0.41 ms</td></tr>
-        <tr><td>Memory per resident actor</td><td>250 KB</td><td>741 KB</td><td>277 KB</td></tr>
-        <tr><td>Server CPU time per request (8 clients)</td><td>104 µs</td><td>230 µs</td><td>128 µs</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <ul class="small">
-    <li>The machine changes the answer: on a shared 4-vCPU VM, WasmKeep with Rust used 215 µs of CPU per request against workerd's 555 µs (<a href="{{ blob }}/bench/results/2026-11-05-ae5416c.csv">2026-11-05-ae5416c.csv</a>).</li>
-    <li>workerd's throughput is left out: it runs one thread per process by design, so one process is not a fair comparison.</li>
-    <li>TypeScript on WasmKeep runs on QuickJS, an interpreter in each actor: about 1.8 times workerd's CPU. JavaScript-heavy code belongs on workerd.</li>
-  </ul>
-  <p>Pick Durable Objects for a managed global network, a mature JavaScript ecosystem and no servers to run; pick WasmKeep for durable actors on your servers, in a compiled language, with the data in your bucket. <a href="{{ docs }}/compared-with-workers.html">WasmKeep and Cloudflare Workers</a> has the full comparison.</p>
-</section>
-
-<section class="band" id="celld" aria-labelledby="celld-title">
+<section class="band" aria-labelledby="near-title">
   <div class="wrap section">
-  <h2 id="celld-title">In detail: celld</h2>
-  <p>In the measured celld v0.6.3 setup, the same idea was built on the Workers API: Durable Object-style actors on your own servers, each with its own SQLite database, replicated to a bucket. Both ran the same counter on the same machine and the same local bucket. These runs, of builds from 2026-11-11, predate WasmKeep 0.4 and do not verify the latest celld release. celld v0.6.3, five runs of each, medians with the lowest and highest in brackets.</p>
-  <h3>One node, every write in the bucket, data on disk</h3>
-  <p class="small">From <a href="{{ docs }}/benchmarks.html#wasmkeep-against-celld-every-write-in-a-bucket">WasmKeep against celld, every write in a bucket</a>: the workstation above, MinIO on loopback with its data on tmpfs, each runtime's data on btrfs on an encrypted NVMe SSD (<a href="{{ blob }}/bench/results/2026-11-11-488369d-bucket-minio-tmpfs-data-disk-r1.csv">…-data-disk-r1.csv</a> to r5).</p>
-  <p class="table-hint small">Scroll horizontally to see all columns. With a keyboard, focus the table and use the arrow keys.</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Single-node bucket measurements">
-    <table class="price-table num-table">
-      <thead><tr><th scope="col">Counter on a bucket</th><th scope="col">WasmKeep, durable</th><th scope="col">celld</th></tr></thead>
-      <tbody>
-        <tr><td>Write, resident actor, p50</td><td>2.31 ms (2.23–2.32)</td><td>2.55 ms (2.49–2.57)</td></tr>
-        <tr><td>Write, p99</td><td>6.02 ms (5.95–6.14)</td><td>3.64 ms (3.20–4.26)</td></tr>
-        <tr><td>Read, resident actor, p50</td><td>63 µs (62–66)</td><td>116 µs (113–130)</td></tr>
-        <tr><td>Server memory, 1000 resident actors</td><td>334 MB (333–334)</td><td>388 MB (387–390)</td></tr>
-        <tr><td>Server CPU time per request (8 clients)</td><td>683 µs (661–691)</td><td>800 µs (775–835)</td></tr>
-        <tr><td>Throughput, 8 clients, 1000 actors</td><td>1,980 req/s (1,974–2,032)</td><td>2,087 req/s (2,003–2,198)</td></tr>
-        <tr><td>Process start to first response</td><td>15.09 s (a cluster node's first start waits 15 s by design)</td><td>94 ms (94–97)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3>Three nodes, a node killed under writes, data on disk</h3>
-  <p class="small">From <a href="{{ docs }}/benchmarks.html#three-nodes-wasmkeep-against-celld">Three nodes: WasmKeep against celld</a>: three processes of each on the same workstation, the same local MinIO, plain HTTP between nodes (the tested celld v0.6.3 setup had no TLS between peers), default lease timings, each node killed in turn while 90 ledger actors were written (<a href="{{ blob }}/bench/results/2026-11-11-c556110-cluster-minio-tmpfs-nodes-disk-r1.csv">…-nodes-disk-r1.csv</a> to r5). The tested celld "fleet" mode, its default with two or more nodes, answered once a follower has the write on disk; "bucket" waited for the bucket, as WasmKeep’s durable writes do.</p>
-  <p class="table-hint small">Scroll horizontally to see all columns. With a keyboard, focus the table and use the arrow keys.</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Three-node bucket measurements">
-    <table class="price-table num-table">
-      <thead><tr><th scope="col">Three nodes</th><th scope="col">WasmKeep, durable</th><th scope="col">celld, fleet</th><th scope="col">celld, bucket</th></tr></thead>
-      <tbody>
-        <tr><td>Acknowledged writes lost</td><td>0 in every run</td><td>0 in every run</td><td>0 in every run</td></tr>
-        <tr><td>Write, through a random node, p50</td><td>2.30 ms (2.29–2.31)</td><td>5.24 ms (5.22–5.30)</td><td>2.68 ms (2.63–2.72)</td></tr>
-        <tr><td>Write, p99</td><td>5.89 ms (5.85–6.20)</td><td>13.5 ms (12.2–22.9)</td><td>4.17 ms (3.31–4.49)</td></tr>
-        <tr><td>Read, through a random node, p50</td><td>92 µs (91–93)</td><td>218 µs (215–224)</td><td>220 µs (211–221)</td></tr>
-        <tr><td>Memory, three nodes, 1000 resident actors</td><td>459 MB (455–461)</td><td>519 MB (514–544)</td><td>520 MB (518–524)</td></tr>
-        <tr><td>Throughput, 8 clients, 1000 actors</td><td>1,710 req/s (1,700–1,733)</td><td>373 req/s (353–381)</td><td>1,857 req/s (1,822–1,888)</td></tr>
-        <tr><td>Writable again after its node died, p50</td><td>15.0 s (14.7–15.3)</td><td>9.1 s (7.6–9.6)</td><td>9.4 s (9.3–9.5)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <ul class="small">
-    <li>Not measured here: nodes on separate machines with a disk each, a cloud bucket, and mutual TLS between WasmKeep nodes. Which answers a durable write sooner on a cloud bucket is open.</li>
-    <li>celld's fleet mode was its slowest on a shared disk in every run, which the benchmarks do not explain.</li>
-  </ul>
-  <p>Evaluate celld for existing Workers code. In these runs celld had faster startup and takeover, lower write p99 on disk, and higher bucket-mode throughput. WasmKeep used less memory and had faster reads. Cloud-bucket performance remains unmeasured head to head; these are workload-specific results, not general rankings. <a href="{{ docs }}/compared-with-celld.html">WasmKeep and celld</a> has the full comparison.</p>
+    <h2 id="near-title">The three closest</h2>
+    <p class="small phone-only" id="near-hint">Scroll the table sideways to see all four.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="near-title" aria-describedby="near-hint">
+      <table class="table near">
+        <thead><tr><td></td><th scope="col">WasmKeep</th><th scope="col">Cloudflare Durable Objects</th><th scope="col">workerd</th><th scope="col">celld</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Who runs it</th><td>You</td><td>Cloudflare, around the world</td><td>You</td><td>You</td></tr>
+          <tr><th scope="row">Written in</th><td>Rust, TypeScript, Python, Go, C, Zig</td><td>JavaScript and TypeScript first; others inside a JavaScript program</td><td>The same as Cloudflare</td><td>JavaScript first; others inside a JavaScript program</td></tr>
+          <tr><th scope="row">A server dies</th><td>Taken over in about 20 s</td><td>Cloudflare's job</td><td>Yes since December 2026, with a shared bucket: <a href="https://workerd.dev/docs/cluster/">an experiment</a></td><td>Taken over in 9 to 10 s (v0.6.3, measured by us)</td></tr>
+          <tr><th scope="row">Traffic between servers</th><td>Encrypted</td><td>Cloudflare's job</td><td><a href="https://workerd.dev/docs/limitations/">Not encrypted</a></td><td>Not encrypted</td></tr>
+          <tr><th scope="row">Runs code written for Cloudflare Workers</th><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Age</th><td>Alpha</td><td>Years in production</td><td>Years in production; the cluster is new</td><td>Young</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">workerd is the open-source program under Cloudflare Workers. Its pages were read on 24 December 2026.</p>
+    <p>We measured the same counter on each: <a href="{{ docs }}/compared-with-workers.html">beside Cloudflare's</a>, <a href="{{ docs }}/compared-with-celld.html">beside celld</a>. Both pages say where the other one wins.</p>
   </div>
 </section>
 
+<section class="wrap section" aria-labelledby="other-title">
+  <h2 id="other-title">Others you may be looking at</h2>
+  <dl class="answers">
+    <div><dt><a href="https://rivet.dev">Rivet</a></dt><dd>Your backend is TypeScript, and you want this inside it.</dd></div>
+    <div><dt><a href="https://learn.microsoft.com/en-us/dotnet/orleans/overview">Orleans</a></dt><dd>Your team writes .NET, and you have a database for the data.</dd></div>
+    <div><dt><a href="https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/">Dapr</a></dt><dd>You run Kubernetes, and already have a place to store the data.</dd></div>
+    <div><dt><a href="https://temporal.io">Temporal</a>, <a href="https://restate.dev">Restate</a>, <a href="https://www.golem.cloud">Golem</a></dt><dd>Your problem is long tasks in many steps, more than many small pieces of live data.</dd></div>
+    <div><dt>PostgreSQL and Redis</dt><dd>Your app is not live, or one server is enough. Often the right answer, and WasmKeep works beside them.</dd></div>
+  </dl>
+</section>
 {% endblock content %}

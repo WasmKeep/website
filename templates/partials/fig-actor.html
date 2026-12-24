@@ -1,0 +1,24 @@
+<figure class="fig">
+  <svg viewBox="0 0 400 330" role="img" aria-labelledby="fig-actor-t fig-actor-d">
+    <title id="fig-actor-t">One program, with its name and its own database</title>
+    <desc id="fig-actor-d">Three requests wait in line and enter one at a time. The program, called room/lobby, holds your code and its own database. Its data is copied to your storage bucket.</desc>
+    <g class="g-req">
+      <circle cx="30" cy="112" r="17"/><circle cx="72" cy="112" r="17"/><circle cx="114" cy="112" r="17"/>
+      <text x="30" y="117" text-anchor="middle">3</text><text x="72" y="117" text-anchor="middle">2</text><text x="114" y="117" text-anchor="middle">1</text>
+    </g>
+    <text class="g-note" x="12" y="78">one at a time</text>
+    <path class="g-line" d="M136 112h22m-8-7 8 7-8 7"/>
+    <rect class="g-prog" x="166" y="14" width="222" height="196" rx="14"/>
+    <text class="g-name" x="184" y="45">room/lobby</text>
+    <rect class="g-part" x="184" y="62" width="186" height="50" rx="8"/>
+    <text class="g-text" x="277" y="93" text-anchor="middle">your code</text>
+    <path class="g-db" d="M184 138v44c0 6 42 11 93 11s93-5 93-11v-44"/>
+    <ellipse class="g-db" cx="277" cy="138" rx="93" ry="11"/>
+    <text class="g-text" x="277" y="175" text-anchor="middle">its own database</text>
+    <path class="g-line" d="M277 212v42m-7-8 7 8 7-8"/>
+    <text class="g-note" x="290" y="239">copied</text>
+    <rect class="g-bucket" x="166" y="262" width="222" height="54" rx="10"/>
+    <text class="g-text" x="277" y="295" text-anchor="middle">your storage bucket</text>
+  </svg>
+  <figcaption>One program for each room, user or device. The bucket is online file storage, such as Cloudflare R2, that all your servers share.</figcaption>
+</figure>

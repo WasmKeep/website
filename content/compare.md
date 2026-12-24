@@ -1,5 +1,5 @@
 +++
 title = "Compare"
-description = "WasmKeep beside Cloudflare Durable Objects, workerd, celld and other actor and workflow systems: when each is the better choice, with measurements."
+description = "WasmKeep beside Cloudflare Durable Objects, workerd, celld and others: when to pick it, and when to pick something else."
 template = "compare.html"
 +++

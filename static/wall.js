@@ -1,165 +1,106 @@
-// The language wall, enhanced: adds one without reloading the page, and
-// receives broadcasts, with polling while visible as a fallback. Without
-// this script the wall still shows the counts (rendered by the front) and
-// each button is a plain form post.
+// The counters on the home page: fills in the counts, adds one without
+// reloading, and follows everyone else's over a WebSocket, with a slow
+// refresh as a fallback. Without this script each button is a plain form.
 (() => {
   "use strict";
   const wall = document.getElementById("wall");
-  if (!wall || !window.fetch) return;
+  if (!wall) return;
   const status = wall.querySelector(".wall-status");
-  const items = new Map(Array.from(wall.querySelectorAll(".wall-item[data-lang]"),
-    (item) => [item.dataset.lang, item]));
+  const items = new Map([...wall.querySelectorAll("[data-lang]")].map((item) => [item.dataset.lang, item]));
   const counts = new Map();
-  let snapshot = { wall: [] };
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // In production the proxy in front of the servers writes the visitor's
+  // address in this header, over whatever a client sent, and the servers
+  // limit presses by it (wasmkeep.toml). `wasmkeep dev` has no proxy.
+  const headers = { Accept: "application/json" };
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) headers["x-visitor"] = "local";
 
   const show = (lang, count) => {
     const item = items.get(lang);
-    const out = item && item.querySelector(".wall-count");
-    if (!out || !Number.isSafeInteger(count) || count < 0) return;
-    // Counters only increment. Concurrent POST replies, snapshots and
-    // notifications can arrive out of order; never move a tile backwards.
+    if (!item || !Number.isSafeInteger(count)) return;
+    // Counts only grow, and answers can arrive out of order.
     count = Math.max(count, counts.get(lang) || 0);
     counts.set(lang, count);
-    const text = String(count);
-    if (out.textContent !== text) {
-      out.textContent = text;
-      out.classList.remove("bumped");
-      if (!reducedMotion.matches) {
-        void out.offsetWidth;
-        out.classList.add("bumped");
-      }
-    }
-  };
-
-  const identifyCurrent = () => {
-    identify({ wall: snapshot.wall.map((entry) => counts.has(entry.lang)
-      ? { ...entry, count: counts.get(entry.lang), state: "live" }
-      : entry) });
-  };
-
-  // "Behind the tile": the live actors, from the front's answer.
-  const field = (id) => wall.querySelector(`[data-id="${id}"]`);
-  const identify = (body) => {
-    const entries = body.wall || [];
-    const live = entries.filter((e) => e.state === "live");
-    const set = (id, text) => {
-      const el = field(id);
-      if (el) el.textContent = text;
-    };
-    set("total", String(live.reduce((sum, e) => sum + (Number(e.count) || 0), 0)));
-    const addrs = field("addrs");
-    if (addrs) {
-      addrs.replaceChildren();
-      live.forEach((e, i) => {
-        if (i) addrs.append(", ");
-        const c = document.createElement("code");
-        c.textContent = `${e.lang}/wall`;
-        addrs.append(c);
-      });
-      if (!live.length) addrs.textContent = "none answering";
-    }
-    // The front's answer, without the fields this page does not use.
-    const rows = live.map((e) => `    ${JSON.stringify({ lang: e.lang, name: e.name, state: e.state, count: e.count })}`).join(",\n");
-    set("json", `{\n  "wall": [\n${rows}\n  ]\n}`);
+    item.querySelector(".wall-count").textContent = String(count);
   };
 
   const refresh = async () => {
     try {
-      const r = await fetch("/api/wall", { headers: { Accept: "application/json" } });
-      if (!r.ok) return;
-      const body = await r.json();
-      if (!Array.isArray(body.wall)) return;
-      snapshot = body;
-      for (const entry of body.wall || []) show(entry.lang, entry.count);
-      identifyCurrent();
+      const answer = await fetch("/api/wall", { headers });
+      if (!answer.ok) return;
+      for (const entry of (await answer.json()).wall) show(entry.lang, entry.count);
     } catch (_) {
-      // Offline or the front is restarting: keep what is shown.
+      // Offline, or a server is restarting: keep what is shown.
     }
   };
 
-  let socket;
+  let socket = null;
   let retry;
-  let backoff = 1000;
-  let stopped = false;
+  let wait = 1000;
   const connect = () => {
-    if (stopped || socket || !window.WebSocket) return;
-    try {
-      const url = new URL("/api/wall/live", window.location.href);
-      url.protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-      socket = new WebSocket(url);
-    } catch (_) {
-      // Unsupported or blocked: the existing GET/POST behaviour still works.
-      return;
-    }
-    const connection = socket;
-    connection.addEventListener("open", () => {
-      backoff = 1000;
-      // Catch writes between the initial GET and opening, or while offline.
+    if (socket) return;
+    const url = new URL("/api/wall/live", location.href);
+    url.protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const mine = new WebSocket(url);
+    socket = mine;
+    mine.addEventListener("open", () => {
+      wait = 1000;
       refresh();
     });
-    connection.addEventListener("message", (event) => {
-      if (typeof event.data !== "string" || event.data.length > 128) return;
+    mine.addEventListener("message", (event) => {
       try {
-        const body = JSON.parse(event.data);
-        if (!body || !items.has(body.lang)) return;
-        show(body.lang, body.count);
-        identifyCurrent();
+        const entry = JSON.parse(event.data);
+        show(entry.lang, entry.count);
       } catch (_) {
-        // A malformed message must not break the wall.
+        // Not one of ours.
       }
     });
-    connection.addEventListener("error", () => connection.close());
-    connection.addEventListener("close", () => {
-      if (socket !== connection) return;
+    mine.addEventListener("close", () => {
+      if (socket !== mine) return;
       socket = null;
-      if (stopped) return;
-      retry = setTimeout(connect, backoff + Math.random() * backoff / 4);
-      backoff = Math.min(backoff * 2, 30000);
+      retry = setTimeout(connect, wait * (1 + Math.random() / 4));
+      wait = Math.min(wait * 2, 300000);
     });
   };
-
-  // Release the connection on navigation, including back/forward caching.
   window.addEventListener("pagehide", () => {
-    stopped = true;
     clearTimeout(retry);
-    const connection = socket;
+    const mine = socket;
     socket = null;
-    if (connection) connection.close();
+    if (mine) mine.close();
   });
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted) {
-      stopped = false;
-      refresh().then(connect);
-    }
+    if (event.persisted) connect();
   });
 
   wall.addEventListener("submit", async (event) => {
-    const form = event.target;
-    if (!(form instanceof HTMLFormElement)) return;
     event.preventDefault();
+    const form = event.target;
     const button = form.querySelector("button");
-    const name = form.closest(".wall-item").querySelector(".wall-name").textContent;
-    if (button) button.disabled = true;
+    const item = form.closest("[data-lang]");
+    const name = item.querySelector(".wall-name").textContent;
+    button.disabled = true;
     try {
-      const r = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      const body = await r.json();
-      show(body.lang, body.count);
-      refresh();
-      status.textContent = `${name}: ${body.count}, written to ${body.lang}/wall's own database.`;
+      const answer = await fetch(form.action, { method: "POST", headers });
+      if (answer.status === 429) {
+        status.textContent = "That is a lot of presses. Wait a few seconds.";
+      } else if (!answer.ok) {
+        throw new Error(String(answer.status));
+      } else {
+        const entry = await answer.json();
+        show(entry.lang, entry.count);
+        status.textContent = `The ${name} program answered ${entry.count}.`;
+      }
     } catch (_) {
-      status.textContent = `${name}: that did not go through; try again.`;
+      status.textContent = `The ${name} program did not answer. Try again.`;
     } finally {
-      if (button) button.disabled = false;
+      button.disabled = false;
+      if (document.activeElement === document.body) button.focus();
     }
   });
 
-  refresh().then(connect);
+  refresh();
+  connect();
   setInterval(() => {
     if (document.visibilityState === "visible") refresh();
-  }, 15000);
+  }, 30000);
 })();
