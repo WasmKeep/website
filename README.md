@@ -6,55 +6,50 @@ front that serves a static site and calls the app's actors.
 
 - `content/`, `templates/`, `sass/`, `static/`, `config.toml`: the site,
   built with [Zola](https://www.getzola.org/) (0.23). One stylesheet with
-  colour tokens and a dark scheme, system fonts, inline SVG icons, and a
-  small script per interactive page, each a file of its own (the front's
-  CSP allows no inline script or style):
-  - `static/wall.js`: the language wall and what answered (home);
-  - `static/tabs.js`: the language tabs of the code sample (home);
-  - `static/failover.js`: the "kill a node" diagram (`/how-it-works/`), a
-    model of the default lease timings, not a live cluster;
-- `front/`: the app's front, a Rust WebAssembly component
-  ([`wasmkeep-sdk`](https://crates.io/crates/wasmkeep-sdk), front API). It
-  embeds the Zola output at build time and serves it with ETags and
-  caching (fingerprinted assets for a year, pages for five minutes), and
-  answers the language wall's API.
+  colour tokens and a dark scheme, system fonts, inline SVG, and one small
+  script for each thing that moves:
+  - `static/demo.js`: "Kill a server" on the home page, a drawing of the
+    default timings, not a live cluster (`scripts/test-demo.cjs` checks the
+    timings);
+  - `static/wall.js`: the real counters on the home page;
+  - `static/copy.js`: the copy buttons.
+- `front/`: the app's front, a WebAssembly component in Rust
+  ([`wasmkeep-sdk`](https://crates.io/crates/wasmkeep-sdk)). It embeds the
+  Zola output at build time, serves it with ETags, caching and security
+  headers, and answers the counters' API.
+- `room/`: the actor `wall-room/main`, which tells every open page a new
+  count over sockets the host holds, also while the actor sleeps.
 - `wasmkeep.toml`: the [project file](https://docs.wasmkeep.dev/project-file.html):
-  the front, one `internal` class per language counter, and `wall-room`.
-- `room/`: the Rust actor `wall-room/main`, which broadcasts count changes
-  over sockets held by the host, including while the actor hibernates.
-- `scripts/`: building the site, fetching the components, the smoke test.
+  the front, one `internal` class per language, the room, and the rate limits.
+- `scripts/`: building the site, fetching the components, the checks.
+- `social/social.html`: the source of `static/social.png`, the picture shown
+  with a shared link.
 
-## The language wall
+## What the site may say
 
-The home page shows one counter per language. Each is the WasmKeep
-example counter written in that language, as its own class (`rust`,
-`typescript`, ...), with one actor named `wall`; only the front reaches
-them.
+Every figure names the version it was measured on and links to its source in
+the WasmKeep repository. What is on `main` and in no release is not called
+there. When a new WasmKeep is released: `WASMKEEP_VERSION`, `release` and
+`tree` in `config.toml`, the SDK in both `Cargo.toml` files, then read the
+pages against the
+[current limits](https://docs.wasmkeep.dev/limitations.html) and the
+[roadmap](https://github.com/WasmKeep/wasmkeep/blob/main/ROADMAP.md).
 
-- `GET /api/wall`: every language's count, read with one `calls.call-many`
-  batch.
-- `POST /api/wall/<lang>`: adds one to that language's counter and returns
-  the new count. `<lang>` is checked against a fixed list. A best-effort
-  `POST /notify` call to `wall-room/main` broadcasts `{"lang":"rust","count":1}`;
-  a failed notification does not fail the increment.
-- `GET /api/wall/live` with a WebSocket upgrade: the front hands the
-  connection to `wall-room/main` using the SDK's hand-off API (ADR 0027).
-  A plain GET returns 426. The room ignores client messages, accepts
-  notification bodies of at most 64 bytes, and keeps no count history.
+## The counters
 
-The home page has the counts filled in by the front, and each button is a
-plain form, so the wall works without JavaScript; `static/wall.js` updates
-it in place when JavaScript runs. After fetching counts it connects to
-the same-origin WebSocket, refreshing again on open to cover missed writes.
-Closed sockets reconnect with capped exponential backoff and jitter; the
-15-second visible-page refresh remains a fallback. Counts only increase,
-so stale snapshots or out-of-order notifications cannot lower a tile.
+One counter per language on the home page. Each is the WasmKeep example
+counter in that language, from the signed files of the release in
+`WASMKEEP_VERSION`, as its own class with one actor named `wall`. Only the
+front reaches them.
 
-The counters come from the signed assets of the WasmKeep release in
-`WASMKEEP_VERSION`. The 0.18.3 release carries Rust (`counter.wasm`),
-TypeScript, Python, Go (TinyGo), C and Zig counters, each signed and listed
-in `SHA256SUMS`. These six classes are enabled in `wasmkeep.toml`. D,
-MoonBit and C# are not release assets yet and show as "soon".
+- `GET /api/wall`: the six counts, read with one `call_many`.
+- `POST /api/wall/<lang>`: adds one. `<lang>` is checked against a fixed list,
+  and nothing else a visitor sends is kept or shown.
+- `GET /api/wall/live`: a WebSocket, handed to `wall-room/main`. The room
+  takes 500 sockets, writes nothing to its database, and closes a socket that
+  sends anything. Past 500, a page asks for the counts every 30 s instead.
+
+Without JavaScript each button is a plain form, answered with the counts.
 
 ## Run it locally
 
@@ -67,41 +62,79 @@ scripts/fetch-components.sh --cli   # components/ and .cache/bin/wasmkeep, verif
 .cache/bin/wasmkeep dev             # or `wasmkeep dev` with your own CLI
 ```
 
-Then open <http://127.0.0.1:8080>. `wasmkeep dev` builds the site and the
-front (the `[front] build` command), serves the app as a node would, and
-rebuilds when a source changes.
-
-Without Zola or cosign installed, run them from their images with podman:
+Then open <http://127.0.0.1:8080>. Without Zola or cosign installed, run them
+from their images with podman:
 
 ```bash
 export ZOLA_IMAGE=ghcr.io/getzola/zola:v0.23.6
 export COSIGN_IMAGE=ghcr.io/sigstore/cosign/cosign:v3.1.4
 ```
 
-`scripts/fetch-components.sh` verifies the Sigstore bundle of
-`SHA256SUMS`, then each file's bundle and checksum, as the
-[WasmKeep docs](https://docs.wasmkeep.dev/deploy/single-node.html) do.
-Without cosign it checks the checksums only, with a warning. Nothing it
-downloads is committed.
+`scripts/smoke.sh` runs the app with `wasmkeep dev` and checks it; CI does the
+same with the released CLI. `scripts/smoke.py URL` checks a running site, the
+public one too:
 
-`scripts/smoke.sh` runs the app with `wasmkeep dev` and checks the pages,
-the caching headers and the wall's API; CI runs it with the released CLI.
-Python 3 (stdlib only) checks that two WebSockets receive the same count
-within one second of a POST, and that client messages cannot broadcast.
+```bash
+scripts/smoke.py https://wasmkeep.dev --external
+```
 
-## How it is built
+It reads every page and follows every link, checks the headers, presses two
+buttons once each and follows the counts over a WebSocket.
 
-1. `scripts/build-site.sh` runs `zola build` into `public/`.
-2. `cargo build --release --target wasm32-wasip2` in `front/`: `build.rs`
-   embeds every file of `public/` with its content type, ETag and Zola
-   fingerprint, and reads the deployed language classes from
-   `wasmkeep.toml`.
-3. `cargo build --release --target wasm32-wasip2` in `room/` builds the
-   broadcaster. Both Rust crates pin `wasmkeep-sdk` to 0.18.3.
-4. `wasmkeep dev` (or `wasmkeep deploy`) runs the site's `[front]` build
-   command and the room's own class build command.
+## In production
 
-Not deployed yet. Deployment is handled by the maintainers; not from CI.
+The app needs no secret, no configuration and no environment variable.
+
+```bash
+scripts/fetch-components.sh          # the counters, verified
+wasmkeep deploy --bucket s3://BUCKET/PREFIX
+```
+
+Its entry in the [node file](https://docs.wasmkeep.dev/reference/node-file.html)
+of each node:
+
+```toml
+[[app]]
+name = "wasmkeep/website"
+node-id = "website-1"                # another one on each node
+hostnames = ["wasmkeep.dev", "www.wasmkeep.dev"]
+no-secrets = true
+max-sockets = 1000
+```
+
+**The proxy must write `x-visitor`.** The nodes see the proxy's address, not
+the visitor's. A press is limited per visitor by this header, so the proxy
+replaces whatever the client sent. With HAProxy behind Cloudflare:
+
+```haproxy
+http-request set-header x-visitor %[req.hdr(cf-connecting-ip)] if { req.hdr(cf-connecting-ip) -m found }
+http-request set-header x-visitor %[src] unless { req.hdr(cf-connecting-ip) -m found }
+```
+
+A press without it is refused with 400; the pages do not need it. The nodes
+must be reachable only through the proxy.
+
+**Limits** (`wasmkeep.toml`), each counted by each node: 30 presses a minute
+for a visitor, one a second for each proxy address, and 200 requests a second
+for each proxy address.
+
+**Healthy** is `GET /_wasmkeep/ready` with `Host: wasmkeep.dev` answering 200 on
+every node, `wasmkeep_app_up{tenant="wasmkeep",app="website"} 1` on the metrics
+page, and `scripts/smoke.py https://wasmkeep.dev`.
+
+**Caching.** The answers say how long they may be kept:
+
+| Path | `Cache-Control` |
+| --- | --- |
+| Pages | 5 minutes, then checked with the ETag; a day when no server answers |
+| CSS and scripts, by their fingerprint | a year |
+| Other files | an hour |
+| `/api/*` | never |
+
+A CDN that follows them keeps the pages up when every server is down.
+Cloudflare does not keep HTML unless a cache rule says so: make one that makes
+everything but `/api/*` and `/actor/*` eligible, with the origin's times. Leave
+"Always Online" off, since it makes Cloudflare ignore `stale-if-error`.
 
 ## License
 

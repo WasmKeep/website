@@ -20,11 +20,9 @@ watch = [
   "front/Cargo.toml",
 ]
 
-# The language wall: one class per language, each the WasmKeep example
-# counter for that language, from the release in WASMKEEP_VERSION
+# One class per language, each the WasmKeep example counter for that
+# language, from the release in WASMKEEP_VERSION
 # (scripts/fetch-components.sh). `internal`: only the front reaches them.
-# The front puts on the wall the languages listed here, so a language is
-# added by adding its class.
 [classes.rust]
 component = "components/rust-counter.wasm"
 access = "internal"
@@ -49,14 +47,48 @@ access = "internal"
 component = "components/zig-counter.wasm"
 access = "internal"
 
-# Not among the files of the 0.18.3 release: d, moonbit, csharp, blood.
-
-# One room, wall-room/main, holds the wall's live connections.
+# One room, wall-room/main, tells every open page a new count.
 [classes.wall-room]
 component = "room/target/wasm32-wasip2/release/website_wall_room.wasm"
 access = "internal"
 build = "cd room && cargo build --release --target wasm32-wasip2"
 watch = ["room/src", "room/Cargo.toml"]
+
+# Strangers press the buttons, and each press is a write to the bucket.
+# Each node counts for itself. `ip` is the address of whoever connects to
+# the node, which in production is the proxy: those rules are for the whole
+# site. `x-visitor` is written by the proxy, over whatever a client sent
+# (README, "In production"); a press without it is refused with 400.
+[limits.press-visitor]
+match = "POST /api/wall/*"
+key = "header"
+header = "x-visitor"
+rate = "30/m"
+burst = 10
+
+[limits.press-site]
+match = "POST /api/wall/*"
+key = "ip"
+rate = "1/s"
+burst = 20
+
+[limits.read-site]
+match = "GET /api/wall"
+key = "ip"
+rate = "30/s"
+burst = 120
+
+[limits.live-site]
+match = "GET /api/wall/live"
+key = "ip"
+rate = "10/s"
+burst = 60
+
+[limits.site]
+match = "/*"
+key = "ip"
+rate = "200/s"
+burst = 400
 
 [dev]
 port = 8080

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the example components the language wall runs, for the
+# Downloads the counters of the home page, for the
 # WasmKeep version in WASMKEEP_VERSION, from the GitHub release, and checks
 # them before placing them in components/:
 #
@@ -37,8 +37,7 @@ identity="https://github.com/$repo/.github/workflows/release.yml@refs/tags/$tag"
 issuer="https://token.actions.githubusercontent.com"
 
 # Each language's counter: the class it becomes and the release asset it
-# comes from. A language whose counter is not a release asset yet is
-# listed in `missing` and left off the wall until a release carries it.
+# comes from.
 declare -A asset_of=(
   [rust]=counter.wasm
   [typescript]=counter-typescript.wasm
@@ -47,7 +46,6 @@ declare -A asset_of=(
   [c]=counter-c.wasm
   [zig]=counter-zig.wasm
 )
-missing=(d moonbit csharp)
 
 with_cli=0
 for arg in "$@"; do
@@ -162,8 +160,4 @@ if ((with_cli)); then
   mkdir -p "$root/.cache/bin"
   install -m 755 "cli/wasmkeep-$version-$triple/wasmkeep" "$root/.cache/bin/wasmkeep"
   echo ".cache/bin/wasmkeep <- $tarball"
-fi
-
-if ((${#missing[@]})); then
-  echo "not in the $tag release yet, so not on the wall: ${missing[*]}"
 fi
