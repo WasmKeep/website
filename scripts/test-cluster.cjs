@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert");
 const test = require("node:test");
-const { Cluster, SPEED, FENCE } = require("../static/cluster-model.js");
+const { Cluster, FENCE } = require("../static/cluster-model.js");
 
 const DT = 1 / 60;
 const seeded = (seed) => () => {
@@ -105,10 +105,10 @@ test("every server dies: requests wait at the door, and one that starts again is
   run(c, 5);
   for (const id of ["a", "b", "c"]) c.kill(id);
   assert.equal(c.note.key, "all-dead");
-  run(c, 8);
+  run(c, 10);
   assert.ok(c.requests.some((r) => r.stage === "door"));
   assert.equal(c.start("a"), true);
-  run(c, 14);
+  run(c, 18);
   assert.equal(c.load("a") + c.actors.filter((a) => a.state === "asleep").length, c.actors.length);
   assert.equal(c.requests.filter((r) => r.stage === "door").length, 0);
 });
@@ -151,11 +151,11 @@ test("anything, clicked in any order, for 200 seeds", () => {
     }
     // Left alone with one server up, everything answers again.
     if (!c.live().length) {
-      run(c, 12, seen);
+      run(c, 16, seen);
       const any = c.servers.find((s) => c.canStart(s.id));
       if (any) c.start(any.id);
     }
-    run(c, 14, seen);
+    run(c, 19, seen);
     assert.ok(c.live().length > 0, `seed ${seed}`);
     assert.equal(c.requests.filter((r) => r.stage === "door").length, 0, `seed ${seed}`);
     assert.ok(c.actors.every((a) => a.state !== "lost"), `seed ${seed}`);
@@ -170,5 +170,4 @@ test("the checks can fail: a write that is lost is seen", () => {
   const a = c.actors.find((x) => c.acknowledged.get(x.id) > c.bucket.get(x.id).before + 1);
   c.bucket.get(a.id).value = c.acknowledged.get(a.id) - 1;
   assert.equal(c.lost(), 1);
-  assert.equal(SPEED, 4);
 });

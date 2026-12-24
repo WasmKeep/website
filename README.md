@@ -13,6 +13,10 @@ front that serves a static site and calls the app's actors.
     (`node --test scripts/test-cluster.cjs` holds it to what WasmKeep
     promises), the second draws it. `static/cluster.png` stands in for it
     without JavaScript;
+  - `static/scenes.js`: plays the small pictures. They are drawn in
+    `templates/partials/scene.html` (eight behaviours) and `mini.html` (one a
+    feature) from the pieces of `sprite.html`, and move by `sass/_scenes.scss`,
+    all in the drawing language of the cluster (`sass/_cluster.scss`);
   - `static/wall.js`: the real counters on the home page;
   - `static/copy.js`: the copy buttons.
 - `front/`: the app's front, a WebAssembly component in Rust
@@ -26,6 +30,9 @@ front that serves a static site and calls the app's actors.
 - `scripts/`: building the site, fetching the components, the checks.
 - `social/social.html`: the source of `static/social.png`, the picture shown
   with a shared link.
+
+The features are in `content/features.md`: a name, a sentence, a picture and the
+page of the documentation that says so. The home page lists the same ones.
 
 ## What the site may say
 

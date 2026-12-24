@@ -35,7 +35,7 @@
   padding: 1.4rem 1.25rem 0;
   box-sizing: content-box;
   @media (max-width: 40rem) {
-    min-height: 5.6em;
+    min-height: 7em;
     padding-top: 1rem;
     text-align: left;
     text-wrap: wrap;
@@ -157,6 +157,8 @@
     min-width: 0;
     @media (max-width: 40rem) {
       flex: none;
+      padding: 0.2rem 0;
+      font-size: 0.92rem;
     }
   }
 }
@@ -369,6 +371,16 @@
 // Narrow: the name and the count, the tint says which app.
 .cl-plain svg {
   display: none;
+}
+
+.cl-plain.cl-short.cl-row {
+  padding: 0 0.3rem;
+  .cl-name {
+    font-size: 0.8rem;
+  }
+  .cl-count {
+    font-size: 0.84rem;
+  }
 }
 
 .cl-plain.cl-row {

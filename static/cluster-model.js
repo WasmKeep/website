@@ -10,7 +10,7 @@
 (() => {
   "use strict";
 
-  const SPEED = 4;
+  const SPEED = 3;
   // Seconds of life.
   const LEASE = 10; // how long a server may run its actors without renewing
   const GRACE = 5; // then the others wait this long, to be certain

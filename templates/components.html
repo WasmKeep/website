@@ -30,3 +30,7 @@
 </svg>
 {%- endcomponent icon %}
 
+{#- An actor in a picture (templates/partials/scene.html). -#}
+{% component kcard(x: string, y: string, app: string, icon: string, name: string, n: string) %}
+<g class="k-{{ app }}" transform="translate({{ x }} {{ y }})"><rect class="k-body" width="128" height="44" rx="8"/><use href="#i-{{ icon }}" x="9" y="11" width="22" height="22"/><text class="k-t" x="38" y="28">{{ name }}</text><text class="k-t k-n" x="118" y="28" text-anchor="end">{{ n }}</text></g>
+{%- endcomponent kcard %}

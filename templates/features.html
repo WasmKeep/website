@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Features - WasmKeep{% endblock title %}
+{% block og_title %}What WasmKeep does today{% endblock og_title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block og_description %}{{ page.description }}{% endblock og_description %}
+{% block content %}
+{% include "partials/sprite.html" %}
+<header class="wrap page-head">
+  <h1>What it does today</h1>
+  <p class="lead">Everything here is in version {{ config.extra.release }}. Each line leads to its page in the documentation.</p>
+  <p class="toc">{% for group in page.extra.groups %}<a href="#{{ group.id }}">{{ group.name }}</a> {% endfor %}<a href="#coming">Coming</a></p>
+</header>
+{% for group in page.extra.groups %}
+<section class="wrap section features" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+  <div>
+    <h2 id="{{ group.id }}-title">{{ group.name }}</h2>
+    <p>{{ group.lead }}</p>
+  </div>
+  <ul>
+    {%- for item in group.items %}
+    <li>
+      {% set mini = item.mini %}{% include "partials/mini.html" %}
+      <div><h3><a href="{{ config.extra.docs }}/{{ item.link }}">{{ item.name }}</a></h3><p>{{ item.text }}</p></div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endfor %}
+<section class="band" id="coming" aria-labelledby="coming-title">
+  <div class="wrap section">
+    <h2 id="coming-title">Coming, not there yet</h2>
+    <dl class="answers">
+      {%- for item in page.extra.coming %}
+      <div><dt>{{ item.name }}</dt><dd>{{ item.text }}</dd></div>
+      {%- endfor %}
+    </dl>
+    <p class="links"><a href="{{ config.extra.roadmap }}">The roadmap</a> <a href="{{ config.extra.docs }}/limitations.html">Current limits</a></p>
+  </div>
+</section>
+{% endblock content %}

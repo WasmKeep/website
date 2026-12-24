@@ -1,0 +1,47 @@
+{#- The small picture of one feature: set `mini` to its name. Decorative: the
+    words beside it say the same. -#}
+<span class="mini"><svg viewBox="0 0 96 64" aria-hidden="true" focusable="false">
+{%- if mini == "actor" %}
+  <g class="k-shop"><rect class="k-body" x="18" y="10" width="60" height="44" rx="7"/></g><use href="#i-cart" x="25" y="21" width="22" height="22"/><path class="k-ink" d="M54 24v16c0 2 4 3.500 9 3.500s9-1.500 9-3.500V24"/><ellipse class="k-ink" cx="63" cy="24" rx="9" ry="3.500"/>
+{%- elif mini == "survive" %}
+  <rect class="k-off" x="7" y="12" width="36" height="40" rx="6"/><rect class="k-srv" x="53" y="12" width="36" height="40" rx="6"/><g class="k-chat"><rect class="k-body" x="58" y="28" width="26" height="14" rx="3"/></g><rect class="k-lost" x="12" y="28" width="26" height="14" rx="3"/><path class="k-way" d="M30 23q18-16 34 0m-1-7 1 7-7-1"/>
+{%- elif mini == "grow" %}
+  <rect class="k-srv" x="6" y="14" width="24" height="36" rx="5"/><rect class="k-srv" x="36" y="14" width="24" height="36" rx="5"/><rect class="k-new-srv" x="66" y="14" width="24" height="36" rx="5"/><path class="k-way" d="M78 26v12M72 32h12"/><g class="k-shop"><rect class="k-body" x="10" y="24" width="16" height="9" rx="2"/><rect class="k-body" x="40" y="24" width="16" height="9" rx="2"/></g><g class="k-chat"><rect class="k-body" x="10" y="37" width="16" height="9" rx="2"/><rect class="k-body" x="40" y="37" width="16" height="9" rx="2"/></g>
+{%- elif mini == "sleep" %}
+  <rect class="k-srv" x="10" y="10" width="76" height="44" rx="7"/><rect class="k-gone" x="17" y="20" width="62" height="24" rx="5"/><use href="#moon" x="38" y="22" width="20" height="20"/>
+{%- elif mini == "apps" %}
+  <rect class="k-srv" x="18" y="8" width="60" height="48" rx="7"/><g class="k-chat"><rect class="k-body" x="25" y="18" width="46" height="13" rx="3"/></g><g class="k-shop"><rect class="k-body" x="25" y="35" width="46" height="13" rx="3"/></g>
+{%- elif mini == "languages" %}
+  <g class="k-shop"><rect class="k-body" x="10" y="11" width="34" height="19" rx="4"/><text class="k-t" x="27" y="25" text-anchor="middle">Rs</text><rect class="k-body" x="52" y="34" width="34" height="19" rx="4"/><text class="k-t" x="69" y="48" text-anchor="middle">Go</text></g><g class="k-chat"><rect class="k-body" x="52" y="11" width="34" height="19" rx="4"/><text class="k-t" x="69" y="25" text-anchor="middle">TS</text><rect class="k-body" x="10" y="34" width="34" height="19" rx="4"/><text class="k-t" x="27" y="48" text-anchor="middle">Py</text></g>
+{%- elif mini == "sockets" %}
+  <path class="k-wire" d="M48 32 16 16M48 32 16 48M48 32l32-16M48 32l32 16"/><g class="k-who"><use href="#who" x="6" y="5" width="15" height="17"/><use href="#who" x="6" y="41" width="15" height="17"/><use href="#who" x="75" y="5" width="15" height="17"/><use href="#who" x="75" y="41" width="15" height="17"/></g><g class="k-chat"><rect class="k-body" x="33" y="20" width="30" height="24" rx="5"/></g><use href="#i-room" x="39" y="23" width="18" height="18"/>
+{%- elif mini == "alarm" %}
+  <g class="k-shop"><rect class="k-body" x="10" y="16" width="76" height="32" rx="6"/></g><use href="#clock" x="17" y="20" width="24" height="24"/><use href="#bell" x="53" y="19" width="26" height="26"/>
+{%- elif mini == "workflow" %}
+  <path class="k-wire" d="M16 32h64"/><g class="k-shop"><use href="#done" x="7" y="22" width="20" height="20"/><use href="#done" x="38" y="22" width="20" height="20"/></g><rect class="k-lost" x="70" y="23" width="18" height="18" rx="4"/>
+{%- elif mini == "queue" %}
+  <g class="k-chat"><use href="#write" x="5" y="23" width="17" height="17"/><use href="#write" x="24" y="23" width="17" height="17"/><use href="#write" x="43" y="23" width="17" height="17"/></g><path class="k-way" d="M65 32h22m-7-6 7 6-7 6"/>
+{%- elif mini == "files" %}
+  <path class="k-tub" d="M12 28v14a13 13 0 0 0 13 13h46a13 13 0 0 0 13-13V28z"/><rect class="k-rim" x="8" y="25" width="80" height="6" rx="3"/><path class="k-sheet" d="M36 6h16l9 9v14H36z"/><path class="k-ink" d="M52 6v9h9"/>
+{%- elif mini == "database" %}
+  <g class="k-chat"><rect class="k-body" x="8" y="20" width="32" height="24" rx="5"/></g><path class="k-way" d="M44 32h12"/><path class="k-tub" d="M60 18v28c0 3 6 5 14 5s14-2 14-5V18"/><ellipse class="k-tub" cx="74" cy="18" rx="14" ry="5"/>
+{%- elif mini == "pages" %}
+  <rect class="k-srv" x="14" y="10" width="68" height="44" rx="6"/><path class="k-lamps" d="M20 18h30"/><path class="k-ink" d="M22 30h36M22 38h50M22 46h28"/>
+{%- elif mini == "backup" %}
+  <path class="k-tub" d="M6 24v14a11 11 0 0 0 11 11h12a11 11 0 0 0 11-11V24zM56 24v14a11 11 0 0 0 11 11h12a11 11 0 0 0 11-11V24z"/><rect class="k-rim" x="3" y="20" width="40" height="5" rx="2.500"/><rect class="k-rim" x="53" y="20" width="40" height="5" rx="2.500"/><path class="k-way" d="M28 12q20-9 40 0m-1-7 1 7-7 1"/>
+{%- elif mini == "restore" %}
+  <use href="#clock" x="10" y="14" width="36" height="36"/><path class="k-way" d="M50 19q-20-18-42 0m1-8-1 8 8 1"/><g class="k-shop"><rect class="k-body" x="54" y="21" width="34" height="22" rx="5"/><text class="k-t" x="71" y="37" text-anchor="middle">42</text></g>
+{%- elif mini == "upgrade" %}
+  <rect class="k-srv" x="6" y="22" width="24" height="32" rx="5"/><rect class="k-srv" x="36" y="22" width="24" height="32" rx="5"/><rect class="k-srv" x="66" y="22" width="24" height="32" rx="5"/><rect class="k-tag k-new" x="8" y="8" width="20" height="9" rx="4.500"/><rect class="k-tag k-new" x="38" y="8" width="20" height="9" rx="4.500"/><rect class="k-tag k-old" x="68" y="8" width="20" height="9" rx="4.500"/>
+{%- elif mini == "deploy" %}
+  <rect class="k-lost" x="8" y="20" width="32" height="24" rx="5"/><text class="k-w" x="24" y="37" text-anchor="middle">v1</text><g class="k-chat"><rect class="k-body" x="56" y="20" width="32" height="24" rx="5"/><text class="k-t" x="72" y="37" text-anchor="middle">v2</text></g><path class="k-way" d="M30 13q18-10 36 0m-1-7 1 7-7 1M66 51q-18 10-36 0m1 7-1-7 7-1"/>
+{%- elif mini == "watch" %}
+  <rect class="k-srv" x="10" y="8" width="76" height="48" rx="6"/><path class="k-graph" d="M18 44l12-14 11 8 13-20 11 13 13-8"/>
+{%- elif mini == "encrypted" %}
+  <rect class="k-srv" x="5" y="14" width="24" height="36" rx="5"/><rect class="k-srv" x="67" y="14" width="24" height="36" rx="5"/><path class="k-way" d="M31 32h34"/><rect class="k-lock" x="38" y="30" width="20" height="16" rx="3"/><path class="k-way" d="M42 30v-5a6 6 0 0 1 12 0v5"/>
+{%- elif mini == "access" %}
+  <g class="k-shop"><use href="#write" x="6" y="12" width="17" height="17"/><use href="#write" x="6" y="36" width="17" height="17"/></g><rect class="k-rim" x="42" y="6" width="7" height="20" rx="3"/><rect class="k-rim" x="42" y="40" width="7" height="18" rx="3"/><path class="k-way" d="M27 21l22 11h12"/><rect class="k-srv" x="66" y="14" width="24" height="36" rx="5"/>
+{%- elif mini == "secret" %}
+  <circle class="k-way" cx="30" cy="32" r="12"/><path class="k-way" d="M42 32h38v10M68 32v8"/>
+{%- endif %}
+</svg></span>

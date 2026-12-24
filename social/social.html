@@ -1,43 +1,42 @@
 <!doctype html>
-<!-- The source of static/social.png, the picture shown with a shared link:
-     the drawing of templates/partials/demo.html beside the site's first
-     sentence. To make it again, open this file in a browser window of
-     1200 by 630 and take a screenshot of it. -->
+<!-- The source of static/social.png, the picture shown with a shared link: the
+     living cluster of the home page, just after a kill. To make it again, open
+     this file in a browser window of 1200 by 630 and take a screenshot of it. -->
 <html lang="en">
 <meta charset="utf-8">
 <title>Social picture</title>
 <style>
-  body { margin: 0; width: 1200px; height: 630px; background: #f5f6f8; color: #141a21; display: grid;
-    grid-template-columns: 640px 1fr; align-items: center; font-family: system-ui, sans-serif; overflow: hidden; }
-  div { padding-left: 64px; }
-  p { margin: 0; font-size: 30px; line-height: 1.35; color: #535d69; }
-  h1 { font-size: 62px; line-height: 1.06; letter-spacing: -0.03em; margin: 30px 0 26px; }
-  .brand { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 34px; color: #141a21; }
-  .sheet { fill: #fff; stroke: #7d8794; stroke-width: 2; }
-  .tile { fill: #a897ea; stroke: #fff; }
-  .mine { fill: #141a21; }
-  .bucket { fill: #eceef2; stroke: #7d8794; stroke-width: 2; }
-  text { font: 600 17px system-ui, sans-serif; fill: #141a21; }
+  body { margin: 0; width: 1200px; height: 630px; background: #1b1247; color: #fff; overflow: hidden; position: relative; font-family: system-ui, sans-serif; }
+  .words { position: absolute; left: 60px; top: 48px; }
+  h1 { font-size: 58px; line-height: 1.06; letter-spacing: -0.03em; margin: 22px 0 0; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 30px; margin: 0; }
+  svg.scene { position: absolute; left: 0; top: 0; }
+  .lit { fill: #f4f1ff; filter: drop-shadow(0 0 26px rgb(150 130 255 / 55%)); }
+  .off { fill: #150d3a; stroke: #ff7a66; stroke-width: 3; }
+  .lamps { stroke: #17905a; stroke-width: 9; stroke-dasharray: 22 5; }
+  .out { stroke: rgb(255 255 255 / 16%); }
+  .chat { fill: #6fe3d6; } .shop { fill: #ffd05c; }
+  .lost { fill: none; stroke: rgb(207 198 255 / 55%); stroke-width: 2.5; }
+  .tub { fill: #3b2f80; stroke: #a898ff; stroke-width: 4; } .rim { fill: #a898ff; }
+  .held { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 50%)); }
+  text { font: 600 21px system-ui, sans-serif; fill: #1b1247; } .n { font-weight: 700; } .w { fill: #fff; } .a { fill: #ff7a66; } .g { fill: #cfc6ff; }
 </style>
-<div>
-  <p class="brand"><svg viewBox="0 0 32 32" width="52" height="52"><rect width="32" height="32" rx="7" fill="#5a3fd0"/><path d="M7 9l3.5 14L16 12l5.5 11L25 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WasmKeep</p>
-  <h1>Small programs that keep their data when a server dies</h1>
-  <p>On servers you own. Open source.</p>
+<div class="words">
+  <p class="brand"><svg viewBox="0 0 32 32" width="46" height="46"><rect width="32" height="32" rx="7" fill="#a898ff"/><path d="M7 9l3.5 14L16 12l5.5 11L25 9" fill="none" stroke="#1b1247" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WasmKeep</p>
+  <h1>Small programs that keep<br>their data when a server dies</h1>
 </div>
-<svg viewBox="40 20 350 424" width="500" height="606">
-  <g class="sheet"><path d="M65 74L215 32L365 74L215 116Z"/><path d="M65 176L215 134L365 176L215 218Z"/><path d="M65 278L215 236L365 278L215 320Z"/></g>
-  <path class="bucket" d="M65 366v46c0 13 67 24 150 24s150-11 150-24v-46"/><ellipse class="bucket" cx="215" cy="366" rx="150" ry="24"/>
-  <text x="215" y="424" text-anchor="middle">a copy of everything</text>
-  <g id="t"></g>
+<svg class="scene" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect class="lit" x="60" y="284" width="330" height="222" rx="16"/><rect class="off" x="435" y="284" width="330" height="222" rx="16"/><rect class="lit" x="810" y="284" width="330" height="222" rx="16"/>
+  <path class="lamps" d="M78 330h294M828 330h294"/><path class="lamps out" d="M453 330h294"/>
+  <text x="78" y="314">Server a</text><text class="w" x="453" y="314">Server b</text><text class="a" x="747" y="314" text-anchor="end">silent</text><text x="828" y="314">Server c</text>
+  <rect class="chat" x="78" y="348" width="294" height="44" rx="8"/><rect class="shop" x="78" y="400" width="294" height="44" rx="8"/>
+  <text x="96" y="377">room/lobby</text><text class="n" x="356" y="377" text-anchor="end">215</text><text x="96" y="429">stock/tea</text><text class="n" x="356" y="429" text-anchor="end">43</text>
+  <rect class="lost" x="453" y="348" width="294" height="44" rx="8"/><rect class="lost" x="453" y="400" width="294" height="44" rx="8"/><text class="g" x="471" y="377">cart/ada</text><text class="g" x="471" y="429">room/games</text>
+  <rect class="chat" x="828" y="348" width="294" height="44" rx="8"/><rect class="shop" x="828" y="400" width="294" height="44" rx="8"/>
+  <text x="846" y="377">room/music</text><text class="n" x="1106" y="377" text-anchor="end">87</text><text x="846" y="429">cart/leo</text><text class="n" x="1106" y="429" text-anchor="end">8</text>
+  <path class="tub" d="M40 552v40c0 40 20 60 60 60h1000c40 0 60-20 60-60v-40z"/><rect class="rim" x="26" y="544" width="1148" height="13" rx="6"/>
+  <text class="w" x="600" y="602" text-anchor="middle">your bucket: a copy of everything</text>
+  <rect class="shop held" x="300" y="474" width="250" height="46" rx="9"/><text x="318" y="504">cart/ada</text><text class="n" x="534" y="504" text-anchor="end">7</text>
+  <rect class="chat held" x="668" y="462" width="250" height="46" rx="9"/><text x="686" y="492">room/games</text><text class="n" x="902" y="492" text-anchor="end">131</text>
 </svg>
-<script>
-  const shape = (x, y, w, h, mine) => {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", `M${x - w} ${y}L${x} ${y - h}L${x + w} ${y}L${x} ${y + h}Z`);
-    path.setAttribute("class", mine ? "tile mine" : "tile");
-    document.getElementById("t").append(path);
-  };
-  [74, 176, 278].forEach((y, s) => [[-50, -14], [50, -14], [0, 28]].forEach(([dx, dy], i) => shape(215 + dx, y + dy, 44, 12.3, s === 1 && i === 1)));
-  for (let i = 0; i < 9; i++) shape(107 + i * 27, 366, 12, 5, i === 4);
-</script>
 </html>

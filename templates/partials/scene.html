@@ -1,0 +1,77 @@
+{#- One picture of a behaviour: set `scene` to its name, and `title` to what
+    it shows. Each stands still in its most telling moment; the ones that
+    move do it once, on the button (static/scenes.js, sass/_scenes.scss). -#}
+<div class="scene" data-scene="{{ scene }}">
+<svg viewBox="0 0 360 220" role="img" aria-label="{{ title }}">
+{%- if scene == "each" %}
+  <g class="k-who"><use href="#who" x="16" y="40" width="22" height="24"/><use href="#who" x="46" y="40" width="22" height="24"/><use href="#who" x="76" y="40" width="22" height="24"/><use href="#who" x="76" y="98" width="22" height="24"/><use href="#who" x="46" y="156" width="22" height="24"/><use href="#who" x="76" y="156" width="22" height="24"/></g>
+  <path class="k-wire" d="M108 53h94M108 111h94M108 169h94"/>
+  <rect class="k-srv" x="188" y="12" width="156" height="196" rx="12"/><path class="k-lamps" d="M202 25h128"/>
+  {{<kcard y="38" x="202" app="chat" icon="room" name="lobby" n="215" />}}{{<kcard y="96" x="202" app="shop" icon="cart" name="ada" n="3" />}}{{<kcard y="154" x="202" app="chat" icon="room" name="games" n="131" />}}
+  <g class="k-chat a-each1"><use href="#read" x="98" y="43" width="20" height="20"/></g><g class="k-shop a-each2"><use href="#write" x="98" y="101" width="20" height="20"/></g><g class="k-chat a-each3"><use href="#write" x="98" y="159" width="20" height="20"/></g>
+{%- elif scene == "one" %}
+  <rect class="k-srv" x="196" y="28" width="152" height="164" rx="12"/><path class="k-lamps" d="M210 42h124"/>
+  <g class="k-shop"><rect class="k-body" x="210" y="58" width="124" height="118" rx="9"/><use href="#i-stock" x="222" y="68" width="28" height="28"/><text class="k-t" x="258" y="88">tea</text></g>
+  <text class="k-big a-n0" x="272" y="146" text-anchor="middle">42</text><text class="k-big a-n1" x="272" y="146" text-anchor="middle">43</text><text class="k-big a-n2" x="272" y="146" text-anchor="middle">44</text><text class="k-big a-n3" x="272" y="146" text-anchor="middle">45</text>
+  <path class="k-wire" d="M14 116h182"/>
+  <g class="k-who"><use href="#who" x="138" y="66" width="24" height="26"/><use href="#who" x="84" y="66" width="24" height="26"/><use href="#who" x="30" y="66" width="24" height="26"/></g>
+  <g class="k-shop"><g class="a-one1"><use href="#write" x="136" y="102" width="28" height="28"/></g><g class="a-one2"><use href="#write" x="82" y="102" width="28" height="28"/></g><g class="a-one3"><use href="#write" x="28" y="102" width="28" height="28"/></g></g>
+  <text class="k-w" x="96" y="162" text-anchor="middle">next, please</text>
+{%- elif scene == "safe" %}
+  {%- for lane in [["fast", 0], ["safe", 112]] %}
+  <g transform="translate(0 {{ lane[1] }})">
+    <text class="k-w" x="14" y="22">{{ lane[0] }}</text>
+    <g class="k-who"><use href="#who" x="16" y="46" width="28" height="30"/></g>
+    <rect class="k-srv" x="128" y="28" width="92" height="66" rx="10"/><path class="k-lamps" d="M138 38h72"/><g class="k-chat"><rect class="k-body" x="138" y="48" width="72" height="36" rx="7"/><use href="#i-room" x="162" y="54" width="24" height="24"/></g>
+    <path class="k-tub" d="M284 40v38a14 14 0 0 0 14 14h34a14 14 0 0 0 14-14V40z"/><rect class="k-rim" x="278" y="35" width="74" height="7" rx="3.500"/>
+    <path class="k-way" d="M52 52h64m-7-6 7 6-7 6"/>
+    {%- if lane[0] == "fast" %}<path class="k-way" d="M120 74H56m7-6-7 6 7 6"/><path class="k-way k-later" d="M224 62h46m-7-6 7 6-7 6"/>{% else %}<path class="k-way" d="M224 52h46m-7-6 7 6-7 6M272 76h-46m7-6-7 6 7 6"/><path class="k-way" d="M120 76H56m7-6-7 6 7 6"/>{% endif %}
+  </g>
+  {%- endfor %}
+  <g class="k-chat"><g class="a-f1"><use href="#write" x="74" y="41" width="22" height="22"/></g><g class="a-f2"><use href="#done" x="74" y="63" width="22" height="22"/></g><g class="a-f3"><use href="#write" x="236" y="51" width="22" height="22"/></g>
+  <g class="a-s1"><use href="#write" x="74" y="153" width="22" height="22"/></g><g class="a-s2"><use href="#write" x="236" y="153" width="22" height="22"/></g><g class="a-s3"><use href="#done" x="74" y="177" width="22" height="22"/></g></g>
+{%- elif scene == "sleep" %}
+  <rect class="k-srv" x="150" y="12" width="196" height="92" rx="12"/><path class="k-lamps" d="M164 26h168"/>
+  <rect class="k-gone" x="166" y="42" width="164" height="46" rx="8"/><text class="k-dim" x="182" y="71">music</text><use href="#moon" x="290" y="50" width="30" height="30"/>
+  <text class="k-w" x="16" y="54">nobody calls:</text><text class="k-w" x="16" y="74">it sleeps</text>
+  <rect class="k-srv" x="150" y="116" width="196" height="92" rx="12"/><path class="k-lamps" d="M164 130h168"/>
+  <g class="k-chat a-wake"><rect class="k-body" x="166" y="146" width="164" height="46" rx="8"/><use href="#i-room" x="178" y="157" width="24" height="24"/><text class="k-t" x="212" y="175">music</text><text class="k-t k-n" x="318" y="175" text-anchor="end">87</text></g>
+  <g class="k-who"><use href="#who" x="16" y="148" width="28" height="30"/></g><path class="k-wire" d="M54 169h110"/>
+  <g class="k-chat a-call"><use href="#read" x="90" y="157" width="24" height="24"/></g>
+{%- elif scene == "alarm" %}
+  <rect class="k-off" x="14" y="44" width="142" height="132" rx="12"/><path class="k-lamps k-out" d="M28 58h114"/><text class="k-silent" x="142" y="162" text-anchor="end">silent</text>
+  <rect class="k-lost" x="28" y="78" width="114" height="46" rx="8"/><text class="k-w" x="42" y="107">cart/ada</text>
+  <path class="k-way" d="M162 110h26m-7-6 7 6-7 6"/>
+  <rect class="k-srv" x="196" y="44" width="150" height="132" rx="12"/><path class="k-lamps" d="M210 58h122"/>
+  <g class="k-shop a-land"><rect class="k-body" x="210" y="78" width="122" height="82" rx="8"/><text class="k-t" x="222" y="100">cart/ada</text><text class="k-t" x="222" y="146">09:00</text></g>
+  <g class="a-ring"><use href="#bell" x="278" y="108" width="42" height="42"/></g><path class="k-ink a-sound" d="M272 116q-6 9 0 20M326 116q6 9 0 20"/>
+{%- elif scene == "room" %}
+  {%- set seats = [[322, 126], [295, 159], [244, 182], [181, 190], [117, 182], [66, 159], [38, 127], [38, 90], [65, 57], [116, 34], [179, 26], [243, 34], [294, 57], [322, 89]] %}
+  {%- for s in seats %}<path class="k-wire" d="M180 108L{{ s[0] }} {{ s[1] }}"/>{% endfor %}
+  {%- for s in seats %}<circle class="k-night" cx="{{ s[0] }}" cy="{{ s[1] }}" r="17"/><g class="k-who"><use href="#who" x="{{ s[0] - 10 }}" y="{{ s[1] - 12 }}" width="20" height="22"/></g>{% endfor %}
+  <circle class="k-wave a-wave" cx="180" cy="108" r="62"/>
+  <g class="k-chat"><rect class="k-body" x="122" y="84" width="116" height="48" rx="9"/><use href="#i-room" x="132" y="96" width="24" height="24"/><text class="k-t" x="164" y="113">“hello”</text></g>
+{%- elif scene == "past" %}
+  <rect class="k-srv" x="196" y="12" width="150" height="86" rx="12"/><path class="k-lamps" d="M210 26h122"/>
+  <g class="k-shop"><rect class="k-body" x="210" y="40" width="122" height="44" rx="8"/><use href="#i-stock" x="220" y="50" width="24" height="24"/><text class="k-t" x="252" y="67">tea</text></g>
+  <text class="k-t k-n a-bad" x="320" y="67" text-anchor="end">0</text><text class="k-t k-n a-good" x="320" y="67" text-anchor="end">42</text>
+  <path class="k-tub" d="M14 128v58a22 22 0 0 0 22 22h288a22 22 0 0 0 22-22v-58z"/><rect class="k-rim" x="8" y="122" width="344" height="8" rx="4"/>
+  <g class="k-shop">{% for c in [["39", 28], ["40", 80], ["42", 132]] %}<rect class="k-body" x="{{ c[1] }}" y="146" width="44" height="26" rx="6"/><text class="k-t" x="{{ c[1] + 22 }}" y="164" text-anchor="middle">{{ c[0] }}</text>{% endfor %}</g>
+  {% for x in [184, 236, 288] %}<rect class="k-wrong" x="{{ x }}" y="146" width="44" height="26" rx="6"/><text class="k-w" x="{{ x + 22 }}" y="164" text-anchor="middle">0</text>{% endfor %}
+  <text class="k-w" x="154" y="196" text-anchor="middle">10 minutes ago</text><text class="k-w" x="310" y="196" text-anchor="middle">now</text>
+  <path class="k-way" d="M154 140C154 84 160 62 198 62m-9-7 9 7-9 7"/>
+  <g class="k-shop a-lift"><rect class="k-body k-held" x="132" y="146" width="44" height="26" rx="6"/><text class="k-t" x="154" y="164" text-anchor="middle">42</text></g>
+{%- elif scene == "upgrade" %}
+  {%- for s in [["new", 10], ["new", 126], ["old", 242]] %}
+  <rect class="k-srv{% if loop.last %} a-old{% endif %}" x="{{ s[1] }}" y="50" width="108" height="150" rx="12"/><path class="k-lamps" d="M{{ s[1] + 12 }} 64h84"/>
+  <g class="{% if loop.last %}a-tag{% endif %}"><rect class="k-tag k-{{ s[0] }}" x="{{ s[1] + 26 }}" y="16" width="56" height="26" rx="13"/><text class="k-t" x="{{ s[1] + 54 }}" y="34" text-anchor="middle">{{ s[0] }}</text></g>
+  {%- endfor %}
+  <g class="a-tag2"><rect class="k-tag k-new" x="268" y="16" width="56" height="26" rx="13"/><text class="k-t" x="296" y="34" text-anchor="middle">new</text></g>
+  <g class="k-chat"><rect class="k-body" x="20" y="78" width="88" height="32" rx="7"/><text class="k-t" x="32" y="99">lobby</text><rect class="k-body" x="136" y="78" width="88" height="32" rx="7"/><text class="k-t" x="148" y="99">games</text></g>
+  <g class="k-shop"><rect class="k-body" x="20" y="117" width="88" height="32" rx="7"/><text class="k-t" x="32" y="138">tea</text></g>
+  <g class="k-shop a-hop1"><rect class="k-body" x="136" y="117" width="88" height="32" rx="7"/><text class="k-t" x="148" y="138">ada</text></g>
+  <g class="k-chat a-hop2"><rect class="k-body k-held" x="194" y="156" width="88" height="32" rx="7"/><text class="k-t" x="206" y="177">help</text></g>
+{%- endif %}
+</svg>
+<button type="button" class="scene-play" hidden aria-label="Play: {{ title }}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+</div>

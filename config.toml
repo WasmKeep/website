@@ -40,6 +40,7 @@ wall = [
 ]
 
 menu = [
+  { name = "Features", path = "/features/" },
   { name = "How it works", path = "/how-it-works/" },
   { name = "For companies", path = "/for-companies/" },
   { name = "Compare", path = "/compare/" },

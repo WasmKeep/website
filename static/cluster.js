@@ -73,10 +73,10 @@
     const lights = Array.from({ length: 15 }, (_, i) => make("i", i < 10 ? "" : "cl-grace", lamps));
     const foot = make("div", "cl-foot", el);
     const kill = button("Kill", "cl-kill", foot, () => cluster.kill(s.id));
-    const empty = button("Empty", "cl-empty", foot, () => cluster.empty(s.id));
+    const empty = button("Move out", "cl-empty", foot, () => cluster.empty(s.id));
     const back = button("Bring back", "cl-back", foot, () => cluster.start(s.id));
     kill.setAttribute("aria-label", `Kill server ${s.id}`);
-    empty.setAttribute("aria-label", `Empty server ${s.id}`);
+    empty.setAttribute("aria-label", `Move the actors out of server ${s.id}`);
     back.setAttribute("aria-label", `Bring server ${s.id} back`);
     servers.set(s.id, { el, state, lights, kill, empty, back, lit: "", was: "" });
   };
@@ -172,7 +172,8 @@
     const foot = narrow ? 106 : 74;
     const w = view.w - 2 * pad;
     const h = view.h - top - foot;
-    const cols = narrow ? (n > 5 ? 2 : 1) : view.w < 200 ? (n > 4 ? 2 : 1) : n > 6 ? 3 : n > 3 ? 2 : 1;
+    // One column as long as it can be, so that a card keeps its form.
+    const cols = n > 5 ? (!narrow && n > 9 ? 3 : 2) : 1;
     const rows = Math.max(narrow ? 4 : 3, Math.ceil(n / cols));
     const gap = narrow ? 4 : 8;
     const cw = (w - (cols - 1) * gap) / cols;
@@ -223,8 +224,8 @@
       const value = cluster.bucket.get(a.id).value;
       if (copy.shown !== value) {
         copy.count.textContent = String(value);
+        if (copy.shown >= 0) copy.pulse = 1;
         copy.shown = value;
-        copy.pulse = 1;
       }
     }
   };
@@ -242,14 +243,17 @@
 
   // ---- What the text says
 
+  // What 0.18 does: a read is kept and answered later, a write is refused
+  // with 503 and Retry-After, and it is for its sender to send it again.
+  const MEANWHILE = "Reads wait in line. A write is refused, and its sender tries again until it is taken.";
   const SAY = {
     rest: () => "Any server takes a request and passes it to the one that runs that actor. A write is confirmed once the bucket has it.",
-    killed: (s) => `Server ${s} went silent. Is it dead, or only slow? Nobody can tell, so its actors wait. Everyone else goes on.`,
-    grace: (s) => `Its lease has run out: server ${s} may not run them any more. Five seconds, to be certain that it stopped.`,
+    killed: (s) => `Server ${s} went silent. Dead, or only slow? Its actors have to wait. ${MEANWHILE}`,
+    grace: () => `Its lease is over. Five seconds more, to be certain that it stopped. ${MEANWHILE}`,
     free: () => "Its actors are free. The other servers read them back from the bucket.",
     safe: () => "All of them answer again, about 20 seconds after the crash. Every confirmed write is there.",
     "all-dead": () => "No server is left. Requests wait at the door, and the bucket still has everything. Bring one back.",
-    emptying: (s) => `Server ${s} hands its actors over, one by one. This time nobody has to wait for a lease.`,
+    emptying: (s) => `The actors of server ${s} move out, one by one. It is alive and says so, so nobody waits for a lease.`,
     empty: (s) => `Server ${s} is empty. Update it or switch it off: no visitor will notice.`,
     starting: (s) => `Server ${s} is starting.`,
     added: (s) => `Server ${s} is starting. It needs only the address of the bucket.`,
@@ -269,7 +273,7 @@
       if (view.was !== s.state) {
         view.was = s.state;
         view.el.dataset.state = s.state;
-        view.state.textContent = { live: "", dead: "silent", starting: "starting", emptying: "emptying", empty: "empty" }[s.state];
+        view.state.textContent = { live: "", dead: "silent", starting: "starting", emptying: "moving out", empty: "empty" }[s.state];
       }
       const { lease, grace } = cluster.lease(s);
       const lit = `${Math.ceil(lease * 10 - 0.01)}/${Math.ceil(grace * 5 - 0.01)}`;

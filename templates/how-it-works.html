@@ -1,63 +1,63 @@
 {% extends "base.html" %}
 {% block title %}How it works - WasmKeep{% endblock title %}
-{% block og_title %}How WasmKeep works, in four pictures{% endblock og_title %}
+{% block og_title %}How WasmKeep works, in pictures{% endblock og_title %}
 {% block description %}{{ page.description }}{% endblock description %}
 {% block og_description %}{{ page.description }}{% endblock og_description %}
 {% block content %}
 {%- set docs = config.extra.docs -%}
+{% include "partials/sprite.html" %}
 <header class="wrap page-head">
-  <h1>How it works, in four pictures</h1>
-  <p class="toc"><a href="#actor">A program with its own data</a> <a href="#saved">Sent or confirmed</a> <a href="#dies">A server dies</a> <a href="#apps">Several apps</a></p>
+  <h1>How it works, in pictures</h1>
+  <p class="lead">Aqua is a chat, yellow is a shop. A ring is a question, a parcel is something to keep. The white boxes are your servers.</p>
 </header>
 
-<section class="wrap section" id="actor" aria-labelledby="actor-title">
-  <h2 id="actor-title">1. A program with its own data</h2>
-  <div class="split">
-    <div>
-      <p>Most apps keep everything in one big database, and many servers fight over the same rows. WasmKeep turns it around: each room, user or device gets a small program of its own (an <em>actor</em>), with a private database.</p>
-      <ul class="plain">
-        <li><strong>It has a name</strong>, such as <code>room/lobby</code>. The first request to a name creates it.</li>
-        <li><strong>It does one thing at a time.</strong> Two requests can never mix, so you write no locks.</li>
-        <li><strong>It sleeps when nobody calls</strong>, and wakes with its data, its alarm and its open connections.</li>
-        <li><strong>It is closed in.</strong> It is compiled to WebAssembly, and can touch only its own data and what you allow.</li>
-      </ul>
-      <p class="links"><a href="{{ docs }}/concepts.html">Concepts, in full</a></p>
-    </div>
-    {% include "partials/fig-actor.html" %}
-  </div>
+<section class="wrap section" aria-label="Eight pictures">
+  <ul class="scenes">
+    <li id="actor">
+      {% set scene = "each" %}{% set title = "Three rooms and carts, each with an actor of its own" %}{% include "partials/scene.html" %}
+      <h2>One for each room or user</h2>
+      <p>Every room, cart or device is a small program of its own (an <em>actor</em>), with a private database. The first request to a name creates it.</p><p class="links"><a href="{{ docs }}/concepts.html">Concepts, in full</a></p>
+    </li>
+    <li>
+      {% set scene = "one" %}{% set title = "Three writes wait their turn at one actor" %}{% include "partials/scene.html" %}
+      <h2>One thing at a time</h2>
+      <p>Two requests to the same actor never mix, so you write no locks. Different actors work at the same time.</p><p class="links"><a href="{{ docs }}/concepts.html#events">Events</a></p>
+    </li>
+    <li id="saved">
+      {% set scene = "safe" %}{% set title = "Fast: the answer leaves before the bucket has the write. Safe: after it" %}{% include "partials/scene.html" %}
+      <h2>Fast, or safe</h2>
+      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 60 ms at the median, under load (0.18.2).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
+    </li>
+    <li>
+      {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
+      <h2>Asleep until somebody calls</h2>
+      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/concepts.html#life-cycle">Life cycle</a></p>
+    </li>
+    <li>
+      {% set scene = "alarm" %}{% set title = "The server of a cart died; another one rings its alarm" %}{% include "partials/scene.html" %}
+      <h2>An alarm rings, whoever is left</h2>
+      <p>“Remind me at nine” belongs to the actor, not to the server. If that one dies, another rings it, some seconds late. It always rings, now and then twice.</p><p class="links"><a href="{{ docs }}/concepts.html#alarms">Alarms</a></p>
+    </li>
+    <li>
+      {% set scene = "room" %}{% set title = "One message goes out to fourteen people in one room" %}{% include "partials/scene.html" %}
+      <h2>A room full of people</h2>
+      <p>All connections of a room meet in its actor. It hears each message once, in order, and tells everyone.</p><p class="links"><a href="{{ docs }}/concepts.html#websockets">WebSockets</a></p>
+    </li>
+    <li>
+      {% set scene = "past" %}{% set title = "A count that went to zero is put back to the 42 of ten minutes ago" %}{% include "partials/scene.html" %}
+      <h2>Back to ten minutes ago</h2>
+      <p>The bucket keeps each actor's recent past, an hour by default. A mistake in one is undone in that one, while the others go on.</p><p class="links"><a href="{{ docs }}/actor-data-access.html#restore-one-actor-while-its-cluster-runs">Restoring one actor</a></p>
+    </li>
+    <li>
+      {% set scene = "upgrade" %}{% set title = "Actors step aside while their server gets the new version" %}{% include "partials/scene.html" %}
+      <h2>An upgrade, server by server</h2>
+      <p>Empty one, update it, let it fill again, then the next. The app answers all the while.</p><p class="links"><a href="{{ docs }}/cluster-upgrades.html">Upgrading</a></p>
+    </li>
+  </ul>
 </section>
 
-<section class="band" id="saved" aria-labelledby="saved-title">
-  <div class="wrap section">
-    <h2 id="saved-title">2. Sent, or confirmed</h2>
-    <p class="lead">Your code chooses, for each write, when the caller hears “ok”.</p>
-    <div class="flows">
-      <figure>
-        <figcaption><strong>Sent</strong> (<code>exec</code>): quick, for what you can afford to lose</figcaption>
-        <ol class="flow">
-          <li>Written on the server</li>
-          <li class="ok">The caller hears “ok”</li>
-          <li class="crash">{{<icon name="power" />}}A crash here loses it</li>
-          <li class="safe">Copied to the bucket</li>
-        </ol>
-      </figure>
-      <figure>
-        <figcaption><strong>Confirmed</strong> (<code>execDurable</code>): for what must not be lost</figcaption>
-        <ol class="flow">
-          <li>Written on the server</li>
-          <li class="safe">Copied to the bucket</li>
-          <li class="ok">The caller hears “ok”</li>
-          <li class="fine">{{<icon name="check" />}}A crash here loses nothing</li>
-        </ol>
-      </figure>
-    </div>
-    <p>Waiting for the bucket took 60 ms at the median, with the servers next to it and under load (0.18.2). If the caller hears nothing at all, the write may or may not be there: make it safe to send again.</p>
-    <p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means, with code and other modes</a></p>
-  </div>
-</section>
-
-<section class="wrap section" id="dies" aria-labelledby="dies-title">
-  <h2 id="dies-title">3. A server dies: why about 20 seconds</h2>
+<section class="band" id="dies" aria-labelledby="dies-title"><div class="wrap section">
+  <h2 id="dies-title">Why a dead server costs about 20 seconds</h2>
   <p class="lead">Most of it is a wait, on purpose. A silent server may only be slow, and two servers must never run the same program.</p>
   <ol class="ruler">
     <li><span class="ruler-bar"></span><strong>0 to 10 s</strong><span>Each server holds a right to run its programs (a <em>lease</em>), which it renews in the bucket. The dead one no longer does, so it runs out.</span></li>
@@ -66,37 +66,16 @@
   </ol>
   <p>Meanwhile, most reads wait for their answer, and writes are told to try again. Everything on the other servers goes on. On a busy server, count 21 to 25 seconds. <a href="/#demo">Try it on the drawing</a></p>
   <p class="links"><a href="{{ docs }}/failover-and-scaling.html">What a caller sees, case by case</a></p>
+</div></section>
+
+
+<section class="wrap section" id="apps" aria-labelledby="apps-title">
+  <h2 id="apps-title">Several apps, the same servers</h2>
+  <p>A group of servers on one bucket (a <em>cluster</em>) runs as many apps as you like: a shop and a chat, as in the <a href="/#demo">drawing on the first page</a>. Each has its own web address, data and versions. They share a process, so this is for your own apps, or for tenants you trust.</p>
+  <p class="links"><a href="{{ docs }}/reference/node-file.html">Serving several apps</a></p>
 </section>
 
-<section class="band" id="apps" aria-labelledby="apps-title">
-  <div class="wrap section">
-    <h2 id="apps-title">4. Same servers, several apps</h2>
-    <div class="split">
-      <div>
-        <p>A group of servers that share a bucket (a <em>cluster</em>) can run several apps. Each app has its own web address, its own data and its own updates, and gets a share of every server.</p>
-        <p>They share a process, so this is for your own apps, or for tenants you trust.</p>
-        <p class="links"><a href="{{ docs }}/reference/node-file.html">Serving several apps</a></p>
-      </div>
-      <figure class="fig">
-        <svg viewBox="0 0 400 236" role="img" aria-labelledby="fig-apps-t fig-apps-d">
-          <title id="fig-apps-t">Three apps on three servers</title>
-          <desc id="fig-apps-d">Each of the three servers runs a part of the shop, the chat and the intranet. All three keep their data in one bucket, in separate places.</desc>
-          {%- for x in [8, 140, 272] %}
-          <rect class="g-prog" x="{{ x }}" y="8" width="120" height="142" rx="12"/>
-          <rect class="g-app1" x="{{ x + 10 }}" y="20" width="100" height="34" rx="7"/><text class="g-text" x="{{ x + 60 }}" y="42" text-anchor="middle">shop</text>
-          <rect class="g-app2" x="{{ x + 10 }}" y="62" width="100" height="34" rx="7"/><text class="g-text" x="{{ x + 60 }}" y="84" text-anchor="middle">chat</text>
-          <rect class="g-app3" x="{{ x + 10 }}" y="104" width="100" height="34" rx="7"/><text class="g-text" x="{{ x + 60 }}" y="126" text-anchor="middle">intranet</text>
-          <path class="g-line" d="M{{ x + 60 }} 152v26"/>
-          {%- endfor %}
-          <rect class="g-bucket" x="8" y="180" width="384" height="48" rx="10"/>
-          <text class="g-text" x="200" y="210" text-anchor="middle">one storage bucket</text>
-        </svg>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="wrap section" aria-labelledby="not-title">
+<section class="band" aria-labelledby="not-title"><div class="wrap section">
   <h2 id="not-title">What it is not for</h2>
   <ul class="plain">
     <li><strong>Reports and search over everything.</strong> Each program sees only its own data. Keep a database for that.</li>
@@ -104,5 +83,8 @@
     <li><strong>Answering from the nearest city.</strong> A cluster lives in one region, next to its bucket. If the bucket is out of reach, the programs stop until it is back.</li>
   </ul>
   <p class="links"><a href="{{ docs }}/limitations.html">All current limits</a></p>
-</section>
+</div></section>
 {% endblock content %}
+{% block scripts %}
+<script src="{{ get_url(path='scenes.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
+{% endblock scripts %}

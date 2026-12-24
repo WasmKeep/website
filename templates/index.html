@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
+{% include "partials/sprite.html" %}
 {%- set docs = config.extra.docs -%}
 {%- set tree = config.extra.tree -%}
 <section class="hero wrap" aria-labelledby="hero-title">
@@ -18,7 +19,7 @@
   <h2 id="demo-title" class="wrap">Go on, kill a server</h2>
   <div class="wrap wrap-wide">{% include "partials/cluster.html" %}</div>
   <div class="wrap">
-    <p class="small">A drawing, not our servers: the servers' clock runs four times faster than life, and requests are slowed down so that you can follow them.</p>
+    <p class="small">A drawing, not our servers: the servers' clock runs three times faster than life, and requests are slowed down so that you can follow them.</p>
     <p class="proof"><strong>We did it for real.</strong> Version 0.18.2, three servers, two hours under load, one killed every three minutes: 39 kills, 868,801 confirmed writes, <strong>none lost</strong>. A program took writes again after 20.8 seconds at the median, 24.5 at worst. <a href="{{ config.extra.kill_test }}">The test, and what it does not cover</a></p>
   </div>
 </section>
@@ -38,15 +39,31 @@ Visit number 1
 Visit number 2
 <span class="cm">$</span> curl localhost:8080/actor/visits/kitchen
 Visit number 1</code></pre>
-      <ul class="ticks">
-        <li>{{<icon name="check" />}}<span><strong>No locks.</strong> A program handles one request at a time.</span></li>
-        <li>{{<icon name="check" />}}<span><strong>No database to set up.</strong> Each has its own SQLite.</span></li>
-        <li>{{<icon name="check" />}}<span><strong>Asleep when idle.</strong> It leaves memory, and wakes in about a millisecond.</span></li>
-        <li>{{<icon name="check" />}}<span><strong>Your language.</strong> Rust, TypeScript, Python, Go, C or Zig, compiled to WebAssembly.</span></li>
-      </ul>
+      <p>No lock, no database to set up, no server to name. Write it in Rust, TypeScript, Python, Go, C or Zig; it is compiled to WebAssembly.</p>
       <p class="actions"><a class="button primary" href="/get-started/">Get started</a><a class="button" href="/how-it-works/">How it works</a></p>
     </div>
   </div>
+</section>
+
+<section class="wrap section after-code" aria-label="Three things you do not have to write">
+  <ul class="scenes three">
+    <li>
+      {% set scene = "one" %}{% set title = "Three writes wait their turn at one actor" %}{% include "partials/scene.html" %}
+      <h3>One thing at a time</h3>
+      <p>Two requests to the same actor never mix, so you write no locks. Different actors work at the same time.</p><p class="links"><a href="{{ docs }}/concepts.html#events">Events</a></p>
+    </li>
+    <li>
+      {% set scene = "safe" %}{% set title = "Fast: the answer leaves before the bucket has the write. Safe: after it" %}{% include "partials/scene.html" %}
+      <h3>Fast, or safe</h3>
+      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 60 ms at the median, under load (0.18.2).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
+    </li>
+    <li>
+      {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
+      <h3>Asleep until somebody calls</h3>
+      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/concepts.html#life-cycle">Life cycle</a></p>
+    </li>
+  </ul>
+  <p class="links"><a href="/how-it-works/">All eight pictures</a></p>
 </section>
 
 <section class="band" id="companies" aria-labelledby="co-title">
@@ -63,17 +80,22 @@ Visit number 1</code></pre>
   </div>
 </section>
 
-<section class="wrap section" aria-labelledby="build-title">
-  <h2 id="build-title">What you can build</h2>
-  <ul class="cards">
-    <li><h3>{{<icon name="chat" />}}Live rooms</h3><p>Chat, presence, shared documents, games. Connections stay open while the room sleeps.</p><p class="links"><a href="{{ tree }}/examples/chat-room">Chat room example</a></p></li>
-    <li><h3>{{<icon name="gauge" />}}Exact counts</h3><p>Quotas, stock, votes, limits per customer. One request at a time, so the count is always right.</p><p class="links"><a href="{{ tree }}/examples/rate-limiter">Rate limiter example</a></p></li>
-    <li><h3>{{<icon name="bell" />}}Reminders and long jobs</h3><p>A program can set its own alarm. Queues and step-by-step workflows are built on it.</p><p class="links"><a href="{{ docs }}/workflows.html">Workflows</a> <a href="{{ docs }}/kv-and-queues.html">Key-value and queues</a></p></li>
-    <li><h3>{{<icon name="bot" />}}AI agents</h3><p>One program for each conversation: its history, its tools, its reminders.</p><p class="links"><a href="{{ tree }}/examples/agent">Agent example</a></p></li>
-    <li><h3>{{<icon name="window" />}}A whole web app</h3><p>Pages, an API and stored files, deployed together. This site is one.</p><p class="links"><a href="{{ docs }}/build/react.html">A React app</a> <a href="{{ docs }}/files.html">Files</a></p></li>
-    <li><h3>{{<icon name="database" />}}Next to what you have</h3><p>Keep your main database for reports and search. Programs can talk to it.</p><p class="links"><a href="{{ docs }}/connect-postgres.html">PostgreSQL</a> <a href="{{ docs }}/connect-mysql.html">MySQL</a> <a href="{{ docs }}/connect-redis.html">Redis</a> <a href="{{ docs }}/connect-nats.html">NATS</a></p></li>
-  </ul>
-  <p>And to run it: <a href="{{ docs }}/deploy/backup-and-restore.html">backups, and restore of a single program</a>, <a href="{{ docs }}/cluster-upgrades.html">upgrades one server at a time</a>, <a href="/how-it-works/#apps">several apps on the same servers</a>, <a href="{{ docs }}/cluster.html">encrypted traffic between servers</a>, <a href="{{ docs }}/project-file.html#ingress-limits">rate limits</a>, <a href="{{ docs }}/monitoring.html">metrics and traces</a>, and an <a href="{{ docs }}/inspector.html">inspector</a>.</p>
+{%- set features = get_page(path="features.md") %}
+<section class="wrap section" id="features" aria-labelledby="features-title">
+  <h2 id="features-title">What it does today</h2>
+  <div class="short">
+    {%- for group in features.extra.groups %}
+    <div>
+      <h3>{{ group.name }}</h3>
+      <ul>
+        {%- for item in group.items %}
+        <li><a href="{{ docs }}/{{ item.link }}">{{ item.name }}</a> <span>{{ item.short }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+  <p class="actions"><a class="button" href="/features/">The same, with pictures</a></p>
 </section>
 
 <section class="band" id="wall" aria-labelledby="wall-title">
@@ -99,4 +121,5 @@ Visit number 1</code></pre>
 <script src="{{ get_url(path='cluster-model.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 <script src="{{ get_url(path='cluster.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 <script src="{{ get_url(path='wall.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
+<script src="{{ get_url(path='scenes.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 {% endblock scripts %}

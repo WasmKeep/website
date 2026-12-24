@@ -1,0 +1,374 @@
+// The small pictures, in the drawing language of the living cluster
+// (_cluster.scss): the same night, lit servers, tints and shapes.
+
+.sprite {
+  position: absolute;
+}
+
+.scene,
+.mini {
+  --night: #1b1247;
+  --lit: #f4f1ff;
+  --chat: #6fe3d6;
+  --shop: #ffd05c;
+  --alarm: #ff7a66;
+  background: var(--night);
+  color: #fff;
+  > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.scene {
+  position: relative;
+  border-radius: 14px;
+}
+
+.scene-play {
+  position: absolute;
+  // On the edge, so that it covers nothing.
+  right: 1rem;
+  bottom: -1.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid #1b1247;
+  border-radius: 50%;
+  background: #fff;
+  color: #1b1247;
+  cursor: pointer;
+  &[hidden] {
+    display: none;
+  }
+  &:hover {
+    background: #ddd5ff;
+  }
+  &:focus-visible {
+    border-radius: 50%;
+  }
+  .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}
+
+.k-who {
+  fill: #b9adf5;
+}
+
+.k-srv {
+  fill: var(--lit);
+}
+
+.k-off {
+  fill: #150d3a;
+  stroke: var(--alarm);
+  stroke-width: 2;
+}
+
+.k-lamps {
+  stroke: #17905a;
+  stroke-width: 6;
+  stroke-dasharray: 9 3;
+  fill: none;
+  &.k-out {
+    stroke: rgb(255 255 255 / 18%);
+  }
+}
+
+.k-chat {
+  --tint: var(--chat);
+}
+
+.k-shop {
+  --tint: var(--shop);
+}
+
+.k-body,
+.k-parcel {
+  fill: var(--tint);
+}
+
+.k-parcel {
+  stroke: var(--night);
+  stroke-width: 2;
+}
+
+.k-ring {
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 3.5;
+}
+
+.k-night {
+  fill: var(--night);
+}
+
+.k-ink {
+  fill: none;
+  stroke: #1b1247;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.k-gone,
+.k-lost,
+.k-wrong {
+  fill: none;
+  stroke: rgb(77 68 128 / 55%);
+  stroke-width: 2;
+}
+
+.k-lost {
+  stroke: rgb(207 198 255 / 60%);
+}
+
+.k-wrong {
+  stroke: var(--alarm);
+}
+
+.k-t,
+.k-w,
+.k-dim,
+.k-silent,
+.k-big {
+  font: 600 15px var(--sans);
+  fill: #1b1247;
+}
+
+.k-n {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.k-w {
+  fill: #dcd5ff;
+}
+
+.k-dim {
+  fill: #4d4480;
+}
+
+.k-silent {
+  fill: var(--alarm);
+}
+
+.k-big {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.k-wire {
+  stroke: rgb(168 152 255 / 55%);
+  stroke-width: 2;
+  fill: none;
+}
+
+.k-way {
+  stroke: #a898ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.k-later {
+  stroke-dasharray: 2 6;
+}
+
+.k-tub {
+  fill: #3b2f80;
+  stroke: #a898ff;
+  stroke-width: 2.5;
+}
+
+.k-rim {
+  fill: #a898ff;
+}
+
+.k-moon {
+  fill: #5a3fd0;
+}
+
+.k-bell {
+  fill: #c22a1b;
+}
+
+.k-clock {
+  fill: #fff;
+  stroke: #1b1247;
+  stroke-width: 2;
+}
+
+.k-line {
+  fill: none;
+  stroke: #1b1247;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.k-wave {
+  fill: none;
+  stroke: var(--chat);
+  stroke-width: 2.5;
+  opacity: 0.55;
+}
+
+.k-tag {
+  fill: #4ade9b;
+  &.k-old {
+    fill: #b9adf5;
+  }
+}
+
+.k-new-srv {
+  fill: none;
+  stroke: #a898ff;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+.k-sheet {
+  fill: #fff;
+}
+
+.k-graph {
+  fill: none;
+  stroke: #5a3fd0;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.k-lock {
+  fill: #4ade9b;
+}
+
+.k-held {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.a-n1,
+.a-n2,
+.a-n3,
+.a-bad,
+.a-tag2 {
+  opacity: 0;
+}
+
+.a-ring,
+.a-land,
+.a-wave,
+.a-wake {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// Played once, on the button. What stands still is the first and the last
+// frame, unless the picture ends somewhere better.
+
+@media (prefers-reduced-motion: no-preference) {
+  .playing {
+    .a-each1 { animation: k-go 1s ease-in-out; }
+    .a-each2 { animation: k-go 1s 0.45s ease-in-out backwards; }
+    .a-each3 { animation: k-go 1s 0.9s ease-in-out backwards; }
+
+    .a-one1 { animation: k-one1 4.2s ease-in-out; }
+    .a-one2 { animation: k-one2 4.2s ease-in-out; }
+    .a-one3 { animation: k-one3 4.2s ease-in-out; }
+    .a-n0 { animation: k-n0 4.2s step-end; }
+    .a-n1 { animation: k-n1 4.2s step-end; }
+    .a-n2 { animation: k-n2 4.2s step-end; }
+    .a-n3 { animation: k-n3 4.2s step-end; }
+
+    .a-f1, .a-s1 { animation: k-right 0.8s ease-in-out backwards; }
+    .a-f2 { animation: k-left 0.8s 0.8s ease-in-out backwards; }
+    .a-f3 { animation: k-near 0.8s 2.4s ease-in-out backwards; }
+    .a-s2 { animation: k-near 0.8s 0.8s ease-in-out backwards; }
+    .a-s3 { animation: k-left 0.8s 2.1s ease-in-out backwards; }
+
+    .a-call { animation: k-call 2.6s ease-in-out; }
+    .a-wake { animation: k-wake 2.6s ease-out; }
+
+    .a-land { animation: k-land 1.1s cubic-bezier(0.25, 1, 0.35, 1) backwards; }
+    .a-ring { animation: k-appear 1.1s step-end, k-ring 0.32s 1.1s ease-in-out 6; }
+    .a-sound { animation: k-appear 1.1s step-end, k-blink 0.32s 1.1s step-end 6; }
+
+    .a-wave { animation: k-wave 1.1s ease-out 2; }
+
+    .a-bad { animation: k-until 1.7s step-end; }
+    .a-good { animation: k-appear 1.7s step-end; }
+    .a-lift { animation: k-lift 2.4s cubic-bezier(0.4, 0, 0.3, 1); }
+
+    .a-hop1 { animation: k-hop1 3.4s cubic-bezier(0.3, 0.9, 0.3, 1); }
+    .a-hop2 { animation: k-hop2 3.4s cubic-bezier(0.3, 0.9, 0.3, 1); }
+    .a-old { animation: k-dark 3.4s step-end; }
+    .a-tag { animation: k-tagout 3.4s step-end; }
+    .a-tag2 { animation: k-tagin 3.4s step-end; }
+  }
+}
+
+@keyframes k-go {
+  to { transform: translateX(96px); }
+}
+@keyframes k-one1 {
+  0% { transform: none; opacity: 1; }
+  16% { transform: translateX(96px); opacity: 1; }
+  24%, 100% { transform: translateX(96px); opacity: 0; }
+}
+@keyframes k-one2 {
+  0%, 24% { transform: none; }
+  32%, 40% { transform: translateX(54px); }
+  50% { transform: translateX(150px); opacity: 1; }
+  57%, 100% { transform: translateX(150px); opacity: 0; }
+}
+@keyframes k-one3 {
+  0%, 24% { transform: none; }
+  32%, 57% { transform: translateX(54px); }
+  64%, 70% { transform: translateX(108px); }
+  80% { transform: translateX(204px); opacity: 1; }
+  86%, 100% { transform: translateX(204px); opacity: 0; }
+}
+@keyframes k-n0 { 0% { opacity: 1; } 22% { opacity: 0; } }
+@keyframes k-n1 { 0% { opacity: 0; } 22% { opacity: 1; } 55% { opacity: 0; } }
+@keyframes k-n2 { 0% { opacity: 0; } 55% { opacity: 1; } 84% { opacity: 0; } }
+@keyframes k-n3 { 0% { opacity: 0; } 84%, 99% { opacity: 1; } }
+@keyframes k-right { from { transform: translateX(-34px); opacity: 0; } }
+@keyframes k-left { from { transform: translateX(44px); opacity: 0; } }
+@keyframes k-near { from { transform: translateX(-30px); opacity: 0; } }
+@keyframes k-call {
+  0% { transform: translateX(-56px); }
+  40%, 60% { transform: translateX(56px); }
+  100% { transform: none; }
+}
+@keyframes k-wake {
+  0%, 39% { opacity: 0.18; }
+  46% { opacity: 1; transform: scale(1.06); }
+  60%, 100% { opacity: 1; transform: none; }
+}
+@keyframes k-land { from { transform: translateX(-182px) scale(0.93); opacity: 0.3; } }
+@keyframes k-appear { 0% { opacity: 0; } }
+@keyframes k-until { 0%, 99% { opacity: 1; } }
+@keyframes k-ring { 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+@keyframes k-blink { 50% { opacity: 0; } }
+@keyframes k-wave { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes k-lift {
+  0%, 15% { transform: none; opacity: 1; }
+  70% { transform: translate(140px, -98px); opacity: 1; }
+  78%, 90% { transform: translate(140px, -98px); opacity: 0; }
+  91% { transform: none; opacity: 0; }
+}
+@keyframes k-hop1 { 0%, 8% { transform: translate(116px, -39px); } 28%, 100% { transform: none; } }
+@keyframes k-hop2 {
+  0%, 24% { transform: translate(58px, -39px); }
+  46%, 90% { transform: translate(-58px, 0); }
+}
+@keyframes k-dark { 0% { fill: var(--lit); } 48% { fill: #3b2f80; } 72%, 99% { fill: var(--lit); } }
+@keyframes k-tagout { 0% { opacity: 1; } 48%, 99% { opacity: 0; } }
+@keyframes k-tagin { 0% { opacity: 0; } 72%, 99% { opacity: 1; } }
