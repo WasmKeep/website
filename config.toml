@@ -19,11 +19,11 @@ source = "https://github.com/WasmKeep/website"
 
 # The WasmKeep release the site describes: its install commands, numbers
 # and example links. Keep it in step with WASMKEEP_VERSION.
-release = "0.18.3"
+release = "0.18.4"
 # Files and examples of that release, on GitHub.
-tree = "https://github.com/WasmKeep/wasmkeep/tree/v0.18.3"
-# The kill test behind the figures on the site. Its result was committed
-# after the 0.18.3 tag, so it is on main.
+tree = "https://github.com/WasmKeep/wasmkeep/tree/v0.18.4"
+# The kill test behind the figures on the site, of 0.18.2. Its result was committed
+# after that tag, so the link goes to main.
 kill_test = "https://github.com/WasmKeep/wasmkeep/blob/main/bench/results/2026-12-24-v0.18.2-kill-test/README.md"
 roadmap = "https://github.com/WasmKeep/wasmkeep/blob/main/ROADMAP.md"
 
