@@ -74,7 +74,7 @@ jobs:
           cargo build --release --target wasm32-wasip2
       - name: Fetch and verify the components and the CLI
         run: scripts/fetch-components.sh --cli
-      - name: Timings of the drawing
-        run: node scripts/test-demo.cjs
+      - name: The rules of the living cluster
+        run: node --test scripts/test-cluster.cjs
       - name: Smoke test (wasmkeep dev)
         run: scripts/smoke.sh

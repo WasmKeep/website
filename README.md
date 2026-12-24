@@ -8,9 +8,11 @@ front that serves a static site and calls the app's actors.
   built with [Zola](https://www.getzola.org/) (0.23). One stylesheet with
   colour tokens and a dark scheme, system fonts, inline SVG, and one small
   script for each thing that moves:
-  - `static/demo.js`: "Kill a server" on the home page, a drawing of the
-    default timings, not a live cluster (`scripts/test-demo.cjs` checks the
-    timings);
+  - `static/cluster-model.js` and `static/cluster.js`: the living cluster on
+    the home page. The first has the rules and no drawing
+    (`node --test scripts/test-cluster.cjs` holds it to what WasmKeep
+    promises), the second draws it. `static/cluster.png` stands in for it
+    without JavaScript;
   - `static/wall.js`: the real counters on the home page;
   - `static/copy.js`: the copy buttons.
 - `front/`: the app's front, a WebAssembly component in Rust

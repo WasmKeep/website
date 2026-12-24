@@ -1,0 +1,26 @@
+{#- The living cluster. static/cluster-model.js has its rules,
+    static/cluster.js builds the servers, actors and buttons, and draws. -#}
+<div class="cluster" data-cluster role="region" aria-label="A cluster of servers you can break">
+  <p class="cl-now" data-now role="status">Three servers, nine actors, one bucket. Any server takes a request; the write is confirmed once the bucket has it.</p>
+  <div class="cl-stage" data-stage>
+    <div class="cl-door" data-door aria-hidden="true">One address, any server</div>
+    <div class="cl-bucket" data-bucket><span class="cl-label">Your bucket: a copy of every actor</span></div>
+    <canvas class="cl-canvas" data-canvas aria-hidden="true"></canvas>
+    <noscript><img class="cl-image" src="/cluster.png" alt="Three servers side by side, each with three actors on it. Requests come from visitors above, through one address, and a storage bucket below holds a copy of every actor." width="1240" height="700"></noscript>
+  </div>
+  <div class="cl-bar">
+    <p class="cl-tally"><span><strong data-confirmed>0</strong> writes confirmed</span> <span><strong data-lost>0</strong> lost</span></p>
+    <p class="cl-buttons" data-live hidden>
+      <button type="button" data-add>Add a server</button>
+      <button type="button" data-more>More visitors</button>
+      <button type="button" data-pause>Pause</button>
+    </p>
+    <ul class="cl-key">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg>read</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="cl-full" x="3" y="3" width="14" height="14" rx="3"/></svg>write</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="cl-full" x="3" y="3" width="14" height="14" rx="3"/><path d="m6 10 3 3 5-6"/></svg>confirmed</li>
+      <li><i class="cl-chat"></i>a chat app</li>
+      <li><i class="cl-shop"></i>a shop</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,608 @@
+// The living cluster: night outside, light on in every server that runs.
+// One look in both colour schemes: that a server goes dark is the point.
+
+.cluster {
+  --night: #1b1247;
+  --dusk: #2a1f63;
+  --lit: #f4f1ff;
+  --chat: #6fe3d6;
+  --shop: #ffd05c;
+  --alarm: #ff7a66;
+  --on: #4ade9b;
+  background: var(--night);
+  color: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  @media (max-width: 40rem) {
+    border-radius: 0;
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+  :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+.cl-now {
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 44em;
+  min-height: 2.8em;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 0;
+  box-sizing: content-box;
+  @media (max-width: 40rem) {
+    min-height: 5.6em;
+    padding-top: 1rem;
+    text-align: left;
+    text-wrap: wrap;
+  }
+}
+
+.cl-stage {
+  position: relative;
+  height: 720px;
+  user-select: none;
+  @media (max-width: 40rem) {
+    height: 636px;
+  }
+}
+
+.cl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cl-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cl-door {
+  position: absolute;
+  display: none;
+  place-items: center;
+  border-radius: 99px;
+  background: #5a3fd0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.cl-on .cl-door {
+  display: grid;
+}
+
+// A server
+
+.cl-server {
+  position: absolute;
+  background: var(--lit);
+  color: #1b1247;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #fff, 0 0 46px rgb(150 130 255 / 45%);
+  transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.6s cubic-bezier(0.3, 0.9, 0.3, 1),
+    background-color 0.25s, box-shadow 0.25s;
+  z-index: 1;
+  h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+.cl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.6rem 0.8rem 0;
+  height: 2.4rem;
+  @media (max-width: 40rem) {
+    padding: 0.6rem 0.5rem 0;
+  }
+}
+
+.cl-state {
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cl-lamps {
+  display: flex;
+  gap: 3px;
+  padding: 0 0.8rem;
+  @media (max-width: 40rem) {
+    gap: 2px;
+    padding: 0 0.5rem;
+  }
+  i {
+    flex: 1;
+    height: 8px;
+    border-radius: 2px;
+    background: rgb(27 18 71 / 14%);
+    &.on {
+      background: #17905a;
+    }
+  }
+  .cl-grace {
+    display: none;
+  }
+}
+
+.cl-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem 0.65rem;
+  border-radius: 0 0 14px 14px;
+  background: rgb(90 63 208 / 16%);
+  @media (max-width: 40rem) {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.35rem 0.35rem 0.4rem;
+  }
+  button {
+    flex: 1;
+    min-width: 0;
+    @media (max-width: 40rem) {
+      flex: none;
+    }
+  }
+}
+
+.cl-foot button,
+.cl-buttons button {
+  font: 600 0.98rem/1.2 var(--sans);
+  min-height: 2.75rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 9px;
+  border: 2px solid #1b1247;
+  background: transparent;
+  color: #1b1247;
+  cursor: pointer;
+  &:hover {
+    background: rgb(27 18 71 / 10%);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.cl-foot .cl-kill {
+  background: #c22a1b;
+  border-color: #c22a1b;
+  color: #fff;
+  &:hover {
+    background: #a11d10;
+  }
+}
+
+.cl-server[data-state="dead"] {
+  background: #150d3a;
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--alarm), 0 0 0 transparent;
+  animation: cl-out 0.45s steps(2, jump-none) 1;
+  .cl-state {
+  white-space: nowrap;
+    color: var(--alarm);
+  }
+  .cl-lamps i {
+    background: rgb(255 255 255 / 16%);
+    &.on {
+      background: var(--on);
+    }
+  }
+  .cl-grace {
+    display: block;
+    &.on {
+      background: var(--shop) !important;
+    }
+  }
+}
+
+.cl-server[data-state="starting"],
+.cl-server[data-state="empty"] {
+  background: #3b2f80;
+  color: #fff;
+  box-shadow: 0 0 0 2px #a898ff;
+  .cl-lamps i {
+    background: rgb(255 255 255 / 16%);
+    &.on {
+      background: var(--on);
+    }
+  }
+}
+
+.cl-server:is([data-state="dead"], [data-state="starting"], [data-state="empty"]) .cl-foot button {
+  border-color: #fff;
+  background: #fff;
+  color: #1b1247;
+  &[aria-disabled="true"] {
+    background: none;
+    border-color: transparent;
+    color: #fff;
+    cursor: default;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.cl-foot .cl-empty[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+// The light flickers before it goes.
+@keyframes cl-out {
+  0%, 40% { background: var(--lit); }
+  20%, 60% { background: #5a4a9c; }
+}
+
+// An actor
+
+.cl-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  gap: 0 0.5rem;
+  padding: 0 0.7rem;
+  border-radius: 9px;
+  color: #1b1247;
+  background: var(--chat);
+  transition: transform 0.65s cubic-bezier(0.25, 1, 0.35, 1), width 0.5s, height 0.5s, opacity 0.35s, background-color 0.3s;
+  svg {
+    grid-row: span 2;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.cl-shop {
+  background: var(--shop);
+}
+
+.cl-name {
+  font: 600 0.92rem/1.2 var(--sans);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cl-kind {
+  font-weight: 400;
+}
+
+.cl-count {
+  font: 700 1.05rem/1.1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+// Alone in its row, a card has room to say what it counts.
+.cl-card {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  .cl-name {
+    grid-row: span 2;
+    font-size: 1.05rem;
+  }
+  .cl-count {
+    font-size: 1.45rem;
+    text-align: right;
+  }
+  .cl-unit {
+    grid-column: 3;
+    font-size: 0.8rem;
+    text-align: right;
+  }
+}
+
+.cl-short,
+.cl-row {
+  .cl-unit {
+    display: none;
+  }
+}
+
+.cl-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  svg {
+    grid-row: auto;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+.cl-short {
+  padding: 0 0.45rem;
+  gap: 0 0.35rem;
+  .cl-kind {
+    display: none;
+  }
+  .cl-name {
+    grid-row: auto;
+    font-size: 0.92rem;
+  }
+  .cl-count {
+    grid-column: 2;
+    text-align: left;
+    font-size: 1.05rem;
+  }
+  &.cl-row {
+    @media (max-width: 40rem) {
+      padding: 0 0.4rem;
+      gap: 0 0.25rem;
+      svg {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+    .cl-name {
+      font-size: 0.86rem;
+    }
+    .cl-count {
+      grid-column: 3;
+      font-size: 0.92rem;
+    }
+  }
+}
+
+// Narrow: the name and the count, the tint says which app.
+.cl-plain svg {
+  display: none;
+}
+
+.cl-plain.cl-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  .cl-count {
+    grid-column: 2;
+  }
+}
+
+.cl-tiny.cl-tiny {
+  grid-template-columns: auto;
+  justify-content: center;
+  padding: 0;
+  .cl-name {
+    display: none;
+  }
+  .cl-count {
+    grid-column: 1;
+  }
+}
+
+.cl-busy {
+  box-shadow: 0 0 0 3px #1b1247;
+}
+
+// Its server is dead: the actor is nowhere, its place is.
+.cl-lost {
+  background: none;
+  color: #cfc6ff;
+  box-shadow: inset 0 0 0 2px rgb(207 198 255 / 55%);
+}
+
+.cl-asleep {
+  background: none;
+  color: #4d4480;
+  box-shadow: inset 0 0 0 2px rgb(77 68 128 / 45%);
+}
+
+.cl-coming {
+  z-index: 3;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 45%);
+}
+
+.cl-gone {
+  opacity: 0;
+}
+
+.cl-still {
+  transition: none;
+}
+
+// The bucket
+
+.cl-bucket {
+  position: absolute;
+  display: none;
+  background: #3b2f80;
+  border: 3px solid #a898ff;
+  border-top-width: 0;
+  border-radius: 6px 6px 40px 40px;
+  z-index: 1;
+  &::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    right: -12px;
+    top: -5px;
+    height: 10px;
+    border-radius: 5px;
+    background: #a898ff;
+  }
+}
+
+.cl-on .cl-bucket {
+  display: block;
+}
+
+.cl-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.6rem;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  @media (max-width: 40rem) {
+    bottom: 0.4rem;
+    font-size: 0.82rem;
+  }
+}
+
+.cl-copy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 68px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border-radius: 6px;
+  color: #1b1247;
+  background: var(--chat);
+  font: 700 0.92rem/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  &.cl-shop {
+    background: var(--shop);
+  }
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 40rem) {
+    width: 48px;
+    height: 23px;
+    font-size: 0.82rem;
+    svg {
+      width: 0.85rem;
+      height: 0.85rem;
+    }
+  }
+}
+
+// Under the stage: the count, the buttons, what the shapes mean.
+
+.cl-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.5rem 1.3rem;
+  background: var(--dusk);
+  p,
+  ul {
+    margin: 0;
+  }
+  @media (max-width: 52rem) {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+
+.cl-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  align-items: baseline;
+  font-size: 1.05rem;
+  strong {
+    font-size: 1.9rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.2rem;
+  }
+}
+
+.cl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  &[hidden] {
+    display: none;
+  }
+  button {
+    background: #fff;
+    border-color: #fff;
+    padding: 0.3rem 1rem;
+    &:hover {
+      background: #ddd5ff;
+    }
+    &[aria-disabled="true"] {
+      background: none;
+      color: #fff;
+      border-color: #7a6cc9;
+      cursor: default;
+    }
+    @media (max-width: 40rem) {
+      flex: 1 1 auto;
+      padding: 0.3rem 0.6rem;
+    }
+  }
+}
+
+.cl-key {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  font-size: 0.92rem;
+  color: #dcd5ff;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+  }
+  .cl-full {
+    fill: #fff;
+    stroke: none;
+  }
+  path {
+    stroke: #1b1247;
+    stroke-width: 2.4;
+  }
+  i {
+    width: 1.1rem;
+    height: 0.8rem;
+    border-radius: 3px;
+    background: var(--chat);
+  }
+  .cl-shop {
+    background: var(--shop);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-server,
+  .cl-card {
+    transition: none;
+    animation: none !important;
+  }
+}

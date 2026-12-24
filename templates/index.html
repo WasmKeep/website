@@ -3,22 +3,22 @@
 {%- set docs = config.extra.docs -%}
 {%- set tree = config.extra.tree -%}
 <section class="hero wrap" aria-labelledby="hero-title">
+  <h1 id="hero-title">Small programs that keep their data when a server dies</h1>
+  <p class="lead">WasmKeep runs the live parts of your app, such as chat rooms, carts, counters and AI agents, on servers you own. Each room or user is its own small program (an <em>actor</em>) with its own database.</p>
   <div>
-    <h1 id="hero-title">Small programs that keep their data when a server dies</h1>
-    <p class="lead">WasmKeep runs the live parts of your app, such as chat rooms, sessions, counters and AI agents, on servers you own. Each room or user gets its own small program with its own database. When a server dies, another takes over in about 20 seconds.</p>
-    <p class="status"><strong>Alpha.</strong> Good today for side projects, internal tools and staging. <a href="/for-companies/#road">The road to 1.0</a></p>
     <p class="actions">
       <a class="button primary" href="#developers">I write the code</a>
       <a class="button" href="#companies">I decide for a company</a>
     </p>
+    <p class="small"><strong>Alpha:</strong> for side projects, internal tools and staging. <a href="/for-companies/#road">The road to 1.0</a></p>
   </div>
-  {% include "partials/fig-actor.html" %}
 </section>
 
-<section class="band" id="demo" aria-labelledby="demo-title">
-  <div class="wrap section">
-    <h2 id="demo-title">Kill a server and see what is left</h2>
-    {% include "partials/demo.html" %}
+<section class="star" id="demo" aria-labelledby="demo-title">
+  <h2 id="demo-title" class="wrap">Go on, kill a server</h2>
+  <div class="wrap wrap-wide">{% include "partials/cluster.html" %}</div>
+  <div class="wrap">
+    <p class="small">A drawing, not our servers: the servers' clock runs four times faster than life, and requests are slowed down so that you can follow them.</p>
     <p class="proof"><strong>We did it for real.</strong> Version 0.18.2, three servers, two hours under load, one killed every three minutes: 39 kills, 868,801 confirmed writes, <strong>none lost</strong>. A program took writes again after 20.8 seconds at the median, 24.5 at worst. <a href="{{ config.extra.kill_test }}">The test, and what it does not cover</a></p>
   </div>
 </section>
@@ -96,6 +96,7 @@ Visit number 1</code></pre>
 </section>
 {% endblock content %}
 {% block scripts %}
-<script src="{{ get_url(path='demo.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
+<script src="{{ get_url(path='cluster-model.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
+<script src="{{ get_url(path='cluster.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 <script src="{{ get_url(path='wall.js', cachebust=true) | replace(from=config.base_url, to='') }}" defer></script>
 {% endblock scripts %}
