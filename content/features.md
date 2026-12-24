@@ -171,7 +171,7 @@ link = "cluster-deploying.html#secrets-in-the-bucket"
 
 [[extra.coming]]
 name = "Encrypted data in the bucket"
-text = "being built: an app's data unreadable to whoever can read the bucket"
+text = "being built, to be turned on for each app: whoever can read the bucket cannot read its actors"
 
 [[extra.coming]]
 name = "A browser client"
