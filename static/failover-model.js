@@ -1,11 +1,11 @@
-// WasmKeep 0.4.2 teaching model. No IO, DOM, randomness or wall clock.
-// Contract: docs/cluster.md and docs/concepts.md at v0.4.2.
-// Timing source: bench/results/2026-11-14-563cb94-soak-ovh-bhs-3vps-2h-0.4.2-rc.csv.
+// WasmKeep teaching model. No IO, DOM, randomness or wall clock.
+// Contract: docs/cluster.md and docs/concepts.md at v0.18.3.
+// Timing source: bench/results/2026-12-24-v0.18.2-kill-test.
 // Only kill-to-writable totals are measured. Intermediate animation durations,
 // traffic, counters and upload windows are deliberately illustrative.
 (() => {
   "use strict";
-  const TIMING = { median: 17.427065123, p99: 22.470010896 };
+  const TIMING = { median: 20.8, p99: 23.8 };
   const INITIAL = ["room/42", "user/ada", "tenant/acme", "device/7", "room/9", "user/kim"];
 
   class Simulation {

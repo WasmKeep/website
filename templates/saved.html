@@ -14,8 +14,8 @@
   <div class="saved-controls" hidden>
     <label for="saved-mode">Write mode</label>
     <select id="saved-mode">
-      <option value="plain">exec · 0.4.2</option>
-      <option value="durable">exec-durable · 0.4.2</option>
+      <option value="plain">exec</option>
+      <option value="durable">exec-durable</option>
     </select>
     <p id="saved-mode-note" class="small"></p>
     <div class="saved-scrubber">
@@ -44,15 +44,15 @@
   <div class="wrap rail">
     <div class="rail-head">
       <h2 id="saved-contract-title">What each promise covers</h2>
-      <p>The released modes below describe <strong>WasmKeep 0.4.2</strong>. The planned batching note describes a proposal, not a setting in that release or this timeline.</p>
+      <p>This is WasmKeep {{ config.extra.release }}. The timeline shows the default, <code>strict</code>.</p>
     </div>
     <div class="prose">
       <h3>Plain <code>exec</code></h3>
-      <p>Commits locally and returns. The handler can reply before the upload, which follows the event. In 0.4.2, the actor waits for that upload before running its next event. A crash before upload can lose the write, even after a reply; a later increment can return the same counter value again.</p>
+      <p>Commits locally and returns. The handler can reply before the upload, which follows the event. The actor waits for that upload before running its next event. A crash before upload can lose the write, even after a reply; a later increment can return the same counter value again.</p>
       <h3><code>exec-durable</code></h3>
       <p>Returns successfully only after the bucket holds the write and every earlier write of that actor, with the upload completed while the node still holds the actor. This example's handler waits for that success before replying. A received durable acknowledgement survives loss of the node.</p>
-      <h3>Batched plain writes <span class="saved-badge">planned for 0.5.0, opt-in</span></h3>
-      <p>ADR 0034 proposes letting later events see local writes while uploads are pending. A crash can lose the whole unreplicated window, including several writes already answered. Strict behavior stays the default; durable operations still wait for the bucket. Batch size and loss limits are not specified by this note.</p>
+      <h3>Two options for a class</h3>
+      <p><code>batched</code>: plain writes go up several at a time, behind the events, so a crash can lose several of them; durable writes still wait for the bucket. <code>peer-held</code>: a durable write is acknowledged once a second node has it on disk, with the bucket right behind.</p>
       <h3>No reply does not mean no write</h3>
       <p>Crash after upload but before the reply: the write survives, but the caller does not know that. Make retries safe to repeat. An upload still in flight at a crash can also have an uncertain outcome.</p>
       <p class="small">This model selects a clean boundary: an upload is either not started or completed under a valid hold. It omits upload races, errors and the wait for takeover. Restore is from the bucket, not the failed node's disk. On a single node without a bucket, <code>exec-durable</code> instead waits for a local fsync.</p>
@@ -63,14 +63,14 @@
 <section class="wrap rail" aria-labelledby="saved-sources-title">
   <div class="rail-head">
     <h2 id="saved-sources-title">Read the contract</h2>
-    <p>Storage calls, replication and the proposed change.</p>
+    <p>Storage calls and replication.</p>
   </div>
   <ul>
     <li><a href="{{ config.extra.docs }}/concepts.html#storage">Concepts: storage</a></li>
     <li><a href="{{ config.extra.docs }}/cluster.html#replication">Running a cluster: replication</a></li>
     <li><a href="{{ config.extra.docs }}/failover-and-scaling.html#what-callers-get-meanwhile">When a node dies: what callers get</a></li>
     <li><a href="{{ config.extra.blob }}/docs/adr/0007-replication-protocol.md">ADR 0007: replication and the acknowledgement rule</a></li>
-    <li><a href="{{ config.extra.github }}/blob/main/docs/adr/0034-batched-plain-writes.md">ADR 0034: batched plain writes (planned, opt-in)</a></li>
+    <li><a href="{{ config.extra.github }}/blob/main/docs/adr/0034-batched-plain-writes.md">ADR 0034: batched plain writes</a></li>
   </ul>
 </section>
 {% endblock content %}

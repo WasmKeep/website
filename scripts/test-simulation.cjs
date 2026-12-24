@@ -55,7 +55,7 @@ test('delete ends an actor and erases history; a later request creates it empty'
   assert.equal(a.local, 0); assert.equal(s.active().length, 6);
 });
 
-for (const [profile, duration] of [['median', 17.427065123], ['p99', 22.470010896]]) {
+for (const [profile, duration] of [['median', 20.8], ['p99', 23.8]]) {
   test(`${profile}: expiry precedes fence; first failure and POST get 503, eligible GET waits`, () => {
     const s = quiet(); s.profile = profile; const a = s.actors[0];
     s.kill('a');

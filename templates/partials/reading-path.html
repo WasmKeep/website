@@ -3,10 +3,9 @@
 {% set steps = [
   ["/how-it-works/", "How it works", "/saved/", "What saved means", "See what a reply promises, and what another node can restore.", "/", "Home"],
   ["/saved/", "What saved means", "/compare/", "Compare", "Compare storage contracts, languages and operational trade-offs.", "/how-it-works/", "How it works"],
-  ["/compare/", "Compare", "/cost/", "Cost", "Estimate the bill with your workload, then read the assumptions.", "/saved/", "What saved means"],
-  ["/cost/", "Cost", "/get-started/", "Get started", "Install 0.4.2, scaffold an app and try it locally.", "/compare/", "Compare"],
+  ["/compare/", "Compare", "/get-started/", "Get started", "Install WasmKeep, scaffold an app and try it locally.", "/saved/", "What saved means"],
   ["/features/", "Features", "/how-it-works/", "How it works", "Explore how fronts, actors and the bucket work together.", "/", "Home"],
-  ["/get-started/", "Get started", "/#wall", "Try the language wall", "See the counter actors in this app, then explore their source.", "/cost/", "Cost"]
+  ["/get-started/", "Get started", "/#wall", "Try the language wall", "See the counter actors in this app, then explore their source.", "/compare/", "Compare"]
 ] %}
 {% for step in steps %}
 {% if path == step[0] %}

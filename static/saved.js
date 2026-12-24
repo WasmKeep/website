@@ -1,14 +1,14 @@
 /* Illustrative event boundaries, not clocks or a live WasmKeep connection.
- * Sources: docs/cluster.md#replication, ADR 0007 and proposed ADR 0034.
+ * Sources: docs/cluster.md#replication, ADR 0007 and ADR 0034.
  * Each upload here completes under a valid hold; in-flight races are excluded.
  */
 (() => {
   'use strict';
   const writes = ['A', 'B', 'C'];
   const modes = {
-    plain: 'Released in 0.4.2. Each event replies, then uploads. The next event waits for that upload.',
-    durable: 'Released in 0.4.2. Each event uploads before replying. A successful durable call covers every earlier write of this actor too.',
-    batched: 'Planned, opt-in; not released in 0.4.2. Later events can read local writes before the bucket has them. Here all three writes share one upload.'
+    plain: 'Each event replies, then uploads. The next event waits for that upload.',
+    durable: 'Each event uploads before replying. A successful durable call covers every earlier write of this actor too.',
+    batched: 'An option for a class. Later events can read local writes before the bucket has them. Here all three writes share one upload.'
   };
 
   function timeline(mode) {

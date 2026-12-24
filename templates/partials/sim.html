@@ -74,7 +74,7 @@
             <p class="small">Durable: acknowledged after upload. Plain: acknowledged locally and can be lost before upload. The demo stretches that window to make it visible; it is not a measured latency or loss rate.</p>
             <div class="sim-controls">
               <label for="{{ sim_id }}-timing">Next kill</label>
-              <select id="{{ sim_id }}-timing" data-timing><option value="median">Median · 17.4 s</option><option value="p99">p99 · 22.5 s</option></select>
+              <select id="{{ sim_id }}-timing" data-timing><option value="median">Median · 20.8 s</option><option value="p99">p99 · 23.8 s</option></select>
             </div>
           </fieldset>
           <fieldset>
@@ -107,9 +107,8 @@
             <p class="small">Idle for 30 simulated seconds to hibernate (6 seconds here). Send read wakes it on the first node to claim it, with its saved database. A move is not a pin. Delete ends the actor and erases its history; the next request creates it empty.</p>
           </fieldset>
         </div>
-        <p class="small">During failover, eligible bodyless GET/HEAD requests and WebSocket upgrades can wait (25 s default, with caps). Writes and the first requests that discover the failure get <code>503</code>, <code>Retry-After: 1</code>. A 503 does not prove a write never ran. This demo uses safe read probes and does not retry writes. <a href="{{ config.extra.blob }}/docs/cluster.md#when-a-node-dies-what-a-caller-sees">0.4.2 request rules</a>.</p>
-        <p class="small"><strong>Planned, not simulated:</strong> export and backup (0.5.0); rebalancing at wake-up (0.6.0).</p>
+        <p class="small">During failover, eligible bodyless GET/HEAD requests and WebSocket upgrades can wait (25 s default, with caps). Writes and the first requests that discover the failure get <code>503</code>, <code>Retry-After: 1</code>. A 503 does not prove a write never ran. This demo uses safe read probes and does not retry writes. <a href="{{ config.extra.blob }}/docs/cluster.md#when-a-node-dies-what-a-caller-sees">Request rules</a>.</p>
       </details>
     </div>
-    <p class="sim-note">WasmKeep 0.4.2 soak: three VPS next to the bucket, 2 hours, 39 kills, 1,264 takeovers. Writable again: <strong>17.4 s median · 22.5 s p99</strong> (29.0 s worst). Zero acknowledged durable writes lost; one plain write lost out of 202,535. <a href="{{ config.extra.blob }}/bench/results/2026-11-14-563cb94-soak-ovh-bhs-3vps-2h-0.4.2-rc.csv">Measured CSV</a>. The demo uses those total-time targets at 5× speed, with a schematic 10 s lease, 5 s grace and restore. It is not a replay or a performance prediction; traffic, upload and hand-over durations are illustrative.</p>
+    <p class="sim-note">Measured on 0.18.2, three VPS next to the bucket, 39 kills in two hours: writable again after 20.8 s at the median, 24.5 s at worst (<a href="{{ config.extra.github }}/blob/main/bench/results/2026-12-24-v0.18.2-kill-test/README.md">the kill test</a>). The demo is a model at 5× speed, with a schematic restore.</p>
   </div>

@@ -7,8 +7,8 @@
 <header class="wrap page-head">
   <p class="eyebrow">Model · State · Runtime · Operations</p>
   <h1>Compare feature by feature</h1>
-  <p class="lead">WasmKeep 0.4.2 and eight alternatives. Start with the state and execution model your application needs, then compare what you will have to operate.</p>
-  <nav class="page-toc" aria-label="On this page"><a href="#pick-us-title">Fit</a><a href="#cmp-title">Matrix</a><a href="#picks-title">Alternatives</a><a href="#durable-objects">Durable Objects</a><a href="#celld">celld</a><a href="#src-title">Sources</a></nav>
+  <p class="lead">WasmKeep and the projects closest to it: when each is the better choice.</p>
+  <nav class="page-toc" aria-label="On this page"><a href="#pick-us-title">Fit</a><a href="#picks-title">Alternatives</a><a href="#durable-objects">Durable Objects</a><a href="#celld">celld</a></nav>
 </header>
 
 <section class="wrap section" aria-labelledby="pick-us-title">
@@ -17,76 +17,21 @@
     <li><h3>{{<icon name="server" />}}You want to own the deployment</h3><p>One binary per node, on your servers, with replicated state in your S3-compatible bucket.</p></li>
     <li><h3>{{<icon name="languages" />}}Your actors fit WASI 0.2</h3><p>Run compiled components with private SQLite state. Choose a language by its SDK support, not just whether it compiles.</p></li>
     <li><h3>{{<icon name="cloud" />}}A reply must survive its node</h3><p>In a cluster, <code>exec-durable</code> waits for your bucket before acknowledging. Plain writes have a weaker contract. <a href="/saved/">What saved means</a>.</p></li>
-    <li><h3>{{<icon name="check" />}}You can evaluate a young runtime</h3><p>Apache-2.0, open contributions under a CLA, and published benchmark evidence. 0.4.2 is pre-alpha: start with side projects or staging.</p></li>
+    <li><h3>{{<icon name="check" />}}You can evaluate a young runtime</h3><p>Apache-2.0, open contributions under a CLA, and published benchmark evidence. {{ config.extra.release }} is alpha: start with side projects, internal tools or staging.</p></li>
   </ul>
-</section>
-
-<section class="wrap cmp-wrap" aria-labelledby="cmp-title">
-  <h2 id="cmp-title">The comparison matrix</h2>
-  <p id="cmp-verification" class="small">First-party documentation reviewed on <time datetime="{{ page.extra.reviewed }}">{{ page.extra.reviewed }}</time>. Each cell links to its evidence. “Unknown” is limited to behavior the reviewed docs do not establish; it does not mean a feature is absent. This is not a ranking.</p>
-  <ul class="cmp-legend" aria-label="Feature status legend">
-    <li>{{<comparison_status value="built" />}} <span>Available in the reviewed version</span></li>
-    <li>{{<comparison_status value="partial" />}} <span>Available with the stated limits</span></li>
-    <li>{{<comparison_status value="planned" />}} <span>Roadmap only; not available yet</span></li>
-    <li>{{<comparison_status value="no" />}} <span>Confirmed absent</span></li>
-    <li>{{<comparison_status value="unknown" />}} <span>Not established by the reviewed docs</span></li>
-  </ul>
-  <p class="small">For descriptive rows (language, storage, licence), “built” means the documented current arrangement. Read the note; a check is not a quality score. Plans have no promised dates.</p>
-  <nav class="page-toc" aria-label="Matrix row groups">{% for group in page.extra.groups %}<a href="#cmp-{{ group.id }}">{{ group.name }}</a>{% endfor %}</nav>
-  <p class="table-hint small" id="cmp-scroll">Scroll inside the table to compare projects; the feature names stay in view. Keyboard: focus the table, then use the arrow keys. Project headings link to sources.</p>
-  <div class="cmp-table-wrap" tabindex="0" role="region" aria-labelledby="cmp-title" aria-describedby="cmp-scroll cmp-verification">
-    <table class="cmp">
-      <caption>Feature availability — WasmKeep {{ page.extra.release }}, reviewed {{ page.extra.reviewed }}; official competitor docs reviewed on the same date</caption>
-      <thead><tr>
-        <th scope="col" id="cmp-feature">Feature</th>
-        {% for project in page.extra.projects %}<th scope="col" id="cmp-project-{{ project.id }}"{% if project.id == "wasmkeep" %} class="cmp-us"{% endif %}><a href="#source-{{ project.id }}">{{ project.name }}</a><span class="cmp-version">{% if project.id == "wasmkeep" %}{{ page.extra.release }} · pre-alpha{% else %}Docs · {{ page.extra.reviewed }}{% endif %}</span></th>{% endfor %}
-      </tr></thead>
-      {% for group in page.extra.groups %}
-      <tbody>
-        <tr class="cmp-group"><th scope="rowgroup" colspan="10" id="cmp-{{ group.id }}"><span>{{ group.name }}</span></th></tr>
-        {% for row in group.rows %}
-        {% set row_id = "cmp-" ~ group.id ~ "-" ~ loop.index %}
-        <tr>
-          <th scope="row" id="{{ row_id }}">{{ row.name }}</th>
-          {% for project in page.extra.projects %}
-          <td aria-label="{{ project.name }}, {{ row.name }}: {% if row.cells[project.id] is defined %}{{ row.cells[project.id].status }}{% if row.cells[project.id].release is defined %}, planned {{ row.cells[project.id].release }}{% endif %}. {{ row.cells[project.id].note }}{% else %}unknown; not established by the reviewed docs.{% endif %}" headers="cmp-project-{{ project.id }} cmp-{{ group.id }} {{ row_id }}"{% if project.id == "wasmkeep" %} class="cmp-us"{% endif %}>
-            {% if row.cells[project.id] is defined %}
-              {% set cell = row.cells[project.id] %}
-              {{<comparison_status value={cell.status} />}}
-              {% if cell.release is defined %}<a class="cmp-plan" href="{{ config.extra.github }}/blob/main/ROADMAP.md#{{ cell.roadmap }}">{% if cell.status != "planned" %}Planned {% endif %}{{ cell.release }}</a>{% endif %}
-              <p class="cmp-note">{{ cell.note }}</p>
-              {% if project.id == "wasmkeep" %}
-                {% if "ROADMAP.md" in cell.source %}{% set source_base = config.extra.github ~ "/blob/main" %}{% else %}{% set source_base = blob %}{% endif %}
-                {% set source_url = source_base ~ "/" ~ cell.source %}
-              {% else %}
-                {% set source_url = cell.source %}
-              {% endif %}
-              <a class="cmp-source" href="{{ source_url }}" aria-label="{{ project.name }}: {{ row.name }} source">Source</a>
-            {% else %}
-              {{<comparison_status value="unknown" />}}
-              <span class="cmp-note">Not established by the reviewed docs.</span>
-            {% endif %}
-          </td>
-          {% endfor %}
-        </tr>
-        {% endfor %}
-      </tbody>
-      {% endfor %}
-    </table>
-  </div>
 </section>
 
 <section class="band" aria-labelledby="picks-title">
   <div class="wrap rail">
     <div class="rail-head">
       <h2 id="picks-title">Pick them instead when</h2>
-      <p>WasmKeep is young. These alternatives have different strengths; use the reviewed capabilities above and each project’s own docs to evaluate your application.</p>
+      <p>WasmKeep is young. These alternatives have different strengths; use each project’s own docs to evaluate your application.</p>
       <p class="small">More on <a href="#durable-objects">Durable Objects</a> and <a href="#celld">celld</a> below, with measurements.</p>
     </div>
     <ul class="picks">
       <li>
         <h3><a href="#durable-objects">Cloudflare Durable Objects</a></h3>
-        <p>You want a managed global network, years of production at Cloudflare's scale, a mature JavaScript ecosystem and no servers to run. Compare the costs for your workload on the <a href="/cost/">Cost</a> page.</p>
+        <p>You want a managed global network, years of production at Cloudflare's scale, a mature JavaScript ecosystem and no servers to run.</p>
       </li>
       <li>
         <h3><a href="#celld">celld</a></h3>
@@ -122,7 +67,7 @@
 
 <section class="wrap section" id="durable-objects" aria-labelledby="do-title">
   <h2 id="do-title">In detail: Cloudflare Durable Objects</h2>
-  <p>The closest programming model: an addressable object with its own storage, alarms and WebSockets. Do not assume identical scheduling: check the input/output gates and behavior across awaits in Cloudflare’s docs against WasmKeep’s whole-event serialization. Two things carry the name: <strong>workerd</strong>, the open-source runtime, and <strong>Cloudflare Workers</strong>, the hosted platform. The measurements below are historical local runtime comparisons, not measurements of Cloudflare’s managed network or of WasmKeep 0.4.2.</p>
+  <p>The closest programming model: an addressable object with its own storage, alarms and WebSockets. Do not assume identical scheduling: check the input/output gates and behavior across awaits in Cloudflare’s docs against WasmKeep’s whole-event serialization. Since December 2026 workerd can also run <a href="https://workerd.dev/docs/cluster/">several instances on one bucket</a>, as an experiment: one application per cluster, no encryption between instances, no moving of objects to balance load (<a href="https://workerd.dev/docs/limitations/">their limits</a>, read on 2026-12-24). The two clusters have not been measured side by side. Two things carry the name: <strong>workerd</strong>, the open-source runtime, and <strong>Cloudflare Workers</strong>, the hosted platform. The measurements below are historical local runtime comparisons, not measurements of Cloudflare’s managed network or of WasmKeep {{ config.extra.release }}: they were made before 0.1.0.</p>
   <h3>The same counter in both runtimes</h3>
   <p class="small">From <a href="{{ docs }}/benchmarks.html#wasmkeep-against-workerd-the-same-counter">WasmKeep against workerd, the same counter</a>: an AMD Ryzen 9 7950X workstation, both runtimes' data on tmpfs, eight clients over loopback, workerd 1.20261016.1 (<a href="{{ blob }}/bench/results/2026-11-06-351ea57.csv">2026-11-06-351ea57.csv</a>).</p>
   <p class="table-hint small">Scroll horizontally to see all columns. With a keyboard, focus the table and use the arrow keys.</p>
@@ -149,7 +94,7 @@
 <section class="band" id="celld" aria-labelledby="celld-title">
   <div class="wrap section">
   <h2 id="celld-title">In detail: celld</h2>
-  <p>In the measured celld v0.6.3 setup, the same idea was built on the Workers API: Durable Object-style actors on your own servers, each with its own SQLite database, replicated to a bucket. Both ran the same counter on the same machine and the same local bucket. These historical runs predate WasmKeep 0.4.2 and do not verify the latest celld release. celld v0.6.3, five runs of each, medians with the lowest and highest in brackets.</p>
+  <p>In the measured celld v0.6.3 setup, the same idea was built on the Workers API: Durable Object-style actors on your own servers, each with its own SQLite database, replicated to a bucket. Both ran the same counter on the same machine and the same local bucket. These runs, of builds from 2026-11-11, predate WasmKeep 0.4 and do not verify the latest celld release. celld v0.6.3, five runs of each, medians with the lowest and highest in brackets.</p>
   <h3>One node, every write in the bucket, data on disk</h3>
   <p class="small">From <a href="{{ docs }}/benchmarks.html#wasmkeep-against-celld-every-write-in-a-bucket">WasmKeep against celld, every write in a bucket</a>: the workstation above, MinIO on loopback with its data on tmpfs, each runtime's data on btrfs on an encrypted NVMe SSD (<a href="{{ blob }}/bench/results/2026-11-11-488369d-bucket-minio-tmpfs-data-disk-r1.csv">…-data-disk-r1.csv</a> to r5).</p>
   <p class="table-hint small">Scroll horizontally to see all columns. With a keyboard, focus the table and use the arrow keys.</p>
@@ -192,21 +137,4 @@
   </div>
 </section>
 
-<section class="wrap section" aria-labelledby="src-title">
-  <div>
-    <h2 id="src-title">Sources</h2>
-    <p class="small">WasmKeep: local documentation read on <time datetime="2026-11-15">2026-11-15</time>, with released behavior checked against the 0.4.2 changelog and future work against the current roadmap. Competitors: first-party documentation reviewed on the same date. The matrix links each cell to the relevant page; starting points are collected below. These are documentation checks, not new runtime tests.</p>
-    <ul class="sources">
-      <li id="source-wasmkeep"><strong>WasmKeep</strong> — read locally 2026-11-15: <a href="{{ blob }}/README.md">README</a>, <a href="{{ blob }}/CHANGELOG.md#042">0.4.2 changelog</a>, <a href="{{ blob }}/docs/concepts.md">concepts</a>, <a href="{{ blob }}/docs/cluster.md">cluster</a>, <a href="{{ blob }}/docs/failover-and-scaling.md">failover and scaling</a>, <a href="{{ blob }}/docs/deploy/backup-and-restore.md">backup limits</a>, <a href="{{ config.extra.github }}/blob/main/ROADMAP.md">current roadmap</a>. Measurements: <a href="{{ docs }}/benchmarks.html">benchmark methodology</a> and the individual CSVs linked above.</li>
-      <li id="source-cloudflare"><strong>Cloudflare Durable Objects</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://developers.cloudflare.com/durable-objects/">actor model</a>, <a href="https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/">storage</a>, <a href="https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/">durability</a>, <a href="https://developers.cloudflare.com/d1/best-practices/import-export-data/">backup limits</a>, <a href="https://developers.cloudflare.com/workflows/">workflows</a>, <a href="https://developers.cloudflare.com/durable-objects/reference/data-location/">placement</a>, <a href="https://github.com/cloudflare/workerd">licence</a>.</li>
-      <li id="source-celld"><strong>celld</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://github.com/denoland/celld/blob/main/docs/services/durable-objects.md">actor model</a>, <a href="https://github.com/denoland/celld/blob/main/docs/guarantees.md">backup limits</a>, <a href="https://github.com/denoland/celld/blob/main/docs/services/workflows.md">workflows</a>, <a href="https://github.com/denoland/celld/blob/main/docs/README.md#add-nodes">placement</a>, <a href="https://github.com/denoland/celld/blob/main/LICENSE">licence</a>.</li>
-      <li id="source-rivet"><strong>Rivet</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://rivet.dev/actors/docs/">actor model</a>, <a href="https://rivet.dev/actors/docs/sqlite/">storage</a>, <a href="https://rivet.dev/docs/deploy/self-host/control-plane/storage/">durability</a>, <a href="https://rivet.dev/docs/deploy/self-host/control-plane/backups/">backup limits</a>, <a href="https://rivet.dev/docs/">workflows</a>, <a href="https://rivet.dev/actors/docs/lifecycle/">placement</a>, <a href="https://github.com/rivet-dev/rivet/blob/main/LICENSE">licence</a>.</li>
-      <li id="source-golem"><strong>Golem</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://learn.golem.cloud/v1.6/concepts/agents">actor model</a>, <a href="https://learn.golem.cloud/v1.6/develop/embedded-databases">storage</a>, <a href="https://learn.golem.cloud/v1.6/concepts/durable-execution">durability</a>, <a href="https://learn.golem.cloud/v1.6/develop/snapshotting">backup limits</a>, <a href="https://learn.golem.cloud/v1.6/operate/shard-manager">placement</a>, <a href="https://github.com/golemcloud/golem/blob/main/LICENSE">licence</a>.</li>
-      <li id="source-orleans"><strong>Orleans</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://learn.microsoft.com/en-us/dotnet/orleans/overview">actor model</a>, <a href="https://github.com/dotnet/orleans/releases/tag/v10.4.0">storage</a>, <a href="https://learn.microsoft.com/en-us/dotnet/orleans/grains/grain-persistence/">durability</a>, <a href="https://github.com/dotnet/orleans">licence</a>.</li>
-      <li id="source-dapr"><strong>Dapr actors</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/">actor model</a>, <a href="https://docs.dapr.io/reference/components-reference/supported-state-stores/">storage</a>, <a href="https://docs.dapr.io/developing-applications/building-blocks/state-management/state-management-overview/">durability</a>, <a href="https://docs.dapr.io/reference/api/actors_api/">backup limits</a>, <a href="https://docs.dapr.io/developing-applications/building-blocks/workflow/workflow-overview/">workflows</a>, <a href="https://docs.dapr.io/developing-applications/building-blocks/actors/actors-features-concepts/">placement</a>, <a href="https://github.com/dapr/dapr">licence</a>.</li>
-      <li id="source-temporal"><strong>Temporal</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://docs.temporal.io/workflow-execution">actor model</a>, <a href="https://docs.temporal.io/temporal-service/persistence">storage</a>, <a href="https://docs.temporal.io/cloud/export">backup limits</a>, <a href="https://docs.temporal.io/task-queue">placement</a>, <a href="https://github.com/temporalio/temporal">licence</a>.</li>
-      <li id="source-restate"><strong>Restate</strong> — reviewed <time datetime="2026-11-15">2026-11-15</time>: <a href="https://docs.restate.dev/foundations/services">actor model</a>, <a href="https://docs.restate.dev/develop/ts/state">storage</a>, <a href="https://docs.restate.dev/server/clusters">durability</a>, <a href="https://docs.restate.dev/server/snapshots">backup limits</a>, <a href="https://github.com/restatedev/restate/blob/main/LICENSE">licence</a>.</li>
-    </ul>
-  </div>
-</section>
 {% endblock content %}

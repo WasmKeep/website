@@ -13,8 +13,6 @@ front that serves a static site and calls the app's actors.
   - `static/tabs.js`: the language tabs of the code sample (home);
   - `static/failover.js`: the "kill a node" diagram (`/how-it-works/`), a
     model of the default lease timings, not a live cluster;
-  - `static/cost.js`: the break-even calculator (`/cost/`). Its prices
-    are dated and linked on the page; update both together.
 - `front/`: the app's front, a Rust WebAssembly component
   ([`wasmkeep-sdk`](https://crates.io/crates/wasmkeep-sdk), front API). It
   embeds the Zola output at build time and serves it with ETags and
