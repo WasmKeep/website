@@ -22,7 +22,7 @@ link = "concepts.html"
 [[extra.groups.items]]
 name = "Survives a dead server"
 short = "taken over in about 20 seconds"
-text = "The others take its actors over in about 20 seconds, with every confirmed write."
+text = "The others take its actors over in about 20 seconds, with every write you made the safe way."
 mini = "survive"
 link = "failover-and-scaling.html"
 
