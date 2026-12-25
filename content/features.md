@@ -130,7 +130,7 @@ link = "actor-data-access.html#restore-one-actor-while-its-cluster-runs"
 [[extra.groups.items]]
 name = "Rolling upgrades"
 short = "one server at a time"
-text = "From 0.17.6 to 0.18 one server at a time, while the app answers."
+text = "From 0.18.7 to 0.19 one server at a time, while the app answers."
 mini = "upgrade"
 link = "cluster-upgrades.html"
 
