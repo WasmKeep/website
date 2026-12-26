@@ -12,7 +12,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-wasmkeep-sdk = "=0.19.2"
+wasmkeep-sdk = "=0.19.3"
 
 [profile.release]
 opt-level = "s"
