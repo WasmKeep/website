@@ -209,9 +209,9 @@ dependencies = [
 
 [[package]]
 name = "wasmkeep-sdk"
-version = "0.21.1"
+version = "0.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e0082d8a145a9ca1f9f449e60285fc67c348809dc8f62dc39cdda8d45088258e"
+checksum = "37de2475b17f8c6fdbfcded53471c10fcd47f156c968344af18811f43c50b1f9"
 dependencies = [
  "wasip2",
  "wit-bindgen 0.63.0",
