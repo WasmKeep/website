@@ -17,7 +17,10 @@
       <h2>Install</h2>
       <pre class="term" data-copy tabindex="0" aria-label="Install command"><code>curl -fsSL https://wasmkeep.dev/install.sh | sh</code></pre>
       <p class="small">It puts one file into <code>~/.local/bin</code> and checks its checksum, and its signature if you have cosign. It asks for no password. For x86_64 and aarch64.</p>
-      <p class="small">You would rather look first: <a href="https://wasmkeep.dev/install.sh">read the script</a>, or <a href="{{ docs }}/deploy/single-node.html#1-install-the-binary">do it by hand and check the signature yourself</a>.</p>
+      <p class="small">That is the latest version. For one that never changes, take the script of a release from GitHub:</p>
+      <pre class="term" data-copy tabindex="0" aria-label="Install one version"><code>v={{ v }}
+curl -fsSL https://raw.githubusercontent.com/WasmKeep/wasmkeep/v$v/scripts/install.sh | sh -s -- --version $v</code></pre>
+      <p class="small">You would rather look first: <a href="{{ tree }}/scripts/install.sh">read the script</a>, or <a href="{{ docs }}/deploy/single-node.html#1-install-the-binary">do it by hand and check the signature yourself</a>.</p>
     </li>
     <li>
       <h2>Run a program someone else built</h2>
