@@ -15,18 +15,14 @@
   <ol class="steps">
     <li>
       <h2>Install</h2>
-      <pre class="term" data-copy tabindex="0" aria-label="Install commands"><code>v={{ v }}
-f=wasmkeep-$v-$(uname -m)-unknown-linux-gnu.tar.gz
-u=https://github.com/WasmKeep/wasmkeep/releases/download/v$v
-curl -fsSLO "$u/$f"
-tar xzf "$f"
-sudo install -m 755 "${f%.tar.gz}/wasmkeep" /usr/local/bin/</code></pre>
-      <p class="small">For x86_64 and aarch64. Each file is signed: <a href="{{ docs }}/deploy/single-node.html#1-install-the-binary">check a download</a>.</p>
+      <pre class="term" data-copy tabindex="0" aria-label="Install command"><code>curl -fsSL https://wasmkeep.dev/install.sh | sh</code></pre>
+      <p class="small">It puts one file into <code>~/.local/bin</code> and checks its checksum, and its signature if you have cosign. It asks for no password. For x86_64 and aarch64.</p>
+      <p class="small">You would rather look first: <a href="https://wasmkeep.dev/install.sh">read the script</a>, or <a href="{{ docs }}/deploy/single-node.html#1-install-the-binary">do it by hand and check the signature yourself</a>.</p>
     </li>
     <li>
       <h2>Run a program someone else built</h2>
       <p>A counter comes with each release. No compiler needed.</p>
-      <pre class="term" data-copy tabindex="0" aria-label="Run the counter"><code>curl -fsSLO "$u/counter.wasm"
+      <pre class="term" data-copy tabindex="0" aria-label="Run the counter"><code>curl -fsSLO https://github.com/WasmKeep/wasmkeep/releases/download/v{{ v }}/counter.wasm
 wasmkeep serve --actor counter=counter.wasm</code></pre>
       <p>In another terminal:</p>
       <pre class="term" tabindex="0" aria-label="Call the counter"><code>curl -X POST localhost:8080/actor/counter/alice   <span class="cm"># 1</span>
