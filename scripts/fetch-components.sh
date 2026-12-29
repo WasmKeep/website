@@ -3,10 +3,11 @@
 # WasmKeep version in WASMKEEP_VERSION, from the GitHub release, and checks
 # them before placing them in components/:
 #
-#   1. the Sigstore bundle of SHA256SUMS, then SHA256SUMS itself;
-#   2. the Sigstore bundle of each component.
+#   1. the Sigstore bundle of SHA256SUMS;
+#   2. each file against SHA256SUMS.
 #
-# The bundles are checked with cosign 3, as the WasmKeep docs do
+# From 0.27 the components are in one archive of the release, before it they
+# are files of their own. The bundle is checked with cosign 3, as the WasmKeep docs do
 # (https://docs.wasmkeep.dev/deploy/single-node.html). Without cosign the
 # checksums are still checked, with a warning; REQUIRE_COSIGN=1 makes a
 # missing cosign an error (CI sets it).
@@ -128,20 +129,27 @@ check_sum() {
 fetch SHA256SUMS
 verify_bundle SHA256SUMS
 
+archive=wasmkeep-components-$version
+if grep -q " \*\?$archive\.tar\.gz\$" SHA256SUMS; then
+  fetch "$archive.tar.gz"
+  check_sum "$archive.tar.gz"
+  rm -rf parts && mkdir parts && tar xzf "$archive.tar.gz" -C parts --strip-components=1
+  component() { :; }
+else
+  mkdir -p parts
+  component() { fetch "$1"; check_sum "$1"; cp "$1" parts/; }
+fi
+
 for lang in "${!asset_of[@]}"; do
   name=${asset_of[$lang]}
-  fetch "$name"
-  verify_bundle "$name"
-  check_sum "$name"
-  install -m 644 "$name" "$root/components/$lang-counter.wasm"
+  component "$name"
+  install -m 644 "parts/$name" "$root/components/$lang-counter.wasm"
   echo "components/$lang-counter.wasm <- $name ($tag)"
 done
 
 notices=THIRD_PARTY_NOTICES-components.txt
-fetch "$notices"
-verify_bundle "$notices"
-check_sum "$notices"
-install -m 644 "$notices" "$root/components/$notices"
+component "$notices"
+install -m 644 "parts/$notices" "$root/components/$notices"
 
 if ((with_cli)); then
   case $(uname -m) in
@@ -154,7 +162,6 @@ if ((with_cli)); then
   esac
   tarball="wasmkeep-$version-$triple.tar.gz"
   fetch "$tarball"
-  verify_bundle "$tarball"
   check_sum "$tarball"
   rm -rf "cli" && mkdir cli && tar xzf "$tarball" -C cli
   mkdir -p "$root/.cache/bin"
