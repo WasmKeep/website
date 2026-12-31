@@ -20,7 +20,7 @@
   <div class="wrap wrap-wide">{% include "partials/cluster.html" %}</div>
   <div class="wrap">
     <p class="small">A drawing, not our servers: the servers' clock runs three times faster than life, and requests are slowed down so that you can follow them.</p>
-    <p class="proof"><strong>We did it for real.</strong> Version 0.29.0, three servers, two hours under load, one killed every three minutes: 39 kills, 790,761 confirmed writes, <strong>none lost</strong>. A program took writes again after 17.6 seconds at the median, 21.1 at worst. <a href="{{ config.extra.kill_test }}">The test, and what it does not cover</a></p>
+    <p class="proof"><strong>We did it for real.</strong> Version 0.30.0, three servers, two hours under load, one killed every three minutes: 39 kills, 896,175 confirmed writes, <strong>none lost</strong>. A program took writes again after 17.4 seconds at the median, 22.1 at worst. <a href="{{ config.extra.kill_test }}">The test, and what it does not cover</a></p>
   </div>
 </section>
 
@@ -55,7 +55,7 @@ Visit number 1</code></pre>
     <li>
       {% set scene = "safe" %}{% set title = "Fast: the answer leaves before the bucket has the write. Safe: after it" %}{% include "partials/scene.html" %}
       <h3>Fast, or safe</h3>
-      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 68 ms at the median, under load (0.29.0).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
+      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 75 ms at the median, under load (0.30.0).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
     </li>
     <li>
       {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}

@@ -26,7 +26,7 @@
     <li id="saved">
       {% set scene = "safe" %}{% set title = "Fast: the answer leaves before the bucket has the write. Safe: after it" %}{% include "partials/scene.html" %}
       <h2>Fast, or safe</h2>
-      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 68 ms at the median, under load (0.29.0).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
+      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 75 ms at the median, under load (0.30.0).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
     </li>
     <li>
       {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
