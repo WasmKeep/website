@@ -22,9 +22,9 @@ source = "https://github.com/WasmKeep/website"
 release = "0.29.0"
 # Files and examples of that release, on GitHub.
 tree = "https://github.com/WasmKeep/wasmkeep/tree/v0.29.0"
-# The kill test behind the figures on the site, of 0.28.0. Its result was committed
+# The kill test behind the figures on the site, of 0.29.0. Its result was committed
 # after that tag, so the link goes to main.
-kill_test = "https://github.com/WasmKeep/wasmkeep/blob/main/bench/results/2026-12-30-v0.28.0-kill-test/README.md"
+kill_test = "https://github.com/WasmKeep/wasmkeep/blob/main/bench/results/2026-12-30-v0.29.0-kill-test/README.md"
 roadmap = "https://github.com/WasmKeep/wasmkeep/blob/main/ROADMAP.md"
 
 # The language counters on the home page, in display order. `class` is the
