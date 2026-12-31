@@ -16,7 +16,7 @@
       <li>It must run on your own servers, with the data in your own bucket</li>
       <li>You want Rust, Python, Go, C or Zig to be as welcome as TypeScript</li>
       <li>You run several apps, and want them on the same servers</li>
-      <li>Alpha is fine for what you have in mind</li>
+      <li>You want another server to take over by itself when one dies</li>
     </ul></div>
     <div class="box no"><h2>{{<icon name="x" />}}Pick something else when</h2><ul class="plain">
       <li>You do not want to run servers</li>
@@ -40,12 +40,12 @@
           <tr><th scope="row">A server dies</th><td>Taken over in about 20 s</td><td>Cloudflare's job</td><td>Yes since December 2026, with a shared bucket: <a href="https://workerd.dev/docs/cluster/">an experiment</a></td><td>Taken over in 9 to 10 s (v0.6.3, measured by us)</td></tr>
           <tr><th scope="row">Traffic between servers</th><td>Encrypted</td><td>Cloudflare's job</td><td><a href="https://workerd.dev/docs/limitations/">Not encrypted</a></td><td>Not encrypted</td></tr>
           <tr><th scope="row">Runs code written for Cloudflare Workers</th><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Age</th><td>Alpha</td><td>Years in production</td><td>Years in production; the cluster is new</td><td>Young</td></tr>
+          <tr><th scope="row">Age</th><td>New: since November 2026, more than 60 releases</td><td>Years in production</td><td>Years in production; the cluster is new</td><td>Young</td></tr>
         </tbody>
       </table>
     </div>
     <p class="small">workerd is the open-source program under Cloudflare Workers. Its pages were read on 24 December 2026.</p>
-    <p>We measured the same counter on each: <a href="{{ docs }}/compared-with-workers.html">beside Cloudflare's</a>, <a href="{{ docs }}/compared-with-celld.html">beside celld</a>. Both pages say where the other one wins.</p>
+    <p>We measured the same counter on each: <a href="{{ docs }}/about/compared-with-workers.html">beside Cloudflare's</a>, <a href="{{ docs }}/about/compared-with-celld.html">beside celld</a>. Both pages say where the other one wins.</p>
   </div>
 </section>
 

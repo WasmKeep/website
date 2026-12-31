@@ -8,7 +8,7 @@
 #
 # From 0.27 the components are in one archive of the release, before it they
 # are files of their own. The bundle is checked with cosign 3, as the WasmKeep docs do
-# (https://docs.wasmkeep.dev/deploy/single-node.html). Without cosign the
+# (https://docs.wasmkeep.dev/start/install.html). Without cosign the
 # checksums are still checked, with a warning; REQUIRE_COSIGN=1 makes a
 # missing cosign an error (CI sets it).
 #

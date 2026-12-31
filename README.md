@@ -25,7 +25,7 @@ front that serves a static site and calls the app's actors.
   headers, and answers the counters' API.
 - `room/`: the actor `wall-room/main`, which tells every open page a new
   count over sockets the host holds, also while the actor sleeps.
-- `wasmkeep.toml`: the [project file](https://docs.wasmkeep.dev/project-file.html):
+- `wasmkeep.toml`: the [project file](https://docs.wasmkeep.dev/reference/project-file.html):
   the front, one `internal` class per language, the room, and the rate limits.
 - `scripts/`: building the site, fetching the components, the checks.
 - `social/social.html`: the source of `static/social.png`, the picture shown
@@ -41,7 +41,7 @@ the WasmKeep repository. What is on `main` and in no release is not called
 there. When a new WasmKeep is released: `WASMKEEP_VERSION`, `release` and
 `tree` in `config.toml`, the SDK in both `Cargo.toml` files, then read the
 pages against the
-[current limits](https://docs.wasmkeep.dev/limitations.html) and the
+[current limits](https://docs.wasmkeep.dev/reference/limitations.html) and the
 [roadmap](https://github.com/WasmKeep/wasmkeep/blob/main/ROADMAP.md).
 
 ## The counters

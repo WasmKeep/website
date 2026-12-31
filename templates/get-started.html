@@ -20,7 +20,7 @@
       <p class="small">That is the latest version. For one that never changes, take the script of a release from GitHub:</p>
       <pre class="term" data-copy tabindex="0" aria-label="Install one version"><code>v={{ v }}
 curl -fsSL https://raw.githubusercontent.com/WasmKeep/wasmkeep/v$v/scripts/install.sh | sh -s -- --version $v</code></pre>
-      <p class="small">You would rather look first: <a href="{{ tree }}/scripts/install.sh">read the script</a>, or <a href="{{ docs }}/deploy/single-node.html#1-install-the-binary">do it by hand and check the signature yourself</a>.</p>
+      <p class="small">You would rather look first: <a href="{{ tree }}/scripts/install.sh">read the script</a>, or <a href="{{ docs }}/start/install.html#by-hand">do it by hand and check the signature yourself</a>.</p>
     </li>
     <li>
       <h2>Run a program someone else built</h2>
@@ -40,12 +40,12 @@ curl localhost:8080/actor/counter/bob             <span class="cm"># 0: another 
 cd hello
 npm install
 wasmkeep dev</code></pre>
-      <p>Open <code>http://localhost:8080</code>. For Rust, use <code>--lang rust</code>; it <a href="{{ docs }}/tutorials/first-actor.html">needs Rust</a> instead of Node.js.</p>
+      <p>Open <code>http://localhost:8080</code>. For Rust, use <code>--lang rust</code>; it <a href="{{ docs }}/start/install.html">needs Rust</a> instead of Node.js.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Languages">
         <table class="table">
           <thead><tr><th scope="col">Language</th><th scope="col">Library</th><th scope="col">Start from</th></tr></thead>
           <tbody>
-            <tr><td>Rust</td><td><code>cargo add wasmkeep-sdk</code></td><td><a href="{{ docs }}/tutorials/first-actor.html">Your first actor</a></td></tr>
+            <tr><td>Rust</td><td><code>cargo add wasmkeep-sdk</code></td><td><a href="{{ docs }}/start/quickstart.html">The quickstart</a></td></tr>
             <tr><td>TypeScript</td><td><code>npm install @wasmkeep/sdk</code></td><td><a href="{{ tree }}/examples/ts-counter">The counter</a></td></tr>
             <tr><td>Python</td><td><code>pip install wasmkeep</code></td><td><a href="{{ tree }}/examples/py-counter">The counter</a></td></tr>
             <tr><td>Go</td><td><code>go get github.com/wasmkeep/wasmkeep/sdks/go@v{{ v }}</code></td><td><a href="{{ tree }}/examples/go-counter">The counter</a></td></tr>
@@ -53,16 +53,16 @@ wasmkeep dev</code></pre>
           </tbody>
         </table>
       </div>
-      <p class="small">They differ in size, speed and features: <a href="{{ docs }}/languages.html">which one to pick</a>. D, MoonBit and C# are experimental.</p>
+      <p class="small">They differ in size, speed and features: <a href="{{ docs }}/build/languages.html">which one to pick</a>. D, MoonBit and C# are experimental.</p>
     </li>
     <li>
       <h2>Put it on your servers</h2>
       <p>Each server runs the same file and points to the same bucket. One command sends your app to all of them:</p>
       <pre class="term" tabindex="0" aria-label="Deploy"><code>wasmkeep deploy --bucket s3://my-bucket/prod</code></pre>
       <ul class="plain">
-        <li><a href="{{ docs }}/tutorials/one-node-to-three.html">From one server to three</a>, all on your machine, with a kill</li>
+        <li><a href="{{ docs }}/start/kill-a-node.html">Kill a server, keep the data</a>: three of them on your machine</li>
         <li><a href="{{ docs }}/deploy/three-nodes.html">Three real servers</a></li>
-        <li><a href="{{ docs }}/deploy/backup-and-restore.html">Backups</a>, before you need them</li>
+        <li><a href="{{ docs }}/operate/backup-and-restore.html">Backups</a>, before you need them</li>
       </ul>
     </li>
   </ol>

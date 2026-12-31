@@ -16,42 +16,42 @@
     <li id="actor">
       {% set scene = "each" %}{% set title = "Three rooms and carts, each with an actor of its own" %}{% include "partials/scene.html" %}
       <h2>One for each room or user</h2>
-      <p>Every room, cart or device is a small program of its own (an <em>actor</em>), with a private database. The first request to a name creates it.</p><p class="links"><a href="{{ docs }}/concepts.html">Concepts, in full</a></p>
+      <p>Every room, cart or device is a small program of its own (an <em>actor</em>), with a private database. The first request to a name creates it.</p><p class="links"><a href="{{ docs }}/build/concepts.html">Concepts, in full</a></p>
     </li>
     <li>
       {% set scene = "one" %}{% set title = "Three writes wait their turn at one actor" %}{% include "partials/scene.html" %}
       <h2>One thing at a time</h2>
-      <p>Two requests to the same actor never mix, so you write no locks. Different actors work at the same time.</p><p class="links"><a href="{{ docs }}/concepts.html#events">Events</a></p>
+      <p>Two requests to the same actor never mix, so you write no locks. Different actors work at the same time.</p><p class="links"><a href="{{ docs }}/build/concepts.html#events">Events</a></p>
     </li>
     <li id="saved">
       {% set scene = "safe" %}{% set title = "Fast: the answer leaves before the bucket has the write. Safe: after it" %}{% include "partials/scene.html" %}
       <h2>Fast, or safe</h2>
-      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 75 ms at the median, under load (0.30.0).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
+      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 75 ms at the median, under load (0.30.0).</p><p class="links"><a href="{{ docs }}/build/what-saved-means.html">What saved means</a></p>
     </li>
     <li>
       {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
       <h2>Asleep until somebody calls</h2>
-      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/concepts.html#life-cycle">Life cycle</a></p>
+      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/build/concepts.html#life-cycle">Life cycle</a></p>
     </li>
     <li>
       {% set scene = "alarm" %}{% set title = "The server of a cart died; another one rings its alarm" %}{% include "partials/scene.html" %}
       <h2>An alarm rings, whoever is left</h2>
-      <p>“Remind me at nine” belongs to the actor, not to the server. If that one dies, another rings it, some seconds late. It always rings, now and then twice.</p><p class="links"><a href="{{ docs }}/concepts.html#alarms">Alarms</a></p>
+      <p>“Remind me at nine” belongs to the actor, not to the server. If that one dies, another rings it, some seconds late. It always rings, now and then twice.</p><p class="links"><a href="{{ docs }}/build/concepts.html#alarms">Alarms</a></p>
     </li>
     <li>
       {% set scene = "room" %}{% set title = "One message goes out to fourteen people in one room" %}{% include "partials/scene.html" %}
       <h2>A room full of people</h2>
-      <p>All connections of a room meet in its actor. It hears each message once, in order, and tells everyone.</p><p class="links"><a href="{{ docs }}/concepts.html#websockets">WebSockets</a></p>
+      <p>All connections of a room meet in its actor. It hears each message once, in order, and tells everyone.</p><p class="links"><a href="{{ docs }}/build/concepts.html#websockets">WebSockets</a></p>
     </li>
     <li>
       {% set scene = "past" %}{% set title = "A count that went to zero is put back to the 42 of ten minutes ago" %}{% include "partials/scene.html" %}
       <h2>Back to ten minutes ago</h2>
-      <p>The bucket keeps each actor's recent past, an hour by default. A mistake in one is undone in that one, while the others go on.</p><p class="links"><a href="{{ docs }}/actor-data-access.html#restore-one-actor-while-its-cluster-runs">Restoring one actor</a></p>
+      <p>The bucket keeps each actor's recent past, an hour by default. A mistake in one is undone in that one, while the others go on.</p><p class="links"><a href="{{ docs }}/operate/actor-data-access.html#restore-one-actor-while-its-cluster-runs">Restoring one actor</a></p>
     </li>
     <li>
       {% set scene = "upgrade" %}{% set title = "Actors step aside while their server gets the new version" %}{% include "partials/scene.html" %}
       <h2>An upgrade, server by server</h2>
-      <p>Empty one, update it, let it fill again, then the next. The app answers all the while.</p><p class="links"><a href="{{ docs }}/cluster-upgrades.html">Upgrading</a></p>
+      <p>Empty one, update it, let it fill again, then the next. The app answers all the while.</p><p class="links"><a href="{{ docs }}/operate/upgrading.html">Upgrading</a></p>
     </li>
   </ul>
 </section>
@@ -65,7 +65,7 @@
     <li><span class="ruler-bar"></span><strong>15 to about 21 s</strong><span>Its programs are free. Another server reads each one's data from the bucket and goes on.</span></li>
   </ol>
   <p>Meanwhile, most reads wait for their answer, and writes are told to try again. Everything on the other servers goes on. On a busy server, count 21 to 25 seconds. <a href="/#demo">Try it on the drawing</a></p>
-  <p class="links"><a href="{{ docs }}/failover-and-scaling.html">What a caller sees, case by case</a></p>
+  <p class="links"><a href="{{ docs }}/operate/failover-and-scaling.html">What a caller sees, case by case</a></p>
 </div></section>
 
 
@@ -82,7 +82,7 @@
     <li><strong>One very busy thing.</strong> A program does one thing at a time, on one server. Split it: one per room, not one per app.</li>
     <li><strong>Answering from the nearest city.</strong> A cluster lives in one region, next to its bucket. If the bucket is out of reach, the programs stop until it is back.</li>
   </ul>
-  <p class="links"><a href="{{ docs }}/limitations.html">All current limits</a></p>
+  <p class="links"><a href="{{ docs }}/reference/limitations.html">All current limits</a></p>
 </div></section>
 {% endblock content %}
 {% block scripts %}

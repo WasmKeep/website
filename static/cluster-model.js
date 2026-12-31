@@ -5,7 +5,7 @@
 //
 // Two clocks run side by side. What servers do is SPEED times faster than
 // life, in the proportions of WasmKeep's defaults
-// (https://docs.wasmkeep.dev/failover-and-scaling.html). A request, which
+// (https://docs.wasmkeep.dev/operate/failover-and-scaling.html). A request, which
 // takes milliseconds, is slowed down so that one can follow it.
 (() => {
   "use strict";

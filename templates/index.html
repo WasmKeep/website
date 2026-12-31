@@ -11,7 +11,7 @@
       <a class="button primary" href="#developers">I write the code</a>
       <a class="button" href="#companies">I decide for a company</a>
     </p>
-    <p class="small"><strong>Alpha:</strong> for side projects, internal tools and staging. <a href="/for-companies/#road">The road to 1.0</a></p>
+    <p class="small">Use it today for side projects, internal tools and staging. Beta is next, <a href="/for-companies/#road">then 1.0</a>.</p>
   </div>
 </section>
 
@@ -50,17 +50,17 @@ Visit number 1</code></pre>
     <li>
       {% set scene = "one" %}{% set title = "Three writes wait their turn at one actor" %}{% include "partials/scene.html" %}
       <h3>One thing at a time</h3>
-      <p>Two requests to the same actor never mix, so you write no locks. Different actors work at the same time.</p><p class="links"><a href="{{ docs }}/concepts.html#events">Events</a></p>
+      <p>Two requests to the same actor never mix, so you write no locks. Different actors work at the same time.</p><p class="links"><a href="{{ docs }}/build/concepts.html#events">Events</a></p>
     </li>
     <li>
       {% set scene = "safe" %}{% set title = "Fast: the answer leaves before the bucket has the write. Safe: after it" %}{% include "partials/scene.html" %}
       <h3>Fast, or safe</h3>
-      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 75 ms at the median, under load (0.30.0).</p><p class="links"><a href="{{ docs }}/what-saved-means.html">What saved means</a></p>
+      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 75 ms at the median, under load (0.30.0).</p><p class="links"><a href="{{ docs }}/build/what-saved-means.html">What saved means</a></p>
     </li>
     <li>
       {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
       <h3>Asleep until somebody calls</h3>
-      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/concepts.html#life-cycle">Life cycle</a></p>
+      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/build/concepts.html#life-cycle">Life cycle</a></p>
     </li>
   </ul>
   <p class="links"><a href="/how-it-works/">All eight pictures</a></p>

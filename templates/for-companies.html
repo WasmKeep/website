@@ -15,7 +15,7 @@
   <h2 id="problem-title">The problem it takes away</h2>
   <p>Chat, live dashboards, quotas, reminders, agents: features where many people touch the same thing at the same moment. They usually need a cache, a queue, locks, scheduled jobs, and someone who knows what happens when one of them stops.</p>
   <p>With WasmKeep each of those things is one small program with its own data. The servers agree through a storage bucket, and take over from each other. There is one kind of server to run, and one bucket.</p>
-  <p class="links"><a href="{{ docs }}/use-cases.html">Use cases, next to the usual way</a></p>
+  <p class="links"><a href="{{ docs }}/start/use-cases.html">Use cases, next to the usual way</a></p>
 </section>
 
 <section class="band" id="cost" aria-labelledby="cost-title">
@@ -33,10 +33,10 @@
 <section class="wrap section" id="data" aria-labelledby="data-title">
   <h2 id="data-title">Where your data is</h2>
   <ul class="plain">
-    <li><strong>On your servers, and in your bucket.</strong> In the country and with the provider you choose. Nothing is sent to us; a small <a href="{{ docs }}/telemetry.html">usage count</a> exists, and is off unless you turn it on.</li>
-    <li><strong>In a format you can leave with.</strong> Every program's data is an SQLite database, which you can <a href="{{ docs }}/actor-data-access.html">export</a> and open with other tools.</li>
-    <li><strong>Backed up when you say so.</strong> <a href="{{ docs }}/deploy/backup-and-restore.html">Backups</a> run while the app does, and you can bring back everything or a single program. Try a restore once.</li>
-    <li><strong>Not encrypted in the bucket by WasmKeep yet.</strong> Whoever can read the bucket can read the data, except the app's secrets. Encryption is being built.</li>
+    <li><strong>On your servers, and in your bucket.</strong> In the country and with the provider you choose. Nothing is sent to us; a small <a href="{{ docs }}/about/telemetry.html">usage count</a> exists, and is off unless you turn it on.</li>
+    <li><strong>In a format you can leave with.</strong> Every program's data is an SQLite database, which you can <a href="{{ docs }}/operate/actor-data-access.html">export</a> and open with other tools.</li>
+    <li><strong>Backed up when you say so.</strong> <a href="{{ docs }}/operate/backup-and-restore.html">Backups</a> run while the app does, and you can bring back everything or a single program. Try a restore once.</li>
+    <li><strong>Encrypted in the bucket, if you turn it on.</strong> For each app, with a <a href="{{ docs }}/deploy/encrypting-an-app.html">key that only you have</a>: whoever can read the bucket or a backup cannot read the data. Names, sizes and times stay visible. If you lose the key, nobody can open it.</li>
   </ul>
 </section>
 
@@ -57,10 +57,10 @@
   <p class="lead">Three steps. Each is earned, not dated.</p>
   <ol class="road">
     <li class="here"><h3>Alpha <span class="tag">today</span></h3><p><strong>For side projects and internal tools.</strong> Reached when servers were killed under load, no confirmed write was lost, and the result was published.</p></li>
-    <li><h3>Beta</h3><p><strong>For real applications, with backups.</strong> First: the known ways to lose writes when restoring a part of a split-up key-value store are closed, limits on database work hold in every case, the kill test passes on each version that changes how data is saved, copied or moved, and once on AWS S3, and applications have run for weeks.</p></li>
+    <li><h3>Beta</h3><p><strong>For real applications, with backups.</strong> First: a part of a split-up key-value store can be restored safely, limits on database work hold in every case, the kill test passes on each version that changes how data is saved, copied or moved, and once on AWS S3, and applications have run for weeks.</p></li>
     <li><h3>1.0</h3><p><strong>For production.</strong> First: a promise of compatibility that holds from version to version, updates one server at a time, months of real use, and a security review by someone outside the project.</p></li>
   </ol>
-  <p>Also planned before 1.0: a connector to storage buckets of your own, limits for each app, a record of who changed what, scheduled jobs, HTTPS built in, a shorter pause when a server dies, and a promise on how long a version gets fixes.</p>
+  <p>Also before 1.0: fewer requests to the bucket, busy programs that move to a quieter server by themselves, and a promise on how long a version gets fixes.</p>
   <p class="links"><a href="{{ config.extra.roadmap }}#the-way-to-10">The roadmap, in full</a></p>
 </section>
 {% endblock content %}
