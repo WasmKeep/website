@@ -60,7 +60,7 @@ Visit number 1</code></pre>
     <li>
       {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
       <h3>Asleep until somebody calls</h3>
-      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/build/concepts.html#life-cycle">Life cycle</a></p>
+      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in milliseconds, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/build/concepts.html#life-cycle">Life cycle</a></p>
     </li>
   </ul>
   <p class="links"><a href="/how-it-works/">All eight pictures</a></p>
@@ -72,7 +72,7 @@ Visit number 1</code></pre>
     <dl class="answers">
       <div><dt>What problem does it take away?</dt><dd>Building and running your own locking, message passing and recovery for the features that are live.</dd></div>
       <div><dt>What does it cost?</dt><dd>Your servers and a storage bucket. The software is free and open source; there is no account and no fee.</dd></div>
-      <div><dt>What happens when a server dies?</dt><dd>The others take its programs over in about 20 seconds. Writes that were confirmed are still there.</dd></div>
+      <div><dt>What happens when a server dies?</dt><dd>The others take its programs over in about 16 seconds. Writes that were confirmed are still there.</dd></div>
       <div><dt>Where is our data?</dt><dd>On your servers and in a bucket you choose, as ordinary SQLite databases.</dd></div>
       <div><dt>Is it ready?</dt><dd>For side projects, internal tools and staging, yes. Not yet for the only copy of data you cannot lose.</dd></div>
     </dl>

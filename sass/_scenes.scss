@@ -7,11 +7,11 @@
 
 .scene,
 .mini {
-  --night: #1b1247;
-  --lit: #f4f1ff;
-  --chat: #6fe3d6;
-  --shop: #ffd05c;
-  --alarm: #ff7a66;
+  --night: #04091a;
+  --lit: #eff5ff;
+  --chat: #21d4fd;
+  --shop: #ffc94d;
+  --alarm: #ff6f5e;
   background: var(--night);
   color: #fff;
   > svg {
@@ -35,16 +35,16 @@
   height: 2.75rem;
   display: grid;
   place-items: center;
-  border: 3px solid #1b1247;
+  border: 3px solid #04091a;
   border-radius: 50%;
   background: #fff;
-  color: #1b1247;
+  color: #04091a;
   cursor: pointer;
   &[hidden] {
     display: none;
   }
   &:hover {
-    background: #ddd5ff;
+    background: #cfe0ff;
   }
   &:focus-visible {
     border-radius: 50%;
@@ -56,7 +56,7 @@
 }
 
 .k-who {
-  fill: #b9adf5;
+  fill: #8fb8f2;
 }
 
 .k-srv {
@@ -64,13 +64,13 @@
 }
 
 .k-off {
-  fill: #150d3a;
+  fill: #020614;
   stroke: var(--alarm);
   stroke-width: 2;
 }
 
 .k-lamps {
-  stroke: #17905a;
+  stroke: #0b7a55;
   stroke-width: 6;
   stroke-dasharray: 9 3;
   fill: none;
@@ -109,7 +109,7 @@
 
 .k-ink {
   fill: none;
-  stroke: #1b1247;
+  stroke: #04091a;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -119,12 +119,12 @@
 .k-lost,
 .k-wrong {
   fill: none;
-  stroke: rgb(77 68 128 / 55%);
+  stroke: rgb(58 79 120 / 55%);
   stroke-width: 2;
 }
 
 .k-lost {
-  stroke: rgb(207 198 255 / 60%);
+  stroke: rgb(188 212 247 / 60%);
 }
 
 .k-wrong {
@@ -137,7 +137,7 @@
 .k-silent,
 .k-big {
   font: 600 15px var(--sans);
-  fill: #1b1247;
+  fill: #04091a;
 }
 
 .k-n {
@@ -146,11 +146,11 @@
 }
 
 .k-w {
-  fill: #dcd5ff;
+  fill: #d3e2fb;
 }
 
 .k-dim {
-  fill: #4d4480;
+  fill: #3a4f78;
 }
 
 .k-silent {
@@ -164,13 +164,13 @@
 }
 
 .k-wire {
-  stroke: rgb(168 152 255 / 55%);
+  stroke: rgb(77 163 255 / 55%);
   stroke-width: 2;
   fill: none;
 }
 
 .k-way {
-  stroke: #a898ff;
+  stroke: #4da3ff;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -182,17 +182,17 @@
 }
 
 .k-tub {
-  fill: #3b2f80;
-  stroke: #a898ff;
+  fill: #123a86;
+  stroke: #4da3ff;
   stroke-width: 2.5;
 }
 
 .k-rim {
-  fill: #a898ff;
+  fill: #4da3ff;
 }
 
 .k-moon {
-  fill: #5a3fd0;
+  fill: #1162ff;
 }
 
 .k-bell {
@@ -201,13 +201,13 @@
 
 .k-clock {
   fill: #fff;
-  stroke: #1b1247;
+  stroke: #04091a;
   stroke-width: 2;
 }
 
 .k-line {
   fill: none;
-  stroke: #1b1247;
+  stroke: #04091a;
   stroke-width: 2.4;
   stroke-linecap: round;
 }
@@ -220,15 +220,15 @@
 }
 
 .k-tag {
-  fill: #4ade9b;
+  fill: #2fd69a;
   &.k-old {
-    fill: #b9adf5;
+    fill: #8fb8f2;
   }
 }
 
 .k-new-srv {
   fill: none;
-  stroke: #a898ff;
+  stroke: #4da3ff;
   stroke-width: 2.5;
   stroke-dasharray: 5 4;
 }
@@ -239,7 +239,7 @@
 
 .k-graph {
   fill: none;
-  stroke: #5a3fd0;
+  stroke: #1162ff;
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -252,11 +252,11 @@
 }
 
 .k-eye {
-  fill: #1b1247;
+  fill: #04091a;
 }
 
 .k-lock {
-  fill: #4ade9b;
+  fill: #2fd69a;
 }
 
 .k-held {
@@ -379,6 +379,6 @@
   0%, 24% { transform: translate(58px, -39px); }
   46%, 90% { transform: translate(-58px, 0); }
 }
-@keyframes k-dark { 0% { fill: var(--lit); } 48% { fill: #3b2f80; } 72%, 99% { fill: var(--lit); } }
+@keyframes k-dark { 0% { fill: var(--lit); } 48% { fill: #123a86; } 72%, 99% { fill: var(--lit); } }
 @keyframes k-tagout { 0% { opacity: 1; } 48%, 99% { opacity: 0; } }
 @keyframes k-tagin { 0% { opacity: 0; } 72%, 99% { opacity: 1; } }

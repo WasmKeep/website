@@ -1,58 +1,64 @@
 @use "cluster";
 @use "scenes";
 
-// The site's only stylesheet: no web fonts, no framework, no inline
+// IBM Plex, under the SIL Open Font License (static/fonts/OFL.txt), from here.
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("/fonts/IBMPlexSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600 700; font-display: swap; src: url("/fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500 700; font-display: swap; src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
+
+// The site's only stylesheet: no framework, no inline
 // styles (the front's CSP forbids them). Colours are tokens on :root,
 // redefined for a dark colour scheme.
 
 :root {
-  --bg: #f5f6f8;
+  --bg: #f5f8fd;
   --surface: #ffffff;
-  --sunk: #eceef2;
-  --ink: #141a21;
-  --muted: #535d69;
-  --rule: #d5dbe2;
-  --rule-strong: #7d8794;
-  --accent: #5a3fd0;
+  --sunk: #e9eff8;
+  --ink: #0d1b33;
+  --muted: #52627d;
+  --rule: #d3deee;
+  --rule-strong: #74859f;
+  --accent: #1162ff;
   --accent-ink: #ffffff;
-  --accent-soft: #e4defa;
-  --accent-mid: #a897ea;
-  --ok: #17784a;
+  --accent-soft: #dce8ff;
+  --accent-mid: #8db5ff;
+  --ok: #0b7a55;
   --warn: #9a5b00;
-  --down: #b42318;
+  --down: #bf2e1f;
   --down-ink: #ffffff;
-  --focus: #1a5fd6;
-  --code-bg: #101722;
-  --code-ink: #dde3ea;
-  --code-cm: #b8a9ff;
-  --code-kw: #7fd3ff;
-  --code-st: #b5e48c;
+  --focus: #1162ff;
+  --code-bg: #04091a;
+  --code-ink: #dfe9f8;
+  --code-cm: #a3b4d0;
+  --code-kw: #6fb5ff;
+  --code-st: #7fe3bf;
   --radius: 8px;
   --wrap: 68rem;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1217;
-    --surface: #151a21;
-    --sunk: #1f262f;
-    --ink: #e5e9ee;
-    --muted: #a3adb9;
-    --rule: #2b343f;
-    --rule-strong: #6f7b8a;
-    --accent: #a898ff;
-    --accent-ink: #0e1217;
-    --accent-soft: #2b2450;
-    --accent-mid: #5e4fae;
-    --ok: #4cc38a;
+    --bg: #0a1429;
+    --surface: #0f1e3b;
+    --sunk: #182b50;
+    --ink: #e8effa;
+    --muted: #a3b4d0;
+    --rule: #2a4170;
+    --rule-strong: #647da6;
+    --accent: #4da3ff;
+    --accent-ink: #04091a;
+    --accent-soft: #0f2c61;
+    --accent-mid: #2c66bd;
+    --ok: #2fd69a;
     --warn: #e0a23a;
-    --down: #f07167;
-    --down-ink: #0e1217;
-    --focus: #8ab4f8;
-    --code-bg: #0a0e13;
+    --down: #ff6f5e;
+    --down-ink: #04091a;
+    --focus: #8fc4ff;
+    --code-bg: #04091a;
   }
 }
 
@@ -249,16 +255,7 @@ code {
 }
 
 .brand-mark {
-  rect {
-    fill: var(--accent);
-  }
-  path {
-    fill: none;
-    stroke: var(--accent-ink);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  fill: var(--accent);
 }
 
 @media (max-width: 52rem) {

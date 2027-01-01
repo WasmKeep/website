@@ -6,7 +6,7 @@ front that serves a static site and calls the app's actors.
 
 - `content/`, `templates/`, `sass/`, `static/`, `config.toml`: the site,
   built with [Zola](https://www.getzola.org/) (0.23). One stylesheet with
-  colour tokens and a dark scheme, system fonts, inline SVG, and one small
+  colour tokens and a dark scheme, IBM Plex from `static/fonts/`, inline SVG, and one small
   script for each thing that moves:
   - `static/cluster-model.js` and `static/cluster.js`: the living cluster on
     the home page. The first has the rules and no drawing

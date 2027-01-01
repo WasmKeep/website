@@ -6,23 +6,25 @@
 <meta charset="utf-8">
 <title>Social picture</title>
 <style>
-  body { margin: 0; width: 1200px; height: 630px; background: #1b1247; color: #fff; overflow: hidden; position: relative; font-family: system-ui, sans-serif; }
+  @font-face { font-family: Plex; font-weight: 400; src: url(../static/fonts/IBMPlexSans-Regular.woff2); }
+  @font-face { font-family: Plex; font-weight: 600 700; src: url(../static/fonts/IBMPlexSans-SemiBold.woff2); }
+  body { margin: 0; width: 1200px; height: 630px; background: #04091a; color: #fff; overflow: hidden; position: relative; font-family: Plex, system-ui, sans-serif; }
   .words { position: absolute; left: 60px; top: 48px; }
   h1 { font-size: 58px; line-height: 1.06; letter-spacing: -0.03em; margin: 22px 0 0; }
   .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 30px; margin: 0; }
   svg.scene { position: absolute; left: 0; top: 0; }
-  .lit { fill: #f4f1ff; filter: drop-shadow(0 0 26px rgb(150 130 255 / 55%)); }
-  .off { fill: #150d3a; stroke: #ff7a66; stroke-width: 3; }
-  .lamps { stroke: #17905a; stroke-width: 9; stroke-dasharray: 22 5; }
+  .lit { fill: #eff5ff; filter: drop-shadow(0 0 26px rgb(77 163 255 / 55%)); }
+  .off { fill: #020614; stroke: #ff6f5e; stroke-width: 3; }
+  .lamps { stroke: #0b7a55; stroke-width: 9; stroke-dasharray: 22 5; }
   .out { stroke: rgb(255 255 255 / 16%); }
-  .chat { fill: #6fe3d6; } .shop { fill: #ffd05c; }
-  .lost { fill: none; stroke: rgb(207 198 255 / 55%); stroke-width: 2.5; }
-  .tub { fill: #3b2f80; stroke: #a898ff; stroke-width: 4; } .rim { fill: #a898ff; }
+  .chat { fill: #21d4fd; } .shop { fill: #ffc94d; }
+  .lost { fill: none; stroke: rgb(188 212 247 / 55%); stroke-width: 2.5; }
+  .tub { fill: #123a86; stroke: #4da3ff; stroke-width: 4; } .rim { fill: #4da3ff; }
   .held { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 50%)); }
-  text { font: 600 21px system-ui, sans-serif; fill: #1b1247; } .n { font-weight: 700; } .w { fill: #fff; } .a { fill: #ff7a66; } .g { fill: #cfc6ff; }
+  text { font: 600 21px Plex, system-ui, sans-serif; fill: #04091a; } .n { font-weight: 700; } .w { fill: #fff; } .a { fill: #ff6f5e; } .g { fill: #bcd4f7; }
 </style>
 <div class="words">
-  <p class="brand"><svg viewBox="0 0 32 32" width="46" height="46"><rect width="32" height="32" rx="7" fill="#a898ff"/><path d="M7 9l3.5 14L16 12l5.5 11L25 9" fill="none" stroke="#1b1247" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WasmKeep</p>
+  <p class="brand"><svg viewBox="4 9 56 46" width="52" height="43"><path fill="#4da3ff" d="M4 9L17.6 9L19.63 35L26.16 35L25.2 9L38.8 9L37.84 35L44.37 35L46.4 9L60 9L53 55L37.8 55V45.8A5.8 5.8 0 0 0 26.2 45.8V55L11 55Z"/></svg>WasmKeep</p>
   <h1>Small programs that keep<br>their data when a server dies</h1>
 </div>
 <svg class="scene" viewBox="0 0 1200 630" width="1200" height="630">

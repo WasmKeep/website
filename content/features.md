@@ -21,8 +21,8 @@ link = "build/concepts.html"
 
 [[extra.groups.items]]
 name = "Survives a dead server"
-short = "taken over in about 20 seconds"
-text = "The others take its actors over in about 20 seconds, with every write you made the safe way."
+short = "taken over in about 16 seconds"
+text = "The others take its actors over in about 16 seconds, with every write you made the safe way."
 mini = "survive"
 link = "operate/failover-and-scaling.html"
 
@@ -35,8 +35,8 @@ link = "operate/failover-and-scaling.html#how-it-scales"
 
 [[extra.groups.items]]
 name = "Sleeps when idle"
-short = "wakes in about a millisecond"
-text = "After 30 quiet seconds an actor leaves memory. The next request wakes it in about a millisecond."
+short = "wakes in milliseconds"
+text = "After 30 quiet seconds an actor leaves memory. The next request wakes it in milliseconds."
 mini = "sleep"
 link = "build/concepts.html#life-cycle"
 

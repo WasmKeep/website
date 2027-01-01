@@ -34,8 +34,8 @@
     return svg;
   };
 
-  const TINT = { chat: "#6fe3d6", shop: "#ffd05c" };
-  const NIGHT = "#1b1247";
+  const TINT = { chat: "#21d4fd", shop: "#ffc94d" };
+  const NIGHT = "#04091a";
   const small = () => stage.clientWidth < 640;
   const crowds = () => (small() ? [9, 14, 20] : [12, 20, 32]);
   let crowd = 0;
@@ -419,7 +419,7 @@
       const r = v.request;
       const held = r && (r.stage === "wait" || r.stage === "door");
       const glad = v.served !== undefined ? Math.max(0, 1 - (cluster.now - v.served) / 0.6) : 0;
-      ink.fillStyle = held ? "#ffffff" : glad > 0 ? "#ffffff" : r ? "#b9adf5" : "#7a6cc9";
+      ink.fillStyle = held ? "#ffffff" : glad > 0 ? "#ffffff" : r ? "#8fb8f2" : "#4f79c4";
       const up = calm.matches ? 0 : glad * 5;
       ink.beginPath();
       ink.arc(x, y - 4 * s - up, 5 * s, 0, 7);
@@ -444,7 +444,7 @@
       const x = mid(view);
       const up = s.state === "live";
       ink.lineWidth = 2;
-      ink.strokeStyle = s.state === "dead" ? "rgba(255,122,102,.35)" : up ? "rgba(168,152,255,.55)" : "rgba(168,152,255,.25)";
+      ink.strokeStyle = s.state === "dead" ? "rgba(255,111,94,.35)" : up ? "rgba(77,163,255,.55)" : "rgba(77,163,255,.25)";
       ink.setLineDash(up || s.state === "emptying" ? [] : [3, 7]);
       ink.beginPath();
       ink.moveTo(x, door.y + door.h);

@@ -31,7 +31,7 @@
     <li>
       {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
       <h2>Asleep until somebody calls</h2>
-      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in about a millisecond, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/build/concepts.html#life-cycle">Life cycle</a></p>
+      <p>After 30 quiet seconds an actor leaves memory. A request, a message or its alarm wakes it in milliseconds, with its data and its open connections.</p><p class="links"><a href="{{ docs }}/build/concepts.html#life-cycle">Life cycle</a></p>
     </li>
     <li>
       {% set scene = "alarm" %}{% set title = "The server of a cart died; another one rings its alarm" %}{% include "partials/scene.html" %}
@@ -57,12 +57,12 @@
 </section>
 
 <section class="band" id="dies" aria-labelledby="dies-title"><div class="wrap section">
-  <h2 id="dies-title">Why a dead server costs about 20 seconds</h2>
+  <h2 id="dies-title">Why a dead server costs about 16 seconds</h2>
   <p class="lead">Most of it is a wait, on purpose. A silent server may only be slow, and two servers must never run the same program.</p>
   <ol class="ruler">
     <li><span class="ruler-bar"></span><strong>0 to 10 s</strong><span>Each server holds a right to run its programs (a <em>lease</em>), which it renews in the bucket. The dead one no longer does, so it runs out.</span></li>
     <li><span class="ruler-bar"></span><strong>10 to 15 s</strong><span>Five more seconds, to be certain it has stopped.</span></li>
-    <li><span class="ruler-bar"></span><strong>15 to about 21 s</strong><span>Its programs are free. Another server reads each one's data from the bucket and goes on.</span></li>
+    <li><span class="ruler-bar"></span><strong>15 to about 21 s</strong><span>Its programs are free. Another server reads each one's data from the bucket and goes on. Half are back after about 16 s.</span></li>
   </ol>
   <p>Meanwhile, most reads wait for their answer, and writes are told to try again. Everything on the other servers goes on. On a busy server, count 21 to 25 seconds. <a href="/#demo">Try it on the drawing</a></p>
   <p class="links"><a href="{{ docs }}/operate/failover-and-scaling.html">What a caller sees, case by case</a></p>

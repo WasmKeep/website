@@ -23,6 +23,8 @@
 <meta property="og:image:alt" content="Three servers above a storage bucket. The one in the middle is dead, and its small programs are moving to the other two.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) | replace(from=config.base_url, to='') }}">
+<link rel="preload" href="/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
@@ -31,7 +33,7 @@
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/"{% if here == "/" %} aria-current="page"{% endif %}>
-      <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7"/><path d="M7 9l3.5 14L16 12l5.5 11L25 9"/></svg>
+      <svg class="brand-mark" viewBox="4 9 56 46" width="32" height="26" aria-hidden="true" focusable="false"><path d="M4 9L17.6 9L19.63 35L26.16 35L25.2 9L38.8 9L37.84 35L44.37 35L46.4 9L60 9L53 55L37.8 55V45.8A5.8 5.8 0 0 0 26.2 45.8V55L11 55Z"/></svg>
       <span>WasmKeep</span>
     </a>
     <ul class="nav-links">
