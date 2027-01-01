@@ -1,4 +1,5 @@
-// The living cluster: night outside, light on in every server that runs.
+// The living cluster: a night sky, servers of glass, actors as lights, and
+// one electric bucket. Whatever travels is light.
 // One look in both colour schemes: that a server goes dark is the point.
 
 .cluster {
@@ -9,7 +10,12 @@
   --shop: #ffc94d;
   --alarm: #ff6f5e;
   --on: #2fd69a;
-  background: var(--night);
+  --edge: rgb(169 204 255 / 34%);
+  background: radial-gradient(1.4px 1.4px at 22px 34px, rgb(211 227 255 / 70%), transparent) 0 0 / 300px 260px, radial-gradient(1px 1px at 118px 92px, rgb(211 227 255 / 45%), transparent) 0 0 / 300px 260px,
+    radial-gradient(1.7px 1.7px at 214px 22px, rgb(211 227 255 / 60%), transparent) 0 0 / 340px 290px, radial-gradient(1px 1px at 64px 196px, rgb(211 227 255 / 40%), transparent) 0 0 / 340px 290px,
+    radial-gradient(1.2px 1.2px at 262px 168px, rgb(211 227 255 / 55%), transparent) 0 0 / 380px 230px,
+    radial-gradient(70% 46% at 50% 100%, rgb(17 98 255 / 50%), transparent), radial-gradient(60% 34% at 50% 0, rgb(33 212 253 / 13%), transparent),
+    linear-gradient(#081838, var(--night));
   color: #fff;
   border-radius: 20px;
   overflow: hidden;
@@ -71,7 +77,9 @@
   display: none;
   place-items: center;
   border-radius: 99px;
-  background: #1162ff;
+  background: linear-gradient(rgb(77 163 255 / 32%), rgb(17 98 255 / 30%));
+  box-shadow: inset 0 0 0 1px rgb(143 196 255 / 55%), inset 0 1px 0 rgb(255 255 255 / 35%), 0 0 34px rgb(17 98 255 / 45%);
+  letter-spacing: 0.01em;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -84,10 +92,10 @@
 
 .cl-server {
   position: absolute;
-  background: var(--lit);
-  color: #04091a;
-  border-radius: 14px;
-  box-shadow: 0 0 0 2px #fff, 0 0 46px rgb(77 163 255 / 45%);
+  background: linear-gradient(rgb(255 255 255 / 14%), rgb(255 255 255 / 4%) 60%), rgb(9 24 56 / 72%);
+  color: #fff;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 rgb(255 255 255 / 42%), 0 22px 44px rgb(0 4 20 / 50%), 0 0 54px rgb(77 163 255 / 16%);
   transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.6s cubic-bezier(0.3, 0.9, 0.3, 1),
     background-color 0.25s, box-shadow 0.25s;
   z-index: 1;
@@ -125,11 +133,13 @@
   }
   i {
     flex: 1;
-    height: 8px;
+    height: 4px;
     border-radius: 2px;
-    background: rgb(4 9 26 / 14%);
+    transition: background-color 0.2s, box-shadow 0.2s;
+    background: rgb(255 255 255 / 12%);
     &.on {
-      background: #0b7a55;
+      background: var(--on);
+      box-shadow: 0 0 9px rgb(47 214 154 / 75%);
     }
   }
   .cl-grace {
@@ -145,8 +155,7 @@
   display: flex;
   gap: 0.5rem;
   padding: 0.6rem 0.75rem 0.65rem;
-  border-radius: 0 0 14px 14px;
-  background: rgb(17 98 255 / 16%);
+  border-radius: 0 0 18px 18px;
   @media (max-width: 40rem) {
     flex-direction: column;
     gap: 0.35rem;
@@ -169,12 +178,14 @@
   min-height: 2.75rem;
   padding: 0.3rem 0.4rem;
   border-radius: 9px;
-  border: 2px solid #04091a;
-  background: transparent;
-  color: #04091a;
+  border: 1px solid rgb(169 204 255 / 38%);
+  background: rgb(255 255 255 / 6%);
+  color: #fff;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
   &:hover {
-    background: rgb(4 9 26 / 10%);
+    background: rgb(255 255 255 / 14%);
+    border-color: rgb(169 204 255 / 70%);
   }
   &:active {
     transform: translateY(1px);
@@ -182,18 +193,21 @@
 }
 
 .cl-foot .cl-kill {
-  background: #c22a1b;
-  border-color: #c22a1b;
-  color: #fff;
+  background: rgb(255 111 94 / 16%);
+  border-color: rgb(255 111 94 / 75%);
+  color: #ffd9d3;
   &:hover {
-    background: #a11d10;
+    background: #c9301f;
+    border-color: #ff8a7b;
+    color: #fff;
+    box-shadow: 0 0 26px rgb(255 111 94 / 55%);
   }
 }
 
 .cl-server[data-state="dead"] {
-  background: #020614;
+  background: rgb(3 7 20 / 78%);
   color: #fff;
-  box-shadow: 0 0 0 2px var(--alarm), 0 0 0 transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(255 111 94 / 80%), 0 0 40px rgb(255 111 94 / 16%);
   animation: cl-out 0.45s steps(2, jump-none) 1;
   .cl-state {
   white-space: nowrap;
@@ -215,9 +229,9 @@
 
 .cl-server[data-state="starting"],
 .cl-server[data-state="empty"] {
-  background: #123a86;
+  background: linear-gradient(rgb(77 163 255 / 24%), rgb(17 98 255 / 12%)), rgb(9 24 56 / 72%);
   color: #fff;
-  box-shadow: 0 0 0 2px #4da3ff;
+  box-shadow: inset 0 0 0 1px rgb(143 196 255 / 70%), 0 0 44px rgb(17 98 255 / 40%);
   .cl-lamps i {
     background: rgb(255 255 255 / 16%);
     &.on {
@@ -227,9 +241,9 @@
 }
 
 .cl-server:is([data-state="dead"], [data-state="starting"], [data-state="empty"]) .cl-foot button {
-  border-color: #fff;
-  background: #fff;
-  color: #04091a;
+  border-color: #8fc4ff;
+  background: linear-gradient(#1a69ff, #1162ff);
+  color: #fff;
   &[aria-disabled="true"] {
     background: none;
     border-color: transparent;
@@ -246,13 +260,13 @@
 
 // The ring of the keyboard, seen on a server that is lit.
 .cl-server:is([data-state="live"], [data-state="emptying"]) :focus-visible {
-  outline-color: #04091a;
+  outline-color: #fff;
 }
 
 // The light flickers before it goes.
 @keyframes cl-out {
-  0%, 40% { background: var(--lit); }
-  20%, 60% { background: #2a569f; }
+  0%, 40% { background: rgb(169 204 255 / 24%); }
+  20%, 60% { background: rgb(9 24 56 / 80%); }
 }
 
 // An actor
@@ -269,34 +283,43 @@
   align-items: center;
   gap: 0 0.5rem;
   padding: 0 0.7rem;
-  border-radius: 9px;
-  color: #04091a;
-  background: var(--chat);
+  border-radius: 14px;
+  --tint: var(--chat);
+  --glow: 33 212 253;
+  color: #fff;
+  background: linear-gradient(90deg, rgb(var(--glow) / 20%), rgb(var(--glow) / 5%) 62%);
+  box-shadow: inset 0 0 0 1px rgb(var(--glow) / 24%);
   transition: transform 0.65s cubic-bezier(0.25, 1, 0.35, 1), width 0.5s, height 0.5s, opacity 0.35s, background-color 0.3s;
   svg {
     grid-row: span 2;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 28%, #fff, var(--tint) 46%, rgb(var(--glow) / 78%));
+    box-shadow: 0 0 22px rgb(var(--glow) / 62%), inset 0 -3px 8px rgb(4 9 26 / 22%);
     fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
+    stroke: #04122e;
+    stroke-width: 2.4;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 }
 
-.cl-shop {
-  background: var(--shop);
+.cl-card.cl-shop {
+  --tint: var(--shop);
+  --glow: 255 201 77;
 }
 
 .cl-name {
-  font: 600 0.92rem/1.2 var(--sans);
+  font: 500 0.92rem/1.2 var(--mono);
   white-space: nowrap;
   overflow: hidden;
 }
 
 .cl-kind {
   font-weight: 400;
+  color: #a3b4d0;
 }
 
 .cl-count {
@@ -319,6 +342,7 @@
     grid-column: 3;
     font-size: 0.8rem;
     text-align: right;
+    color: #a3b4d0;
   }
 }
 
@@ -334,8 +358,9 @@
   grid-template-rows: auto;
   svg {
     grid-row: auto;
-    width: 1.15rem;
-    height: 1.15rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0.36rem;
   }
 }
 
@@ -359,12 +384,13 @@
       padding: 0 0.4rem;
       gap: 0 0.25rem;
       svg {
-        width: 1rem;
-        height: 1rem;
+        width: 1.35rem;
+        height: 1.35rem;
+        padding: 0.3rem;
       }
     }
     .cl-name {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
     }
     .cl-count {
       grid-column: 3;
@@ -408,25 +434,39 @@
 }
 
 .cl-busy {
-  box-shadow: 0 0 0 3px #04091a;
+  background: linear-gradient(90deg, rgb(var(--glow) / 42%), rgb(var(--glow) / 12%) 70%);
+  box-shadow: inset 0 0 0 1.5px var(--tint), 0 0 26px rgb(var(--glow) / 40%);
 }
 
 // Its server is dead: the actor is nowhere, its place is.
-.cl-lost {
+.cl-card.cl-lost {
   background: none;
-  color: #bcd4f7;
-  box-shadow: inset 0 0 0 2px rgb(188 212 247 / 55%);
+  color: #a3b4d0;
+  box-shadow: none;
+  outline: 1.5px dashed rgb(163 180 208 / 45%);
+  outline-offset: -1.5px;
+  svg {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px rgb(163 180 208 / 50%);
+    stroke: #a3b4d0;
+  }
 }
 
-.cl-asleep {
+.cl-card.cl-asleep {
   background: none;
-  color: #3a4f78;
-  box-shadow: inset 0 0 0 2px rgb(58 79 120 / 45%);
+  color: #a3b4d0;
+  box-shadow: inset 0 0 0 1px rgb(163 180 208 / 26%);
+  svg {
+    background: rgb(163 180 208 / 16%);
+    box-shadow: none;
+    stroke: #a3b4d0;
+  }
 }
 
 .cl-coming {
   z-index: 3;
-  box-shadow: 0 10px 24px rgb(0 0 0 / 45%);
+  background: linear-gradient(90deg, rgb(var(--glow) / 46%), rgb(var(--glow) / 16%)), #0b1a3a;
+  box-shadow: inset 0 0 0 1.5px var(--tint), 0 0 46px rgb(var(--glow) / 55%);
 }
 
 .cl-gone {
@@ -442,21 +482,10 @@
 .cl-bucket {
   position: absolute;
   display: none;
-  background: #123a86;
-  border: 3px solid #4da3ff;
-  border-top-width: 0;
-  border-radius: 6px 6px 40px 40px;
+  background: radial-gradient(90% 120% at 50% 0, rgb(143 196 255 / 42%), transparent 58%), linear-gradient(#1f72ff, #0a3db4);
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px rgb(169 204 255 / 60%), inset 0 1px 0 rgb(255 255 255 / 60%), 0 0 90px rgb(17 98 255 / 62%), 0 26px 60px rgb(0 4 20 / 55%);
   z-index: 1;
-  &::before {
-    content: "";
-    position: absolute;
-    left: -12px;
-    right: -12px;
-    top: -5px;
-    height: 10px;
-    border-radius: 5px;
-    background: #4da3ff;
-  }
 }
 
 .cl-on .cl-bucket {
@@ -487,22 +516,23 @@
   align-items: center;
   justify-content: center;
   gap: 0.3rem;
-  border-radius: 6px;
-  color: #04091a;
-  background: var(--chat);
-  font: 700 0.92rem/1 var(--sans);
+  border-radius: 13px;
+  color: #fff;
+  background: rgb(4 12 40 / 52%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 20%);
+  font: 600 0.92rem/1 var(--sans);
   font-variant-numeric: tabular-nums;
-  &.cl-shop {
-    background: var(--shop);
-  }
   svg {
     width: 1rem;
     height: 1rem;
     fill: none;
-    stroke: currentColor;
+    stroke: var(--chat);
     stroke-width: 2.4;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  &.cl-shop svg {
+    stroke: var(--shop);
   }
   @media (max-width: 40rem) {
     width: 48px;
@@ -523,7 +553,8 @@
   align-items: center;
   gap: 0.75rem 1.5rem;
   padding: 1rem 1.5rem 1.3rem;
-  background: var(--dusk);
+  background: rgb(4 9 26 / 45%);
+  border-top: 1px solid rgb(169 204 255 / 14%);
   p,
   ul {
     margin: 0;
@@ -557,16 +588,11 @@
     display: none;
   }
   button {
-    background: #fff;
-    border-color: #fff;
     padding: 0.3rem 1rem;
-    &:hover {
-      background: #cfe0ff;
-    }
     &[aria-disabled="true"] {
       background: none;
-      color: #fff;
-      border-color: #4f79c4;
+      color: #a3b4d0;
+      border-color: rgb(169 204 255 / 20%);
       cursor: default;
     }
     @media (max-width: 40rem) {
@@ -606,13 +632,15 @@
     stroke-width: 2.4;
   }
   i {
-    width: 1.1rem;
-    height: 0.8rem;
-    border-radius: 3px;
-    background: var(--chat);
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 28%, #fff, var(--chat) 50%);
+    box-shadow: 0 0 10px rgb(33 212 253 / 70%);
   }
   .cl-shop {
-    background: var(--shop);
+    background: radial-gradient(circle at 36% 28%, #fff, var(--shop) 50%);
+    box-shadow: 0 0 10px rgb(255 201 77 / 65%);
   }
 }
 

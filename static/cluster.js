@@ -381,32 +381,44 @@
     ink.beginPath();
     ink.roundRect(x - s, y - s, 2 * s, 2 * s, radius);
   };
-  // A read asks: a ring. A write carries something: a parcel. Confirmed, it
-  // comes back with a tick. A write in line is sent again and again.
+  const GLOW = { chat: "33,212,253", shop: "255,201,77" };
+  // A soft light around a point.
+  const halo = (x, y, r, rgb, alpha) => {
+    const g = ink.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${alpha})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    ink.fillStyle = g;
+    ink.beginPath();
+    ink.arc(x, y, r, 0, 7);
+    ink.fill();
+  };
+  // A read asks: a ring. A write carries something: a parcel of light.
+  // Confirmed, it comes back with a tick. A write in line is sent again.
   const draw = (r, x, y, scale = 1) => {
-    const s = (narrow ? 5.500 : 8) * scale;
-    ink.lineWidth = 2;
-    ink.strokeStyle = NIGHT;
+    const s = (narrow ? 5.5 : 7.5) * scale;
+    halo(x, y, s * 3.4, GLOW[r.app], 0.55);
     if (r.write) {
-      box(x, y, s, 2.500);
-      ink.fillStyle = TINT[r.app];
+      const g = ink.createRadialGradient(x - s * 0.4, y - s * 0.5, 0, x, y, s * 1.5);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.6, TINT[r.app]);
+      g.addColorStop(1, TINT[r.app]);
+      box(x, y, s, s * 0.55);
+      ink.fillStyle = g;
       ink.fill();
-      ink.stroke();
       if (r.stage === "back" || r.stage === "out") {
+        ink.lineWidth = 2.2;
+        ink.lineCap = ink.lineJoin = "round";
+        ink.strokeStyle = NIGHT;
         ink.beginPath();
         ink.moveTo(x - s * 0.5, y);
-        ink.lineTo(x - s * 0.1, y + s * 0.45);
-        ink.lineTo(x + s * 0.55, y - s * 0.4);
+        ink.lineTo(x - s * 0.1, y + s * 0.42);
+        ink.lineTo(x + s * 0.5, y - s * 0.38);
         ink.stroke();
       }
     } else {
       ink.beginPath();
-      ink.arc(x, y, s + 1, 0, 7);
-      ink.fillStyle = NIGHT;
-      ink.fill();
-      ink.beginPath();
-      ink.arc(x, y, s - 1.500, 0, 7);
-      ink.lineWidth = narrow ? 2.500 : 3;
+      ink.arc(x, y, s - 1, 0, 7);
+      ink.lineWidth = narrow ? 2.2 : 2.8;
       ink.strokeStyle = TINT[r.app];
       ink.stroke();
     }
@@ -419,8 +431,13 @@
       const r = v.request;
       const held = r && (r.stage === "wait" || r.stage === "door");
       const glad = v.served !== undefined ? Math.max(0, 1 - (cluster.now - v.served) / 0.6) : 0;
-      ink.fillStyle = held ? "#ffffff" : glad > 0 ? "#ffffff" : r ? "#8fb8f2" : "#4f79c4";
       const up = calm.matches ? 0 : glad * 5;
+      if (glad > 0) halo(x, y - up, 26 * s, "47,214,154", 0.55 * glad);
+      const body = ink.createLinearGradient(0, y - 10 * s - up, 0, y + 12 * s - up);
+      const bright = held || glad > 0 ? 1 : r ? 0.85 : 0.5;
+      body.addColorStop(0, `rgba(255,255,255,${bright})`);
+      body.addColorStop(1, `rgba(143,184,242,${bright * 0.55})`);
+      ink.fillStyle = body;
       ink.beginPath();
       ink.arc(x, y - 4 * s - up, 5 * s, 0, 7);
       ink.fill();
@@ -443,8 +460,8 @@
       const view = servers.get(s.id);
       const x = mid(view);
       const up = s.state === "live";
-      ink.lineWidth = 2;
-      ink.strokeStyle = s.state === "dead" ? "rgba(255,111,94,.35)" : up ? "rgba(77,163,255,.55)" : "rgba(77,163,255,.25)";
+      ink.lineWidth = 1.5;
+      ink.strokeStyle = s.state === "dead" ? "rgba(255,111,94,.35)" : up ? "rgba(143,196,255,.34)" : "rgba(143,196,255,.16)";
       ink.setLineDash(up || s.state === "emptying" ? [] : [3, 7]);
       ink.beginPath();
       ink.moveTo(x, door.y + door.h);
@@ -456,6 +473,7 @@
     ink.setLineDash([]);
   };
 
+  const TAIL = 14;
   let drawn = 0;
   const paint = (seconds) => {
     ink.clearRect(0, 0, W, H);
@@ -495,15 +513,23 @@
         const points = route(r);
         const at = along(points, ease(r.t));
         // What it leaves behind, so that the eye can follow it.
-        for (let i = 5; i > 0; i--) {
-          const [x, y] = along(points, ease(Math.max(0, r.t - i * 0.022)));
-          ink.globalAlpha = 0.09 * (6 - i);
-          ink.fillStyle = TINT[r.app];
+        ink.lineCap = "butt";
+        let [px, py] = at;
+        for (let i = 1; i <= TAIL; i++) {
+          const [x, y] = along(points, ease(Math.max(0, r.t - i * 0.016)));
+          const near = 1 - i / (TAIL + 1);
           ink.beginPath();
-          ink.arc(x, y, narrow ? 3 : 5, 0, 7);
-          ink.fill();
+          ink.moveTo(px, py);
+          ink.lineTo(x, y);
+          ink.strokeStyle = `rgba(${GLOW[r.app]},${0.2 * near})`;
+          ink.lineWidth = (narrow ? 8 : 12) * near + 1;
+          ink.stroke();
+          ink.strokeStyle = `rgba(${GLOW[r.app]},${0.9 * near})`;
+          ink.lineWidth = (narrow ? 2.4 : 3.4) * near + 0.4;
+          ink.stroke();
+          px = x;
+          py = y;
         }
-        ink.globalAlpha = 1;
         places.set(r.id, at);
         if (r.stage !== "reach") from.delete(r.id);
         draw(r, at[0], at[1]);

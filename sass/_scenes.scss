@@ -1,8 +1,15 @@
 // The small pictures, in the drawing language of the living cluster
-// (_cluster.scss): the same night, lit servers, tints and shapes.
+// (_cluster.scss): the same night, glass, lights and shapes. Their gradients are
+// in templates/partials/sprite.html.
 
 .sprite {
   position: absolute;
+}
+
+// A light shines past its own box. Not under .sprite: a <use> copies the symbol
+// without what is around it.
+symbol {
+  overflow: visible;
 }
 
 .scene,
@@ -12,7 +19,13 @@
   --chat: #21d4fd;
   --shop: #ffc94d;
   --alarm: #ff6f5e;
-  background: var(--night);
+  --tint: var(--chat);
+  --body: url(#g-chat);
+  --dot: url(#g-chat-dot);
+  background: radial-gradient(1.4px 1.4px at 22px 34px, rgb(211 227 255 / 70%), transparent) 0 0 / 300px 260px, radial-gradient(1px 1px at 118px 92px, rgb(211 227 255 / 45%), transparent) 0 0 / 300px 260px,
+    radial-gradient(1.7px 1.7px at 214px 22px, rgb(211 227 255 / 60%), transparent) 0 0 / 340px 290px, radial-gradient(1px 1px at 64px 196px, rgb(211 227 255 / 40%), transparent) 0 0 / 340px 290px,
+    radial-gradient(1.2px 1.2px at 262px 168px, rgb(211 227 255 / 55%), transparent) 0 0 / 380px 230px,
+    radial-gradient(85% 60% at 50% 105%, rgb(17 98 255 / 46%), transparent), linear-gradient(#0a1c42, var(--night));
   color: #fff;
   > svg {
     display: block;
@@ -23,7 +36,8 @@
 
 .scene {
   position: relative;
-  border-radius: 14px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgb(169 204 255 / 16%);
 }
 
 .scene-play {
@@ -35,16 +49,17 @@
   height: 2.75rem;
   display: grid;
   place-items: center;
-  border: 3px solid #04091a;
+  border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #04091a;
+  background: linear-gradient(#3d86ff, #1162ff);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 6px 20px rgb(17 98 255 / 50%);
+  color: #fff;
   cursor: pointer;
   &[hidden] {
     display: none;
   }
   &:hover {
-    background: #cfe0ff;
+    background: linear-gradient(#5b9aff, #2b74ff);
   }
   &:focus-visible {
     border-radius: 50%;
@@ -56,61 +71,71 @@
 }
 
 .k-who {
-  fill: #8fb8f2;
+  fill: url(#g-who);
 }
 
 .k-srv {
-  fill: var(--lit);
+  fill: url(#g-glass);
+  stroke: url(#g-edge);
+  stroke-width: 1.25;
 }
 
 .k-off {
-  fill: #020614;
-  stroke: var(--alarm);
-  stroke-width: 2;
+  fill: rgb(3 7 20 / 70%);
+  stroke: rgb(255 111 94 / 85%);
+  stroke-width: 1.5;
 }
 
 .k-lamps {
-  stroke: #0b7a55;
-  stroke-width: 6;
+  stroke: #2fd69a;
+  stroke-width: 3;
   stroke-dasharray: 9 3;
   fill: none;
+  filter: drop-shadow(0 0 3px rgb(47 214 154 / 80%));
   &.k-out {
-    stroke: rgb(255 255 255 / 18%);
+    stroke: rgb(255 255 255 / 16%);
+    filter: none;
   }
 }
 
 .k-chat {
   --tint: var(--chat);
+  --body: url(#g-chat);
+  --dot: url(#g-chat-dot);
 }
 
 .k-shop {
   --tint: var(--shop);
+  --body: url(#g-shop);
+  --dot: url(#g-shop-dot);
 }
 
-.k-body,
-.k-parcel {
-  fill: var(--tint);
+.k-body {
+  fill: var(--body);
+  stroke: var(--tint);
+  stroke-width: 1.25;
 }
 
 .k-parcel {
-  stroke: var(--night);
-  stroke-width: 2;
+  fill: var(--dot);
+  filter: drop-shadow(0 0 5px var(--tint));
 }
 
 .k-ring {
   fill: none;
   stroke: var(--tint);
-  stroke-width: 3.5;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px var(--tint));
 }
 
 .k-night {
-  fill: var(--night);
+  fill: none;
 }
 
 .k-ink {
   fill: none;
-  stroke: #04091a;
-  stroke-width: 2.4;
+  stroke: #fff;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -119,12 +144,13 @@
 .k-lost,
 .k-wrong {
   fill: none;
-  stroke: rgb(58 79 120 / 55%);
-  stroke-width: 2;
+  stroke: rgb(163 180 208 / 40%);
+  stroke-width: 1.5;
 }
 
 .k-lost {
-  stroke: rgb(188 212 247 / 60%);
+  stroke: rgb(163 180 208 / 55%);
+  stroke-dasharray: 5 4;
 }
 
 .k-wrong {
@@ -137,7 +163,7 @@
 .k-silent,
 .k-big {
   font: 600 15px var(--sans);
-  fill: #04091a;
+  fill: #fff;
 }
 
 .k-n {
@@ -146,15 +172,15 @@
 }
 
 .k-w {
-  fill: #d3e2fb;
+  fill: #c3d3ec;
 }
 
 .k-dim {
-  fill: #3a4f78;
+  fill: #a3b4d0;
 }
 
 .k-silent {
-  fill: var(--alarm);
+  fill: #ff8a7b;
 }
 
 .k-big {
@@ -164,14 +190,14 @@
 }
 
 .k-wire {
-  stroke: rgb(77 163 255 / 55%);
-  stroke-width: 2;
+  stroke: rgb(143 196 255 / 34%);
+  stroke-width: 1.5;
   fill: none;
 }
 
 .k-way {
-  stroke: #4da3ff;
-  stroke-width: 2.5;
+  stroke: #8fc4ff;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
@@ -182,33 +208,36 @@
 }
 
 .k-tub {
-  fill: #123a86;
-  stroke: #4da3ff;
-  stroke-width: 2.5;
+  fill: url(#g-tub);
+  stroke: rgb(169 204 255 / 60%);
+  stroke-width: 1.25;
+  filter: drop-shadow(0 0 12px rgb(17 98 255 / 75%));
 }
 
 .k-rim {
-  fill: #4da3ff;
+  fill: #8fc4ff;
 }
 
 .k-moon {
-  fill: #1162ff;
+  fill: #ffe3a1;
+  filter: drop-shadow(0 0 5px rgb(255 201 77 / 60%));
 }
 
 .k-bell {
-  fill: #c22a1b;
+  fill: #ff6f5e;
+  filter: drop-shadow(0 0 5px rgb(255 111 94 / 70%));
 }
 
 .k-clock {
-  fill: #fff;
-  stroke: #04091a;
+  fill: rgb(255 255 255 / 10%);
+  stroke: #fff;
   stroke-width: 2;
 }
 
 .k-line {
   fill: none;
-  stroke: #04091a;
-  stroke-width: 2.4;
+  stroke: #fff;
+  stroke-width: 2.2;
   stroke-linecap: round;
 }
 
@@ -220,9 +249,12 @@
 }
 
 .k-tag {
-  fill: #2fd69a;
+  fill: rgb(47 214 154 / 20%);
+  stroke: #2fd69a;
+  stroke-width: 1.25;
   &.k-old {
-    fill: #8fb8f2;
+    fill: rgb(163 180 208 / 16%);
+    stroke: rgb(163 180 208 / 60%);
   }
 }
 
@@ -234,15 +266,16 @@
 }
 
 .k-sheet {
-  fill: #fff;
+  fill: url(#g-sheet);
 }
 
 .k-graph {
   fill: none;
-  stroke: #1162ff;
-  stroke-width: 3.5;
+  stroke: #21d4fd;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgb(33 212 253 / 80%));
 }
 
 .k-stop {
@@ -251,8 +284,23 @@
   stroke-linecap: round;
 }
 
+// An actor: a light, with what it is drawn on it.
+.k-orb {
+  fill: var(--dot);
+  filter: drop-shadow(0 0 6px var(--tint));
+}
+
+// Drawn on a light.
+.k-tick {
+  fill: none;
+  stroke: #04122e;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .k-eye {
-  fill: #04091a;
+  fill: #fff;
 }
 
 .k-lock {
@@ -261,7 +309,8 @@
 
 .k-held {
   stroke: #fff;
-  stroke-width: 2.5;
+  stroke-width: 1.75;
+  filter: drop-shadow(0 0 8px var(--tint));
 }
 
 .a-n1,
@@ -379,6 +428,6 @@
   0%, 24% { transform: translate(58px, -39px); }
   46%, 90% { transform: translate(-58px, 0); }
 }
-@keyframes k-dark { 0% { fill: var(--lit); } 48% { fill: #123a86; } 72%, 99% { fill: var(--lit); } }
+@keyframes k-dark { 0% { opacity: 1; } 48% { opacity: 0.35; } 72%, 99% { opacity: 1; } }
 @keyframes k-tagout { 0% { opacity: 1; } 48%, 99% { opacity: 0; } }
 @keyframes k-tagin { 0% { opacity: 0; } 72%, 99% { opacity: 1; } }
