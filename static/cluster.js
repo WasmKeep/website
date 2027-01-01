@@ -252,7 +252,7 @@
     killed: (s) => `Server ${s} went silent. Dead, or only slow? Its actors have to wait. ${MEANWHILE}`,
     grace: () => `Its lease is over. Five seconds more, to be certain that it stopped. ${MEANWHILE}`,
     free: () => "Its actors are free. The other servers read them back from the bucket.",
-    safe: () => "All of them answer again, about 20 seconds after the crash. Every confirmed write is there.",
+    safe: () => "All of them answer again, 16 to 20 seconds after the crash. Every confirmed write is there.",
     "all-dead": () => "No server is left. Requests wait at the door, and the bucket still has everything. Bring one back.",
     emptying: (s) => `The actors of server ${s} move out, one by one. It is alive and says so, so nobody waits for a lease.`,
     empty: (s) => `Server ${s} is empty. Update it or switch it off: no visitor will notice.`,

@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="WasmKeep">
 <meta property="og:title" content="{% block og_title %}Small programs that keep their data when a server dies{% endblock og_title %}">
 <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
-<meta property="og:image" content="{{ config.base_url }}/social.png">
+<meta property="og:image" content="{{ get_url(path='social.png', cachebust=true) }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Three servers above a storage bucket. The one in the middle is dead, and its small programs are moving to the other two.">

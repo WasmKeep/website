@@ -153,7 +153,7 @@ def pages(base):
               and headers.get("x-content-type-options") == "nosniff"
               and headers.get("set-cookie") is None, dict(headers))
         check(f"  {path} canonical, description, picture", page.canonical == PUBLIC + path
-              and page.meta.get("description") and page.meta.get("og:image") == f"{PUBLIC}/social.png",
+              and page.meta.get("description") and (page.meta.get("og:image") or "").startswith(f"{PUBLIC}/social.png"),
               (page.canonical, page.meta))
         check(f"  {path} has nothing inline", not page.inline, page.inline)
         descriptions.add(page.meta.get("description"))
