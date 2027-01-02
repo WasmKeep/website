@@ -26,7 +26,7 @@
     <li id="saved">
       {% set scene = "safe" %}{% set title = "Fast: the answer leaves before the bucket has the write. Safe: after it" %}{% include "partials/scene.html" %}
       <h2>Fast, or safe</h2>
-      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 75 ms at the median, under load (0.32.0).</p><p class="links"><a href="{{ docs }}/build/what-saved-means.html">What saved means</a></p>
+      <p>You choose for each write. <strong>Fast</strong> (<code>exec</code>) answers at once, and a crash in that moment loses it. <strong>Safe</strong> (<code>execDurable</code>) answers once the bucket has it: 88 ms at the median, under load (0.33.0).</p><p class="links"><a href="{{ docs }}/build/what-saved-means.html">What saved means</a></p>
     </li>
     <li>
       {% set scene = "sleep" %}{% set title = "An actor nobody calls sleeps, and wakes for a request" %}{% include "partials/scene.html" %}
@@ -57,12 +57,12 @@
 </section>
 
 <section class="band" id="dies" aria-labelledby="dies-title"><div class="wrap section">
-  <h2 id="dies-title">Why a dead server costs about 17 seconds</h2>
+  <h2 id="dies-title">Why a dead server costs about 18 seconds</h2>
   <p class="lead">Most of it is a wait, on purpose. A silent server may only be slow, and two servers must never run the same program.</p>
   <ol class="ruler">
     <li><span class="ruler-bar"></span><strong>0 to 10 s</strong><span>Each server holds a right to run its programs (a <em>lease</em>), which it renews in the bucket. The dead one no longer does, so it runs out.</span></li>
     <li><span class="ruler-bar"></span><strong>10 to 15 s</strong><span>Five more seconds, to be certain it has stopped.</span></li>
-    <li><span class="ruler-bar"></span><strong>15 to about 21 s</strong><span>Its programs are free. Another server reads each one's data from the bucket and goes on. Half are back after about 17 s, nine in ten after 21 s.</span></li>
+    <li><span class="ruler-bar"></span><strong>15 to about 21 s</strong><span>Its programs are free. Another server reads each one's data from the bucket and goes on. Half are back after about 18 s, nine in ten after 21 s.</span></li>
   </ol>
   <p>Meanwhile, most reads wait for their answer, and writes are told to try again. Everything on the other servers goes on. On a busy server, count 21 to 27 seconds. <a href="/#demo">Try it on the drawing</a></p>
   <p class="links"><a href="{{ docs }}/operate/failover-and-scaling.html">What a caller sees, case by case</a></p>
