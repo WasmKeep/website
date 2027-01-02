@@ -21,8 +21,8 @@ link = "build/concepts.html"
 
 [[extra.groups.items]]
 name = "Survives a dead server"
-short = "taken over in about 16 seconds"
-text = "The others take its actors over in about 16 seconds, with every write you made the safe way."
+short = "taken over in about 17 seconds"
+text = "The others take its actors over in about 17 seconds, with every write you made the safe way."
 mini = "survive"
 link = "operate/failover-and-scaling.html"
 
