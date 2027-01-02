@@ -597,6 +597,17 @@ code {
   tbody tr:last-child > * {
     border-bottom: 0;
   }
+  // Fits a phone as it is.
+  &.small-table {
+    min-width: 0;
+    @media (max-width: 40rem) {
+      font-size: 0.85rem;
+      th,
+      td {
+        padding-inline: 0.5rem;
+      }
+    }
+  }
   &.near {
     min-width: 58rem;
     td:nth-child(2) {

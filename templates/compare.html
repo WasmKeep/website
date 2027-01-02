@@ -49,6 +49,22 @@
   </div>
 </section>
 
+<section class="wrap section" aria-labelledby="fast-title">
+  <h2 id="fast-title">How fast</h2>
+  <p>Writes per second, each one safe in the bucket before it is confirmed, so it survives the loss of the server. Then the time until every actor takes writes again after a server died. The best of each row is in bold.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="fast-title">
+    <table class="table small-table">
+      <thead><tr><td></td><th scope="col">WasmKeep</th><th scope="col">workerd</th><th scope="col">celld</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">100 actors</th><td><strong>1,115/s</strong></td><td>1,005/s</td><td>509/s</td></tr>
+        <tr><th scope="row">One busy actor</th><td><strong>841/s</strong></td><td>818/s</td><td>367/s</td></tr>
+        <tr><th scope="row">Back after a crash</th><td>15.5 s</td><td>22.6 s</td><td><strong>9.8 s</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Measured by us on one computer, on 31 December 2026 and 1 January 2027, with WasmKeep 0.32.0 and its <code>gated</code> writes. Its default mode wrote 205 per second for one busy actor. workerd ran as its experimental cluster. <a href="{{ docs }}/about/benchmarks.html">All results, and how we measured</a>.</p>
+</section>
+
 <section class="wrap section" aria-labelledby="other-title">
   <h2 id="other-title">Others you may be looking at</h2>
   <dl class="answers">
