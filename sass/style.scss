@@ -28,6 +28,9 @@
   --down: #bf2e1f;
   --down-ink: #ffffff;
   --focus: #1162ff;
+  --logo-1: #3390ff;
+  --logo-2: #1162ff;
+  --logo-3: #0b4bd8;
   --code-bg: #04091a;
   --code-ink: #dfe9f8;
   --code-cm: #a3b4d0;
@@ -58,6 +61,9 @@
     --down: #ff6f5e;
     --down-ink: #04091a;
     --focus: #8fc4ff;
+    --logo-1: #8fd8ff;
+    --logo-2: #4da3ff;
+    --logo-3: #1162ff;
     --code-bg: #04091a;
   }
 }
@@ -254,8 +260,12 @@ code {
   }
 }
 
+// The logo: the gradient of the brand, and the light in the gate.
 .brand-mark {
-  fill: var(--accent);
+  circle { fill: #21d4fd; }
+  .wk-1 { stop-color: var(--logo-1); }
+  .wk-2 { stop-color: var(--logo-2); }
+  .wk-3 { stop-color: var(--logo-3); }
 }
 
 @media (max-width: 52rem) {
